@@ -1351,7 +1351,7 @@ td a[href^="tel:"] { white-space: nowrap; }
     <button id="sync-btn" onclick="manualSync()" class="btn bo bsm" style="color:var(--ac);border-color:var(--ac);font-weight:800">
       🔄 مزامنة سحابية
     </button>
-    <div id="sync-time" style="color:#67e8f9;font-size:11px;font-weight:800;white-space:nowrap"></div>
+    <div id="sync-time" style="color:#000000;font-size:11px;font-weight:800;white-space:nowrap"></div>
   </div>
   <div id="cnt">
 
@@ -1453,8 +1453,8 @@ td a[href^="tel:"] { white-space: nowrap; }
       </div>
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
         <button class="btn bo bsm" onclick="clUnsold()">🔄 مسح</button>
-        <button class="btn bg bsm" onclick="xRep('unsold','xls')">📊 Excel</button>
-        <button class="btn bp bsm" onclick="xRep('unsold','pdf')">📄 PDF</button>
+        <button class="btn bg bsm exp-btn" onclick="xRep('unsold','xls')">📊 Excel</button>
+        <button class="btn bp bsm exp-btn" onclick="xRep('unsold','pdf')">📄 PDF</button>
       </div>
     </div>
     <div class="tc">
@@ -1497,8 +1497,8 @@ td a[href^="tel:"] { white-space: nowrap; }
       </div>
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
         <button class="btn bo bsm" onclick="clCalls()">🔄 مسح</button>
-        <button class="btn bg bsm" onclick="xRep('calllog','xls')">📊 Excel</button>
-        <button class="btn bp bsm" onclick="xRep('calllog','pdf')">📄 PDF</button>
+        <button class="btn bg bsm exp-btn" onclick="xRep('calllog','xls')">📊 Excel</button>
+        <button class="btn bp bsm exp-btn" onclick="xRep('calllog','pdf')">📄 PDF</button>
         <button class="btn brd bsm" id="clear-all-logs-btn" style="display:none" onclick="clearAllLogs()">🗑️ مسح السجلات</button>
       </div>
     </div>
@@ -1620,8 +1620,8 @@ td a[href^="tel:"] { white-space: nowrap; }
     <div class="rph">
       <h2 id="rtit">📊 عارض التقارير الذكي</h2>
       <div class="rph-acts">
-        <button class="btn bg bsm" onclick="doXLS()" style="font-weight:800">📊 تصدير Excel</button>
-        <button class="btn bp bsm" onclick="doPDF()" style="font-weight:800">📄 طباعة PDF</button>
+        <button class="btn bg bsm exp-btn" onclick="doXLS()" style="font-weight:800">📊 تصدير Excel</button>
+        <button class="btn bp bsm exp-btn" onclick="doPDF()" style="font-weight:800">📄 طباعة PDF</button>
         <button onclick="closeRov()" class="btn bo bsm" style="padding:6px 12px">✕ إغلاق</button>
       </div>
     </div>
@@ -3392,8 +3392,8 @@ function buildRCards(){
       +'<div class=\"ico\">'+d.ico+'</div><h3>'+d.nm+'</h3><p>'+d.desc+'</p>'
       +'<div class=\"cnt\" id=\"rcnt-'+d.id+'\">'+cnt.toLocaleString('ar-SA')+' سجل</div>'
       +'<div class=\"rbtns\">'
-      +'<button class=\"btn bg bsm\" onclick=\"xRep(\''+d.id+'\',\'xls\')\">📊 Excel</button>'
-      +'<button class=\"btn bp bsm\" onclick=\"xRep(\''+d.id+'\',\'pdf\')\">📄 PDF</button>'
+      +'<button class=\"btn bg bsm exp-btn\" onclick=\"xRep(\''+d.id+'\',\'xls\')\">📊 Excel</button>'
+      +'<button class=\"btn bp bsm exp-btn\" onclick=\"xRep(\''+d.id+'\',\'pdf\')\">📄 PDF</button>'
       +'</div></div>';
   }).join('');
 }
@@ -3406,6 +3406,7 @@ function refreshRCards(){
   });
 }
 function xRep(type,fmt){
+  if(!IS_ADMIN){toast('❌ التصدير متاح للأدمن فقط',true);return;}
   repType=type;
   var def=RDEFS.filter(function(d){return d.id===type;})[0]||{ico:'📊',nm:'تقرير'};
   document.getElementById('rtit').textContent=def.ico+' '+def.nm;
@@ -3567,6 +3568,7 @@ function tbl(hd,rows){
 
 // ════ EXPORT ════
 function doXLS(){
+  if(!IS_ADMIN){toast('❌ التصدير متاح للأدمن فقط',true);return;}
   if(!repRows.length){toast('⚠️ لا توجد بيانات',true);return;}
   var def=RDEFS.filter(function(d){return d.id===repType;})[0]||{nm:'تقرير'};
   var fname=def.nm.replace(/[^\u0600-\u06FFa-zA-Z0-9]/g,'_')+'_'+new Date().toLocaleDateString('en-CA');
@@ -3620,6 +3622,7 @@ function doXLS(){
   toast('✅ تم تحميل '+repRows.length.toLocaleString('ar-SA')+' سجل — Excel');
 }
 function doPDF(){
+  if(!IS_ADMIN){toast('❌ التصدير متاح للأدمن فقط',true);return;}
   var content=document.getElementById('rb').innerHTML;
   if(!content){toast('⚠️ افتح تقريراً أولاً',true);return;}
   var def=RDEFS.filter(function(d){return d.id===repType;})[0]||{nm:'تقرير'};
@@ -3732,6 +3735,9 @@ function lpTab(mode){
   document.getElementById('lp-pw').focus();
 }
 
+function setExportVisibility(){
+  document.querySelectorAll('.exp-btn').forEach(function(b){ b.style.display = IS_ADMIN ? '' : 'none'; });
+}
 function doLogin(){
   var pw  = document.getElementById('lp-pw').value.trim();
   var err = document.getElementById('lp-err');
@@ -3760,6 +3766,7 @@ function doLogin(){
     if(mbRep) mbRep.style.display = IS_ADMIN ? '' : 'none';
     var updBtn = document.getElementById('update-btn');
     if(updBtn) updBtn.style.display = IS_ADMIN ? 'inline-flex' : 'none';
+    setExportVisibility();
     fillAgentSelect();
     fCallsD = getLogs();
     renderCalls(); renderHome(); renderHealthScreen();
@@ -3811,6 +3818,7 @@ function doLogout(){
   if(agBtn) agBtn.style.display = 'none';
   var updBtnL = document.getElementById('update-btn');
   if(updBtnL) updBtnL.style.display = 'none';
+  setExportVisibility();
   renderHealthScreen();
 }
 
