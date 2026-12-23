@@ -795,66 +795,6 @@ select option { background: #0f172a; color: #fff; padding: 10px; }
 .rt tbody tr:nth-child(even) { background: rgba(255, 255, 255, 0.02); }
 .rt tbody tr:hover td { background: rgba(59,130,246,0.1); color: #fff; }
 
-/* ════ AI ASSISTANT CHAT WIDGET (`#chat` / `#chatbtn`) ════ */
-#chat {
-  position: fixed; bottom: 20px; left: 20px; width: 380px; height: 560px; background: rgba(15, 23, 42, 0.96);
- border: 1px solid rgba(59, 130, 246, 0.4); border-radius: 24px; display: none; flex-direction: column;
-  z-index: 400; box-shadow: 0 20px 80px rgba(0,0,0,0.8), 0 0 30px rgba(59, 130, 246, 0.3); overflow: hidden;
-}
-
-#chat.on { display: flex; animation: springUp 0.2s ease-out; }
-
-@keyframes springUp {
-  from { opacity: 0; transform: translateY(10px); }
-  to { opacity: 1; transform: none; }
-}
-
-#chh {
-  padding: 16px 20px; background: linear-gradient(135deg, #1e3a8a, rgba(15, 23, 42, 0.9));
-  border-bottom: 1px solid var(--brd); display: flex; align-items: center; justify-content: space-between;
-}
-#chh .ttl { font-size: 14px; font-weight: 900; font-family: 'Cairo', sans-serif; display: flex; align-items: center; gap: 8px; color: #fff; }
-
-.aipulse { width: 8px; height: 8px; border-radius: 50%; background: #10b981; box-shadow: 0 0 12px #10b981; animation: aipulseAnim 3s infinite; }
-@keyframes aipulseAnim { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.4); opacity: 0.5; } }
-
-#msgs { flex: 1; overflow-y: auto; padding: 16px; display: flex; flex-direction: column; gap: 12px; -webkit-overflow-scrolling: touch; }
-
-.msg { max-width: 88%; padding: 12px 16px; border-radius: 16px; font-size: 13px; line-height: 1.5; font-weight: 500; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
-.mai { background: rgba(30, 41, 59, 0.8); color: #fff; align-self: flex-start; border: 1px solid var(--brd); border-bottom-right-radius: 4px; }
-.mu { background: linear-gradient(135deg, var(--ac), #1d4ed8); color: #fff; align-self: flex-end; border-bottom-left-radius: 4px; font-weight: 700; }
-
-.mt { font-size: 10px; opacity: 0.5; margin-top: 6px; text-align: left; font-weight: 700; }
-
-.typing { padding: 12px 16px; display: flex; align-items: center; gap: 5px; background: rgba(30, 41, 59, 0.8); border-radius: 16px; border-bottom-right-radius: 4px; align-self: flex-start; border: 1px solid var(--brd); }
-.typing span { width: 6px; height: 6px; border-radius: 50%; background: #93c5fd; animation: typingAnim 0.8s infinite; }
-.typing span:nth-child(2) { animation-delay: 0.2s; } .typing span:nth-child(3) { animation-delay: 0.4s; }
-@keyframes typingAnim { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
-
-/* AI Interactive Action Suggestion Pills */
-.ai-sug-strip { display: flex; flex-wrap: wrap; gap: 6px; padding: 8px 16px 12px; background: rgba(7, 11, 20, 0.6); border-top: 1px solid var(--brd); }
-.ai-sug-pill { background: rgba(59, 130, 246, 0.2); border: 1px solid rgba(59, 130, 246, 0.4); color: #93c5fd; padding: 6px 12px; border-radius: 14px; font-size: 11px; font-weight: 800; cursor: pointer; transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease, width 0.2s ease, filter 0.2s ease; display: flex; align-items: center; gap: 4px; }
-.ai-sug-pill:hover { background: var(--ac); color: #fff; transform: translateY(-2px); box-shadow: 0 4px 12px rgba(59,130,246,0.5); }
-
-#ci { padding: 12px; background: rgba(15, 23, 42, 0.95); border-top: 1px solid var(--brd); display: flex; gap: 8px; }
-#ci input { flex: 1; background: rgba(7, 11, 20, 0.8); border: 1px solid var(--brd); border-radius: 14px; padding: 12px 16px; color: #fff; font-size: 13px; font-family: inherit; outline: none; font-weight: 600; }
-#ci input:focus { border-color: var(--ac); background: rgba(30, 41, 59, 0.9); }
-#ci button { background: linear-gradient(135deg, var(--ac), #1d4ed8); border: none; border-radius: 14px; padding: 10px 18px; color: #fff; cursor: pointer; font-size: 16px; font-weight: 900; box-shadow: 0 4px 15px rgba(59,130,246,0.4); transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s, color 0.2s, width 0.2s, filter 0.2s; }
-#ci button:hover { transform: scale(1.05); box-shadow: 0 6px 20px rgba(59,130,246,0.6); }
-
-#chatbtn {
-  position: fixed;
-  transform: translateZ(0); bottom: 24px; left: 24px; width: 64px; height: 64px;
-  background: linear-gradient(135deg, var(--ac), #1e40af, var(--cy)); background-size: 200% auto;
-  border-radius: 50%; border: 2px solid rgba(255,255,255,0.2); color: #fff; font-size: 28px; cursor: pointer; z-index: 399;
-  box-shadow: 0 10px 30px rgba(59, 130, 246, 0.6), 0 0 0 0 rgba(59,130,246,0.7); display: flex; align-items: center; justify-content: center;
-  animation: radarPulse 3.5s ease-in-out infinite; transition: transform 0.3s, opacity 0.3s, background-color 0.3s, border-color 0.3s, box-shadow 0.3s, color 0.3s, width 0.3s, filter 0.3s;
-}
-#chatbtn:hover { transform: scale(1.1) rotate(10deg); }
-
-@keyframes floatRobot { 0% { transform: translateY(0); } 100% { transform: translateY(-8px); } }
-@keyframes radarPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.85; } }
-
 /* ════ TOAST NOTIFICATION (`#toast`) ════ */
 #toast {
   position: fixed; bottom: 90px; left: 50%; transform: translateX(-50%) translateY(20px);
@@ -929,8 +869,6 @@ select option { background: #0f172a; color: #fff; padding: 10px; }
   .krow { grid-template-columns: repeat(2, 1fr); gap: 12px; }
   .rcs { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
   #mod { border-radius: 24px 24px 0 0; max-width: 100%; }
-  #chat { width: calc(100vw - 32px); left: 16px; bottom: 84px; }
-  #chatbtn { bottom: 84px; left: 16px; width: 56px; height: 56px; font-size: 24px; }
   #mob-nav { display: flex; }
   #swipe-dots { display: flex; }
 }
@@ -960,8 +898,6 @@ select option { background: #0f172a; color: #fff; padding: 10px; }
   .rsec { padding: 16px; border-radius: 18px; }
   .th { flex-direction: column; align-items: flex-start; padding: 14px 16px; gap: 10px; }
   .pgb { flex-direction: column; align-items: flex-start; padding: 12px 16px; }
-  #chat { width: 100vw; left: 0; right: 0; border-radius: 24px 24px 0 0; bottom: 0; height: 75vh; }
-  #chatbtn { bottom: 80px; left: 12px; width: 50px; height: 50px; font-size: 22px; }
   #toast { width: calc(100vw - 24px); font-size: 13px; padding: 12px 20px; }
   #mod { max-height: 95vh; border-radius: 24px 24px 0 0; }
   .cb { padding: 14px; font-size: 14px; }
@@ -999,273 +935,6 @@ select option { background: #0f172a; color: #fff; padding: 10px; }
   100% { background-position: 0% 50%; }
 }
 
-/* ════ WHATSAPP ORDERS SYSTEM ════ */
-.wo-tabs { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
-.wo-tab {
-  flex: 1; min-width: 130px; padding: 12px 16px; border: 2px solid var(--brd); border-radius: 14px;
-  cursor: pointer; font-size: 13px; font-weight: 800; font-family: 'Cairo', sans-serif;
-  background: rgba(15, 23, 42, 0.6); color: var(--t2); transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease, width 0.2s ease, filter 0.2s ease;
-  display: flex; align-items: center; justify-content: center; gap: 8px; text-align: center;
-}
-.wo-tab:hover { border-color: var(--ac); color: var(--t1); background: rgba(59, 130, 246, 0.1); }
-.wo-tab.on-central { border-color: #06b6d4; color: #06b6d4; background: rgba(6, 182, 212, 0.15); box-shadow: 0 0 15px rgba(6, 182, 212, 0.3); }
-.wo-tab.on-south { border-color: #10b981; color: #10b981; background: rgba(16, 185, 129, 0.15); box-shadow: 0 0 15px rgba(16, 185, 129, 0.3); }
-.wo-tab.on-north { border-color: #3b82f6; color: #3b82f6; background: rgba(59, 130, 246, 0.15); box-shadow: 0 0 15px rgba(59, 130, 246, 0.3); }
-.wo-tab.on-west { border-color: #f59e0b; color: #f59e0b; background: rgba(245, 158, 11, 0.15); box-shadow: 0 0 15px rgba(245, 158, 11, 0.3); }
-.wo-tab.on-east { border-color: #8b5cf6; color: #8b5cf6; background: rgba(139, 92, 246, 0.15); box-shadow: 0 0 15px rgba(139, 92, 246, 0.3); }
-
-.wo-header {
-  display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px;
-  flex-wrap: wrap; gap: 12px;
-}
-.wo-header h3 { font-size: 16px; font-weight: 900; font-family: 'Cairo', sans-serif; color: var(--t1); display: flex; align-items: center; gap: 8px; }
-.wo-count { font-size: 12px; color: var(--cy); font-weight: 800; background: rgba(6,182,212,0.1); padding: 4px 12px; border-radius: 10px; border: 1px solid rgba(6,182,212,0.2); }
-
-.wo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
-.wo-card {
-  background: var(--card); border: 1px solid var(--brd); border-radius: 20px; padding: 20px;
-  transition: border-color 0.2s ease, box-shadow 0.2s ease; position: relative; overflow: hidden;
-}
-.wo-card::before { content: ''; position: absolute; top: 0; right: 0; width: 4px; height: 100%; }
-.wo-card.south::before { background: #10b981; }
-.wo-card.north::before { background: #3b82f6; }
-.wo-card.west::before { background: #f59e0b; }
-.wo-card.east::before { background: #8b5cf6; }
-
-.wo-card:hover { border-color: rgba(255,255,255,0.2); box-shadow: 0 10px 30px rgba(0,0,0,0.4); }
-.wo-card-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px; }
-.wo-phone { font-size: 15px; font-weight: 800; color: var(--t1); display: flex; align-items: center; gap: 6px; }
-.wo-time { font-size: 11px; color: var(--t3); font-weight: 700; }
-.wo-notes { font-size: 13px; color: var(--t2); line-height: 1.6; margin-bottom: 12px; background: rgba(0,0,0,0.2); padding: 10px 14px; border-radius: 12px; min-height: 40px; }
-.wo-assign { font-size: 12px; color: var(--cy); font-weight: 800; margin-bottom: 12px; display: flex; align-items: center; gap: 6px; }
-.wo-actions { display: flex; gap: 8px; flex-wrap: wrap; }
-
-.wo-status {
-  display: inline-flex; align-items: center; gap: 5px; padding: 5px 12px; border-radius: 20px;
-  font-size: 11px; font-weight: 800; white-space: nowrap;
-}
-.wo-s-new { background: rgba(59,130,246,0.18); border: 1px solid rgba(59,130,246,0.4); color: #93c5fd; }
-.wo-s-interested { background: rgba(16,185,129,0.18); border: 1px solid rgba(16,185,129,0.4); color: #6ee7b7; }
-.wo-s-not_interested { background: rgba(239,68,68,0.18); border: 1px solid rgba(239,68,68,0.4); color: #fca5a5; }
-.wo-s-inquiry { background: rgba(245,158,11,0.18); border: 1px solid rgba(245,158,11,0.4); color: #fcd34d; }
-.wo-s-callback { background: rgba(6,182,212,0.18); border: 1px solid rgba(6,182,212,0.4); color: #67e8f9; }
-.wo-s-done { background: rgba(139,92,246,0.18); border: 1px solid rgba(139,92,246,0.4); color: #c4b5fd; }
-
-.wo-empty { text-align: center; padding: 40px 20px; color: var(--t3); font-weight: 700; font-size: 14px; }
-
-/* Order modal */
-#wo-ov {
-  position: fixed; inset: 0; background: rgba(0,0,0,0.9); z-index: 700; display: none;
-  align-items: center; justify-content: center; padding: 16px;
-}
-#wo-ov.on { display: flex; }
-#wo-mod {
-  background: rgba(15, 23, 42, 0.97); border: 1px solid rgba(37, 211, 102, 0.4);
-  border-radius: 24px; width: 100%; max-width: 480px; max-height: 90vh; overflow-y: auto;
-  box-shadow: 0 30px 100px rgba(0,0,0,0.9), 0 0 40px rgba(37, 211, 102, 0.15);
-  animation: modIn 0.18s ease;
-}
-.wo-mod-head {
-  padding: 18px 24px; border-bottom: 1px solid var(--brd);
-  background: linear-gradient(135deg, rgba(37, 211, 102, 0.2), rgba(15, 23, 42, 0.9));
-  display: flex; align-items: center; justify-content: space-between;
-}
-.wo-mod-head h3 { font-size: 16px; font-weight: 900; color: #fff; display: flex; align-items: center; gap: 8px; font-family: 'Cairo', sans-serif; }
-.wo-mod-body { padding: 24px; }
-.wo-fg { margin-bottom: 16px; }
-.wo-fg label { font-size: 12px; color: var(--t2); font-weight: 800; display: flex; align-items: center; gap: 6px; margin-bottom: 8px; }
-.wo-fg input, .wo-fg select, .wo-fg textarea {
-  width: 100%; background: rgba(7, 11, 20, 0.8); border: 1px solid var(--brd); border-radius: 12px;
-  color: var(--t1); padding: 12px 16px; font-size: 14px; font-family: inherit; outline: none; font-weight: 600;
-  transition: border-color 0.2s ease;
-}
-.wo-fg input:focus, .wo-fg select:focus, .wo-fg textarea:focus {
-  border-color: #25d366; box-shadow: 0 0 0 3px rgba(37, 211, 102, 0.2);
-}
-.wo-fg textarea { min-height: 80px; resize: vertical; }
-.wo-phone-row { display: flex; gap: 8px; }
-.wo-phone-row input { flex: 1; }
-.wo-wa-btn {
-  background: linear-gradient(135deg, #25d366, #128c7e); color: #fff; border: none; border-radius: 12px;
-  padding: 12px 16px; cursor: pointer; font-size: 18px; transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease, width 0.2s ease, filter 0.2s ease;
-  display: flex; align-items: center; justify-content: center; min-width: 48px;
-}
-.wo-wa-btn:hover { transform: scale(1.05); box-shadow: 0 4px 15px rgba(37, 211, 102, 0.5); }
-
-.wo-save-btn {
-  width: 100%; padding: 14px; background: linear-gradient(135deg, #25d366, #128c7e);
-  border: none; border-radius: 14px; color: #fff; font-size: 15px; font-weight: 900;
-  font-family: 'Cairo', sans-serif; cursor: pointer; transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease, width 0.2s ease, filter 0.2s ease;
-  box-shadow: 0 8px 25px rgba(37, 211, 102, 0.4); margin-top: 8px;
-}
-.wo-save-btn:hover { transform: translateY(-2px); box-shadow: 0 12px 35px rgba(37, 211, 102, 0.6); }
-.wo-save-btn:active { transform: scale(0.97); }
-
-.wo-history { margin-top: 20px; }
-.wo-history h4 { font-size: 14px; font-weight: 900; color: var(--t1); margin-bottom: 12px; display: flex; align-items: center; gap: 6px; }
-.wo-hist-item {
-  display: flex; align-items: flex-start; gap: 10px; padding: 10px; border-radius: 10px;
-  margin-bottom: 8px; background: rgba(0,0,0,0.2); border: 1px solid rgba(255,255,255,0.05);
-}
-.wo-hist-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; margin-top: 5px; }
-.wo-hist-info { flex: 1; }
-.wo-hist-status { font-size: 12px; font-weight: 800; margin-bottom: 2px; }
-.wo-hist-notes { font-size: 11px; color: var(--t2); line-height: 1.4; }
-.wo-hist-meta { font-size: 10px; color: var(--t3); margin-top: 4px; display: flex; gap: 8px; }
-
-@media(max-width: 600px) {
-  .wo-grid { grid-template-columns: 1fr; }
-  .wo-tabs { gap: 6px; }
-  .wo-tab { min-width: 0; padding: 10px 8px; font-size: 12px; }
-}
-
-
-/* ════ REGION DASHBOARD ════ */
-.rg-dash{margin-bottom:24px}
-.rg-title{font-size:18px;font-weight:900;color:var(--t1);margin-bottom:14px;display:flex;align-items:center;gap:8px}
-.rg-title span{font-size:22px}
-.rg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
-.rg-card{background:var(--card);border:1px solid var(--brd);border-radius:18px;padding:18px;position:relative;overflow:hidden;transition:border-color .2s ease,box-shadow .2s ease}
-.rg-card:hover{border-color:var(--ac);box-shadow:0 12px 30px -8px rgba(59,130,246,.18);transform:translateY(-4px)}
-a.rg-card,a.rg-card:hover,a.rg-card:active,a.rg-card:visited{color:inherit;text-decoration:none;display:block}
-.rg-card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
-.rg-card-name{font-size:15px;font-weight:900;display:flex;align-items:center;gap:6px}
-.rg-card-dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex-shrink:0}
-.rg-card-pct{font-size:12px;font-weight:800;padding:3px 10px;border-radius:10px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08)}
-.rg-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.rg-st{background:rgba(255,255,255,.03);border-radius:12px;padding:10px 12px;text-align:center}
-.rg-st-v{font-size:20px;font-weight:900;line-height:1.2}
-.rg-st-l{font-size:10px;font-weight:700;color:var(--t3);margin-top:2px}
-.rg-bar-wrap{margin-top:12px;background:rgba(255,255,255,.06);border-radius:8px;height:8px;overflow:hidden}
-.rg-bar{height:100%;border-radius:8px;transition:width .6s ease}
-.rg-card::before{content:'';position:absolute;top:0;left:0;width:100%;height:3px}
-.rg-c-wosta::before{background:linear-gradient(90deg,#3b82f6,#06b6d4)}
-.rg-c-gharb::before{background:linear-gradient(90deg,#f59e0b,#eab308)}
-.rg-c-sharq::before{background:linear-gradient(90deg,#8b5cf6,#a78bfa)}
-.rg-c-shmal::before{background:linear-gradient(90deg,#06b6d4,#22d3ee)}
-.rg-c-janob::before{background:linear-gradient(90deg,#10b981,#34d399)}
-.rg-c-madina::before{background:linear-gradient(90deg,#f97316,#fb923c)}
-.rg-c-other::before{background:linear-gradient(90deg,#64748b,#94a3b8)}
-@media(max-width:900px){.rg-grid{grid-template-columns:1fr 1fr;gap:10px}.rg-card{padding:14px}.rg-st-v{font-size:16px}.rg-card-name{font-size:13px}}
-@media(max-width:500px){.rg-grid{grid-template-columns:1fr;gap:8px}.rg-stats{gap:6px}.rg-st{padding:8px}}
-
-/* ════ SUPERVISOR FOLLOW-UP MODAL ════ */
-#sup-ov {
-  position: fixed; inset: 0; background: rgba(0,0,0,0.92); z-index: 800;
-  display: none; align-items: center; justify-content: center; padding: 16px;
-}
-#sup-ov.on { display: flex; }
-#sup-mod {
-  background: rgba(15,23,42,0.98); border: 1px solid rgba(139,92,246,0.5);
-  border-radius: 24px; width: 100%; max-width: 500px; max-height: 90vh; overflow-y: auto;
-  box-shadow: 0 30px 100px rgba(0,0,0,0.9), 0 0 40px rgba(139,92,246,0.2);
-  animation: modIn 0.18s ease;
-}
-.sup-head {
-  padding: 18px 24px; border-bottom: 1px solid var(--brd);
-  background: linear-gradient(135deg, rgba(139,92,246,0.3), rgba(15,23,42,0.9));
-  display: flex; align-items: center; justify-content: space-between;
-}
-.sup-head h3 { font-size:16px; font-weight:900; color:#e9d5ff; display:flex; align-items:center; gap:8px; font-family:'Cairo',sans-serif; }
-.sup-body { padding: 24px; }
-.sup-hist-item {
-  display: flex; align-items: flex-start; gap: 10px; padding: 12px;
-  border-radius: 12px; margin-bottom: 10px;
-  background: rgba(139,92,246,0.08); border: 1px solid rgba(139,92,246,0.2);
-}
-.sup-hist-dot { width: 8px; height: 8px; border-radius: 50%; background: #8b5cf6; flex-shrink: 0; margin-top: 5px; box-shadow: 0 0 8px #8b5cf6; }
-.sup-hist-info { flex: 1; }
-.sup-hist-text { font-size: 13px; color: var(--t1); font-weight: 600; line-height: 1.5; margin-bottom: 4px; }
-.sup-hist-meta { font-size: 10px; color: var(--t3); font-weight: 700; display: flex; gap: 8px; }
-
-/* ════ TRANSFER REGION MODAL ════ */
-#transfer-ov {
-  position: fixed; inset: 0; background: rgba(0,0,0,0.92); z-index: 800;
-  display: none; align-items: center; justify-content: center; padding: 16px;
-}
-#transfer-ov.on { display: flex; }
-#transfer-mod {
-  background: rgba(15,23,42,0.98); border: 1px solid rgba(245,158,11,0.5);
-  border-radius: 24px; width: 100%; max-width: 420px;
-  box-shadow: 0 30px 100px rgba(0,0,0,0.9), 0 0 40px rgba(245,158,11,0.2);
-  animation: modIn 0.18s ease;
-}
-.transfer-head {
-  padding: 18px 24px; border-bottom: 1px solid var(--brd);
-  background: linear-gradient(135deg, rgba(245,158,11,0.25), rgba(15,23,42,0.9));
-  display: flex; align-items: center; justify-content: space-between;
-}
-.transfer-head h3 { font-size:16px; font-weight:900; color:#fcd34d; display:flex; align-items:center; gap:8px; font-family:'Cairo',sans-serif; }
-.transfer-body { padding: 24px; }
-.region-btn {
-  display: flex; align-items: center; gap: 12px; width: 100%; padding: 14px 18px;
-  border-radius: 14px; border: 2px solid var(--brd); background: rgba(15,23,42,0.6);
-  cursor: pointer; font-size: 14px; font-weight: 800; font-family: inherit;
-  color: var(--t1); transition: transform 0.2s ease, opacity 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease, color 0.2s ease, width 0.2s ease, filter 0.2s ease; margin-bottom: 10px; text-align: right;
-}
-.region-btn:hover { transform: translateX(-4px); }
-.region-btn.r-central:hover { border-color: #06b6d4; background: rgba(6,182,212,0.15); color: #06b6d4; }
-.region-btn.r-south:hover { border-color: #10b981; background: rgba(16,185,129,0.15); color: #10b981; }
-.region-btn.r-north:hover { border-color: #3b82f6; background: rgba(59,130,246,0.15); color: #3b82f6; }
-.region-btn.r-west:hover { border-color: #f59e0b; background: rgba(245,158,11,0.15); color: #f59e0b; }
-.region-btn.r-east:hover { border-color: #8b5cf6; background: rgba(139,92,246,0.15); color: #8b5cf6; }
-
-
-/* ════ NOTIFICATIONS CENTER ════ */
-#notif-wrap{position:relative}
-#notif-btn{position:relative;width:42px;height:42px;border-radius:12px;border:1px solid rgba(59,130,246,0.35);background:rgba(15,23,42,0.85);color:#fff;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 25px rgba(0,0,0,0.35);transition: transform .2s ease, opacity .2s ease, background-color .2s ease, border-color .2s ease, box-shadow .2s ease, color .2s ease, width .2s ease, filter .2s ease}
-#notif-btn:hover{transform:translateY(-2px);border-color:var(--ac);box-shadow:0 8px 20px rgba(59,130,246,0.25)}
-#notif-badge{position:absolute;top:-6px;left:-6px;min-width:20px;height:20px;padding:0 6px;border-radius:999px;background:linear-gradient(135deg,var(--rd),#b91c1c);color:#fff;font-size:10px;font-weight:900;display:none;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(239,68,68,.55)}
-#notif-panel{display:none;position:absolute;top:54px;left:0;width:360px;max-width:min(92vw,360px);background:rgba(15,23,42,.97);border:1px solid rgba(59,130,246,.22);border-radius:22px;box-shadow:0 25px 80px rgba(0,0,0,.75);overflow:hidden;z-index:450}
-#notif-panel.on{display:block;animation: modIn 0.18s ease}
-.nh{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid rgba(255,255,255,.08);background:linear-gradient(135deg,rgba(30,58,138,.75),rgba(15,23,42,.95))}
-.nh h3{font-size:14px;font-weight:900;font-family:'Cairo',sans-serif;color:#fff;display:flex;align-items:center;gap:8px}
-#notif-list{max-height:420px;overflow:auto;padding:10px}
-.notif-item{padding:12px 12px 12px 14px;border:1px solid rgba(255,255,255,.07);border-radius:14px;background:rgba(255,255,255,.03);margin-bottom:8px;cursor:pointer;transition: transform .2s ease, opacity .2s ease, background-color .2s ease, border-color .2s ease, box-shadow .2s ease, color .2s ease, width .2s ease, filter .2s ease;position:relative}
-.notif-item:hover{transform:translateY(-2px);border-color:rgba(59,130,246,.28);background:rgba(59,130,246,.08)}
-.notif-item.unread{border-right:4px solid var(--ac)}
-.notif-title{font-size:13px;font-weight:900;color:#f8fafc;margin-bottom:5px;display:flex;align-items:center;gap:7px}
-.notif-text{font-size:12px;color:var(--t2);line-height:1.7}
-.notif-meta{font-size:10px;color:var(--t3);margin-top:8px;font-weight:800;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.notif-del-btn{position:absolute;top:10px;left:10px;width:28px;height:28px;border:none;border-radius:8px;background:rgba(239,68,68,.12);color:#fca5a5;cursor:pointer;font-size:13px;font-weight:900;display:flex;align-items:center;justify-content:center;transition: transform .2s ease, opacity .2s ease, background-color .2s ease, border-color .2s ease, box-shadow .2s ease, color .2s ease, width .2s ease, filter .2s ease}
-.notif-del-btn:hover{background:rgba(239,68,68,.24);color:#fff;transform:scale(1.06)}
-.notif-empty{padding:24px 14px;text-align:center;color:var(--t3);font-weight:700}
-.notif-pill{font-size:10px;font-weight:900;padding:2px 8px;border-radius:999px;border:1px solid transparent}
-.notif-danger{border-color:rgba(239,68,68,.22);background:rgba(239,68,68,.05)}
-.notif-warn{border-color:rgba(245,158,11,.20);background:rgba(245,158,11,.05)}
-.notif-info{border-color:rgba(59,130,246,.18);background:rgba(59,130,246,.045)}
-.notif-success{border-color:rgba(16,185,129,.18);background:rgba(16,185,129,.045)}
-.notif-danger .notif-pill{background:rgba(239,68,68,.16);color:#fca5a5;border-color:rgba(239,68,68,.28)}
-.notif-warn .notif-pill{background:rgba(245,158,11,.16);color:#fcd34d;border-color:rgba(245,158,11,.28)}
-.notif-info .notif-pill{background:rgba(59,130,246,.16);color:#93c5fd;border-color:rgba(59,130,246,.28)}
-.notif-success .notif-pill{background:rgba(16,185,129,.16);color:#6ee7b7;border-color:rgba(16,185,129,.28)}
-.notif-legend{display:flex;gap:6px;flex-wrap:wrap;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.06);background:rgba(255,255,255,.025)}
-.notif-legend span{font-size:10px;font-weight:900;padding:4px 8px;border-radius:999px;border:1px solid transparent}
-.notif-legend .lg-danger{background:rgba(239,68,68,.16);color:#fca5a5;border-color:rgba(239,68,68,.28)}
-.notif-legend .lg-warn{background:rgba(245,158,11,.16);color:#fcd34d;border-color:rgba(245,158,11,.28)}
-.notif-legend .lg-info{background:rgba(59,130,246,.16);color:#93c5fd;border-color:rgba(59,130,246,.28)}
-.notif-legend .lg-success{background:rgba(16,185,129,.16);color:#6ee7b7;border-color:rgba(16,185,129,.28)}
-.notif-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-bottom:1px solid rgba(255,255,255,.06);background:rgba(255,255,255,.02);flex-wrap:wrap}
-.notif-filters{display:flex;gap:6px;flex-wrap:wrap}
-.notif-filter-btn{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);color:var(--t2);padding:5px 9px;border-radius:999px;font-size:10px;font-weight:900;cursor:pointer;font-family:inherit;transition: transform .2s ease, opacity .2s ease, background-color .2s ease, border-color .2s ease, box-shadow .2s ease, color .2s ease, width .2s ease, filter .2s ease}
-.notif-filter-btn:hover{transform:translateY(-1px);color:#fff;border-color:rgba(59,130,246,.28)}
-.notif-filter-btn.on{background:rgba(59,130,246,.18);border-color:rgba(59,130,246,.38);color:#fff;box-shadow:0 0 12px rgba(59,130,246,.22)}
-#overdue-indicator{display:none;font-size:11px;font-weight:900;padding:6px 10px;border-radius:12px;background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.25);color:#fca5a5;white-space:nowrap}
-#settings-btn{width:42px;height:42px;border-radius:12px;border:1px solid rgba(139,92,246,.35);background:rgba(15,23,42,.85);color:#fff;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 25px rgba(0,0,0,.35);transition: transform .2s ease, opacity .2s ease, background-color .2s ease, border-color .2s ease, box-shadow .2s ease, color .2s ease, width .2s ease, filter .2s ease}
-#settings-btn:hover{transform:translateY(-2px);border-color:var(--pu);box-shadow:0 8px 20px rgba(139,92,246,.25)}
-#set-ov{position:fixed;inset:0;background:rgba(0,0,0,.92);z-index:850;display:none;align-items:center;justify-content:center;padding:16px}
-#set-ov.on{display:flex}
-#set-mod{background:rgba(15,23,42,.98);border:1px solid rgba(139,92,246,.35);border-radius:24px;width:100%;max-width:540px;max-height:90vh;overflow:auto;box-shadow:0 30px 100px rgba(0,0,0,.85),0 0 40px rgba(139,92,246,.15)}
-.set-head{padding:18px 22px;border-bottom:1px solid var(--brd);display:flex;align-items:center;justify-content:space-between;background:linear-gradient(135deg,rgba(139,92,246,.28),rgba(15,23,42,.92))}
-.set-head h3{font-size:17px;font-weight:900;font-family:'Cairo',sans-serif;color:#fff;display:flex;align-items:center;gap:8px}
-.set-body{padding:22px}
-.set-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 16px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);border-radius:16px;margin-bottom:12px;flex-wrap:wrap}
-.set-row .meta{flex:1;min-width:160px}.set-row .ttl{font-size:13px;font-weight:900;color:#fff;margin-bottom:4px}.set-row .sub{font-size:11px;color:var(--t2);line-height:1.6}.set-actions{display:flex;gap:8px;flex-wrap:wrap}.set-state{font-size:11px;font-weight:900;padding:5px 10px;border-radius:999px}.state-on{background:rgba(16,185,129,.16);color:#6ee7b7;border:1px solid rgba(16,185,129,.25)}.state-off{background:rgba(239,68,68,.14);color:#fca5a5;border:1px solid rgba(239,68,68,.22)}
-.urgent-stack{position:fixed;left:20px;top:20px;z-index:950;display:flex;flex-direction:column;gap:10px;pointer-events:none;max-width:min(92vw,360px)}
-.urgent-pop{pointer-events:auto;background:rgba(15,23,42,.98);border:1px solid rgba(239,68,68,.35);border-right:4px solid var(--rd);border-radius:18px;padding:14px 14px 12px;box-shadow:0 20px 60px rgba(0,0,0,.7),0 0 20px rgba(239,68,68,.16);animation: modIn 0.18s ease}.urgent-pop .u-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}.urgent-pop .u-ttl{font-size:13px;font-weight:900;color:#fff;display:flex;align-items:center;gap:8px}.urgent-pop .u-txt{font-size:12px;color:var(--t2);line-height:1.7}.urgent-pop .u-btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.urgent-pop .u-close{background:none;border:none;color:#fca5a5;cursor:pointer;font-size:16px;font-weight:900}
-@media(max-width:700px){.urgent-stack{left:12px;right:12px;max-width:none;top:12px}}
-
-
 /* ════ CALENDAR ════ */
 .cal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:16px}
 .cal-month{font-size:18px;font-weight:900;font-family:'Cairo',sans-serif;color:#fff}
@@ -1285,28 +954,11 @@ a.rg-card,a.rg-card:hover,a.rg-card:active,a.rg-card:visited{color:inherit;text-
 .cal-mini{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:12px;text-align:center}
 .cal-mini .v{font-size:18px;font-weight:900;color:#93c5fd}
 .cal-mini .l{font-size:10px;font-weight:800;color:var(--t3);margin-top:4px}
-@media(max-width:700px){#notif-panel{left:auto;right:0;width:min(92vw,340px)}.cal-day{min-height:86px;padding:8px}.cal-grid,.cal-weekdays{gap:6px}.cal-num{font-size:12px}.cal-chip{font-size:9px;padding:3px 5px}}
-
-
-/* WhatsApp assistant */
-.wa-assistant-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:16px;margin:16px 0}
-.wa-assistant-card{background:rgba(15,23,42,.78);border:1px solid var(--brd);border-radius:20px;padding:20px;box-shadow:0 12px 30px rgba(0,0,0,.16)}
-.wa-assistant-card h3{font:900 16px 'Cairo',sans-serif;margin-bottom:8px}
-.wa-assistant-card p{color:var(--t2);font-size:13px;line-height:1.8}
-.wa-assistant-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:14px}
-.wa-assistant-field{display:flex;flex-direction:column;gap:6px;margin-top:13px}
-.wa-assistant-field label{font-size:12px;color:var(--t2);font-weight:800}
-.wa-assistant-field input,.wa-assistant-field textarea{width:100%;background:rgba(2,6,23,.65);border:1px solid var(--brd);border-radius:12px;padding:11px 13px;color:var(--t1);font:600 14px 'Tajawal',sans-serif;outline:none}
-.wa-assistant-field input:focus,.wa-assistant-field textarea:focus{border-color:var(--gr)}
-.wa-assistant-field textarea{min-height:92px;resize:vertical;line-height:1.7}
-.wa-assistant-status{display:inline-flex;align-items:center;gap:7px;padding:7px 11px;border-radius:99px;background:rgba(245,158,11,.12);color:#fcd34d;border:1px solid rgba(245,158,11,.24);font-size:12px;font-weight:900}
-.wa-assistant-note{margin-top:14px;padding:12px 14px;border-radius:13px;border:1px solid rgba(245,158,11,.24);background:rgba(245,158,11,.08);color:#fde68a;font-size:12px;line-height:1.8}
-.wa-reply-box{min-height:75px;padding:13px;border-radius:14px;background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.2);color:#d1fae5;line-height:1.8;font-size:14px;white-space:pre-wrap;margin-top:12px}
-@media(max-width:760px){.wa-assistant-grid{grid-template-columns:1fr}.wa-assistant-card{padding:16px}}
+@media(max-width:700px){.cal-day{min-height:86px;padding:8px}.cal-grid,.cal-weekdays{gap:6px}.cal-num{font-size:12px}.cal-chip{font-size:9px;padding:3px 5px}}
 
 
 /* ════ LIGHTWEIGHT / PERFORMANCE ════ */
-html.anim-paused .cosmic-orb, html.anim-paused #chatbtn, html.anim-paused .aipulse, html.anim-paused .warn { animation-play-state: paused; }
+html.anim-paused .cosmic-orb, html.anim-paused .warn { animation-play-state: paused; }
 @media (max-width: 768px) {
   .orb-3, .orb-4 { display: none; }
   .cosmic-orb { opacity: 0.15; }
@@ -1395,8 +1047,6 @@ html.anim-paused .cosmic-orb, html.anim-paused #chatbtn, html.anim-paused .aipul
     <div class="sbn" onclick="nav('calls',this)"><span class="ico">📞</span>سجل الاتصالات<span class="bdg" id="nb-calls">0</span></div>
     <div class="sbn" onclick="nav('calendar',this)"><span class="ico">🗓️</span>التقويم<span class="bdg" id="nb-calendar">0</span></div>
     <div class="sbn" onclick="nav('rep',this)"><span class="ico">📋</span>التقارير</div>
-    <div class="sbn" onclick="nav('orders',this)" style="border-top:1px solid rgba(255,255,255,0.08);margin-top:8px;padding-top:12px"><span class="ico">💬</span>أوامر الواتساب<span class="bdg" id="nb-orders">0</span></div>
-    <div class="sbn" onclick="nav('wa-assistant',this)"><span class="ico">🤖</span>مساعد واتساب AI</div>
     <div class="sbn" id="sb-agents-item" style="display:none;border-top:1px solid rgba(255,255,255,0.08);margin-top:8px;padding-top:8px" onclick="openAgentsMgr()">
       <span class="ico">👥</span>إدارة فريق العمل
     </div>
@@ -1419,37 +1069,6 @@ html.anim-paused .cosmic-orb, html.anim-paused #chatbtn, html.anim-paused .aipul
     <div style="display:flex;align-items:center;gap:12px;flex-shrink:0">
       <div id="live-clock">🕐 جاري التحديث...</div>
       <span id="admin-badge">🛡️ المدير</span>
-      <span id="overdue-indicator">⏰ متأخرون: 0</span>
-      <button id="settings-btn" onclick="openSettings()" title="الإعدادات">⚙️</button>
-      <div id="notif-wrap">
-        <button id="notif-btn" onclick="toggleNotifPanel(event)" title="الإشعارات">🔔<span id="notif-badge">0</span></button>
-        <div id="notif-panel">
-          <div class="nh">
-            <h3>🔔 إشعارات النظام</h3>
-            <div style="display:flex;gap:8px;align-items:center">
-              <button class="btn bo bxs" onclick="markAllNotificationsRead();event.stopPropagation();">✓ قراءة الكل</button>
-              <button class="btn bo bxs" onclick="toggleNotifPanel(event)">✕</button>
-            </div>
-          </div>
-          <div class="notif-legend">
-            <span class="lg-danger">عاجل</span>
-            <span class="lg-warn">متوسط</span>
-            <span class="lg-info">عادي</span>
-            <span class="lg-success">تم التنفيذ</span>
-          </div>
-          <div class="notif-toolbar">
-            <div class="notif-filters">
-              <button class="notif-filter-btn on" data-filter="all" onclick="setNotifFilter('all',this);event.stopPropagation();">الكل</button>
-              <button class="notif-filter-btn" data-filter="danger" onclick="setNotifFilter('danger',this);event.stopPropagation();">عاجل</button>
-              <button class="notif-filter-btn" data-filter="warn" onclick="setNotifFilter('warn',this);event.stopPropagation();">متوسط</button>
-              <button class="notif-filter-btn" data-filter="info" onclick="setNotifFilter('info',this);event.stopPropagation();">عادي</button>
-              <button class="notif-filter-btn" data-filter="success" onclick="setNotifFilter('success',this);event.stopPropagation();">تم التنفيذ</button>
-            </div>
-          </div>
-          <div id="notif-list"></div>
-        </div>
-      </div>
-      <button class="btn ba bsm" onclick="toggleChat()" style="box-shadow:0 0 15px rgba(59,130,246,0.6)">🤖 مساعد AI</button>
       <span id="fb-indicator" style="display:none;font-size:11px;font-weight:800;padding:4px 10px;border-radius:10px;background:rgba(16,185,129,0.15);border:1px solid rgba(16,185,129,0.3);color:#10b981;cursor:default" title="حالة الاتصال السحابي">☁️ متصل</span>
       <button id="logout-btn" onclick="doLogout()">خروج ✕</button>
     </div>
@@ -1497,7 +1116,6 @@ html.anim-paused .cosmic-orb, html.anim-paused #chatbtn, html.anim-paused .aipul
     </div>
     <div class="dash-section-title">أوامر الواتساب حسب المناطق</div>
     <!-- REGION DASHBOARD -->
-    <div class="rg-dash" id="rg-dash"></div>
     <div class="dash-section-title">آخر النشاط</div>
     <div class="tc">
       <div class="th"><h3>🕐 آخر الاتصالات المسجلة</h3></div>
@@ -1665,50 +1283,6 @@ html.anim-paused .cosmic-orb, html.anim-paused #chatbtn, html.anim-paused .aipul
     </div>
   </div>
 
-  <!-- WHATSAPP ORDERS -->
-  <div class="pg" id="pg-orders">
-    <div class="wo-tabs">
-      <div class="wo-tab on-central" onclick="woSetRegion('central',this)">🔵 الوسطى</div>
-      <div class="wo-tab" onclick="woSetRegion('south',this)">🟢 الجنوبية</div>
-      <div class="wo-tab" onclick="woSetRegion('north',this)">🔷 الشمالية</div>
-      <div class="wo-tab" onclick="woSetRegion('west',this)">🟡 الغربية</div>
-      <div class="wo-tab" onclick="woSetRegion('east',this)">🟣 الشرقية</div>
-    </div>
-    <div class="wo-header">
-      <h3 id="wo-title">🔵 أوامر المنطقة الوسطى</h3>
-      <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
-        <span class="wo-count" id="wo-cnt">0 أمر</span>
-        <button class="btn ba bsm" onclick="woOpenAdd()" style="background:linear-gradient(135deg,#25d366,#128c7e);box-shadow:0 4px 15px rgba(37,211,102,0.4)">➕ إضافة أمر</button>
-      </div>
-    </div>
-    <div class="wo-grid" id="wo-grid"></div>
-  </div>
-  <!-- WHATSAPP AI ASSISTANT -->
-  <div class="pg" id="pg-wa-assistant">
-    <div class="wa-assistant-card" style="display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;background:linear-gradient(120deg,rgba(16,185,129,.13),rgba(15,23,42,.84));">
-      <div><h3 style="font-size:20px">🤖 مساعد واتساب Smell KSA</h3><p>افتح واتساب ويب من هنا، وجهّز ردوداً مقترحة للعملاء من لوحة النظام.</p></div>
-      <div class="wa-assistant-row" style="margin:0"><span class="wa-assistant-status">● غير مربوط بواتساب</span><button class="btn ba" style="background:linear-gradient(135deg,#25d366,#128c7e);color:#fff" onclick="openWhatsAppWeb()">💬 فتح WhatsApp Web</button></div>
-    </div>
-    <div class="wa-assistant-grid">
-      <section class="wa-assistant-card">
-        <h3>📝 تجربة اقتراح رد</h3>
-        <p>الصق رسالة العميل لتحصل على مسودة رد سريعة. هذه النسخة تجريبية وتستخدم قواعد محلية؛ لا تقرأ محادثات واتساب ولا ترسل الرسائل تلقائياً.</p>
-        <div class="wa-assistant-field"><label for="wa-test-phone">رقم العميل (اختياري لفتح المحادثة)</label><input id="wa-test-phone" type="tel" inputmode="tel" placeholder="05xxxxxxxx" dir="ltr"></div>
-        <div class="wa-assistant-field"><label for="wa-test-message">رسالة العميل</label><textarea id="wa-test-message" placeholder="مثال: السلام عليكم، كم سعر المنتج؟"></textarea></div>
-        <div class="wa-assistant-row"><button class="btn ba" onclick="waSuggestReply()">✨ اقترح رداً</button><button class="btn bo" onclick="waOpenCustomerChat()">↗ فتح محادثة العميل</button></div>
-        <div id="wa-reply-result" class="wa-reply-box" aria-live="polite">سيظهر الرد المقترح هنا…</div>
-        <div class="wa-assistant-row"><button class="btn bo bsm" onclick="waCopyReply()">📋 نسخ الرد</button></div>
-      </section>
-      <section class="wa-assistant-card">
-        <h3>⚙️ إعدادات المساعد</h3>
-        <p>خصص اسم النشاط ورسالة الترحيب. تُحفظ هذه الإعدادات على هذا المتصفح فقط.</p>
-        <div class="wa-assistant-field"><label for="wa-business-name">اسم النشاط</label><input id="wa-business-name" type="text" placeholder="Smell KSA"></div>
-        <div class="wa-assistant-field"><label for="wa-greeting">رسالة الترحيب</label><textarea id="wa-greeting" placeholder="أهلاً بك في Smell KSA 🌸 كيف نقدر نخدمك؟"></textarea></div>
-        <div class="wa-assistant-row"><button class="btn bg" onclick="saveWASettings()">💾 حفظ الإعدادات</button><button class="btn bo" onclick="waRequireOfficialSetup()">⚡ تفعيل الرد الآلي</button></div>
-        <div class="wa-assistant-note"><strong>مهم:</strong> الرد الآلي الحقيقي يحتاج ربطاً بخادم آمن وواجهة WhatsApp Business Cloud API وخدمة ذكاء اصطناعي. لا يمكن لصفحة الويب التحكم بمحادثات WhatsApp Web أو الرد نيابةً عنك. لم يتم تفعيل إرسال تلقائي في هذه النسخة.</div>
-      </section>
-    </div>
-  </div>
   <!-- REPORTS -->
   <div class="pg" id="pg-rep"><div class="rcs" id="rcs"></div></div>
 
@@ -1763,18 +1337,6 @@ html.anim-paused .cosmic-orb, html.anim-paused #chatbtn, html.anim-paused .aipul
           <textarea id="lg-notes" rows="3" placeholder="اكتب أهم النقاط التي تم مناقشتها مع العميل..." style="font-size:14px;padding:12px"></textarea>
         </div>
         <button class="btn ba" onclick="saveLog()" style="width:100%;justify-content:center;padding:16px;font-size:16px;font-weight:900;font-family:'Cairo',sans-serif;letter-spacing:0.5px;box-shadow:0 10px 25px rgba(59,130,246,0.6)">💾 حفظ السجل وتحديث بيانات العميل</button>
-        <!-- زرار تحويل الأمر للمنطقة -->
-        <div style="margin-top:16px;padding:16px;background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.25);border-radius:16px">
-          <div style="font-size:13px;font-weight:900;color:#fcd34d;margin-bottom:10px;display:flex;align-items:center;gap:8px">🔄 تحويل الأمر لمنطقة واتساب</div>
-          <div style="font-size:11px;color:var(--t2);font-weight:600;margin-bottom:12px;line-height:1.5">لو العميل من منطقة مختلفة أو محتاج يتحول لمشرف منطقة معينة، اضغط الزرار ده</div>
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
-            <button onclick="openTransferFromModal('central')" class="btn bo bsm" style="justify-content:center;font-size:11px;border-color:rgba(6,182,212,0.4);color:#67e8f9">🔵 تحويل للوسطى</button>
-            <button onclick="openTransferFromModal('south')" class="btn bo bsm" style="justify-content:center;font-size:11px;border-color:rgba(16,185,129,0.4);color:#6ee7b7">🟢 تحويل للجنوبية</button>
-            <button onclick="openTransferFromModal('north')" class="btn bo bsm" style="justify-content:center;font-size:11px;border-color:rgba(59,130,246,0.4);color:#93c5fd">🔷 تحويل للشمالية</button>
-            <button onclick="openTransferFromModal('west')" class="btn bo bsm" style="justify-content:center;font-size:11px;border-color:rgba(245,158,11,0.4);color:#fcd34d">🟡 تحويل للغربية</button>
-            <button onclick="openTransferFromModal('east')" class="btn bo bsm" style="grid-column:1/-1;justify-content:center;font-size:11px;border-color:rgba(139,92,246,0.4);color:#c4b5fd">🟣 تحويل للشرقية</button>
-          </div>
-        </div>
       </div>
       <div style="background:rgba(7,11,20,0.7);border-radius:20px;padding:20px;border:1px solid var(--brd);box-shadow:inset 0 2px 6px rgba(0,0,0,0.5)">
         <h4 style="font-size:15px;font-weight:900;margin-bottom:14px;font-family:'Cairo',sans-serif;display:flex;align-items:center;gap:8px;color:var(--t1)">📋 السجل التاريخي للتواصل مع هذا العميل</h4>
@@ -1800,81 +1362,6 @@ html.anim-paused .cosmic-orb, html.anim-paused #chatbtn, html.anim-paused .aipul
 </div>
 
 
-<!-- WHATSAPP ORDER MODAL -->
-<div id="wo-ov">
-  <div id="wo-mod">
-    <div class="wo-mod-head">
-      <h3>💬 إضافة أمر واتساب</h3>
-      <button onclick="woCloseAdd()" class="btn bo bsm" style="padding:4px 10px;font-size:14px">✕</button>
-    </div>
-    <div class="wo-mod-body">
-      <div class="wo-fg">
-        <label>📱 رقم العميل</label>
-        <div class="wo-phone-row">
-          <input type="text" id="wo-phone" placeholder="05XXXXXXXX" dir="ltr" style="font-size:18px;font-weight:800;letter-spacing:2px;text-align:center">
-          <button class="wo-wa-btn" onclick="woOpenWA()" title="فتح واتساب">💬</button>
-        </div>
-      </div>
-      <div class="wo-fg">
-        <label>👤 اسم العميل (اختياري)</label>
-        <input type="text" id="wo-name" placeholder="اسم العميل...">
-      </div>
-      <div class="wo-fg">
-        <label>📋 الحالة</label>
-        <select id="wo-status">
-          <option value="new">🆕 جديد — لم يتم التواصل بعد</option>
-          <option value="interested">😊 مهتم</option>
-          <option value="not_interested">😐 غير مهتم</option>
-          <option value="inquiry">❓ استفسار</option>
-          <option value="callback">🔔 معاودة لاحقاً</option>
-          <option value="done">✅ تم الإنهاء</option>
-        </select>
-      </div>
-      <div class="wo-fg">
-        <label>📝 ملاحظات / تعليمات للمشرف</label>
-        <textarea id="wo-notes" placeholder="اكتب التعليمات أو ملاحظات نتيجة المحادثة..."></textarea>
-      </div>
-      <div class="wo-fg">
-        <label>👤 المنفذ (اختياري)</label>
-        <input type="text" id="wo-agent" placeholder="اسم المشرف أو المنفذ...">
-      </div>
-      <input type="hidden" id="wo-region" value="south">
-      <input type="hidden" id="wo-edit-id" value="">
-      <button class="wo-save-btn" onclick="woSaveOrder()">💾 حفظ الأمر</button>
-      <div class="wo-history" id="wo-history" style="display:none">
-        <h4>📋 سجل التحديثات</h4>
-        <div id="wo-hist-list"></div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- CHAT -->
-<button id="chatbtn" onclick="toggleChat()" title="المساعد الذكي AI">🤖</button>
-<div id="chat">
-  <div id="chh">
-    <div class="ttl"><span class="aipulse"></span>🤖 مستشار AI الذكي للتيلي سيلز</div>
-    <button onclick="toggleChat()" class="btn bo bxs" style="padding:4px 8px">✕</button>
-  </div>
-  <div id="msgs">
-    <div class="msg mai">مرحباً بك في نظام Smell KSA! 👋<br><br>أنا مساعدك الذكي — أساعدك في كل حاجة:<br>📞 اكتب رقم العميل أو اسمه مباشرة<br>💰 "كام المبيعات اليوم؟" أو "المبيعات الشهرية"<br>🏆 "مين أفضل تيلي سيلز؟"<br>😊 "مين العملاء المهتمين؟"<br>💡 "نصيحة لي"<br>📊 "ملخص" أو "تحليل الأداء"<br><br>جرّب الأزرار السريعة تحت! 👇<div class="mt">الآن</div></div>
-  </div>
-  <!-- Quick AI Action Suggestion Strip -->
-  <div class="ai-sug-strip">
-    <button class="ai-sug-pill" onclick="sendQuickAI('ملخص')">📊 ملخص</button>
-    <button class="ai-sug-pill" onclick="sendQuickAI('مبيعات اليوم')">💰 مبيعات اليوم</button>
-    <button class="ai-sug-pill" onclick="sendQuickAI('مين أفضل تيلي سيلز')">🏆 أفضل تيلي سيلز</button>
-    <button class="ai-sug-pill" onclick="sendQuickAI('العملاء المهتمين')">😊 المهتمون</button>
-    <button class="ai-sug-pill" onclick="sendQuickAI('نصيحة لي')">💡 نصائح</button>
-    <button class="ai-sug-pill" onclick="sendQuickAI('نسبة التغطية')">📊 التغطية</button>
-    <button class="ai-sug-pill" onclick="sendQuickAI('أوامر الواتساب')">💬 أوامر WA</button>
-  </div>
-  <div id="ci">
-    <input type="text" id="cq" placeholder="اكتب استفسارك هنا..." onkeydown="if(event.key==='Enter')sendChat()">
-    <button onclick="sendChat()">➤</button>
-  </div>
-</div>
-
 <!-- SWIPE DOTS -->
 <div id="swipe-dots">
   <div class="sdot on" id="sd-home"></div>
@@ -1892,56 +1379,10 @@ html.anim-paused .cosmic-orb, html.anim-paused #chatbtn, html.anim-paused .aipul
   <button class="mbn" onclick="mobNav('calls',this)" id="mbn-calls"><span class="mico">📞</span><span class="mlbl">الاتصالات</span><span class="mbdg" id="mnb-calls" style="display:none">0</span></button>
   <button class="mbn" onclick="mobNav('calendar',this)" id="mbn-calendar"><span class="mico">🗓️</span><span class="mlbl">التقويم</span><span class="mbdg" id="mnb-calendar" style="display:none">0</span></button>
   <button class="mbn" onclick="mobNav('rep',this)" id="mbn-rep"><span class="mico">📋</span><span class="mlbl">التقارير</span></button>
-  <button class="mbn" onclick="mobNav('orders',this)" id="mbn-orders"><span class="mico">💬</span><span class="mlbl">أوامر</span><span class="mbdg" id="mnb-orders" style="display:none">0</span></button>
 </nav>
 
 <div id="fb-status"></div>
 <div id="toast"></div>
-<div id="urgent-popup-stack" class="urgent-stack"></div>
-
-<div id="set-ov">
-  <div id="set-mod">
-    <div class="set-head">
-      <h3>⚙️ إعدادات الإشعارات</h3>
-      <button onclick="closeSettings()" class="btn bo bsm" style="padding:4px 10px;font-size:14px">✕ إغلاق</button>
-    </div>
-    <div class="set-body">
-      <div class="set-row">
-        <div class="meta">
-          <div class="ttl">🔊 الصوت</div>
-          <div class="sub">تفعيل أو كتم أصوات الإشعارات من داخل النظام.</div>
-        </div>
-        <div class="set-actions">
-          <span id="st-sound-state" class="set-state state-on">مفعّل</span>
-          <button class="btn bo bsm" onclick="toggleSetting('soundEnabled')">تبديل</button>
-        </div>
-      </div>
-      <div class="set-row">
-        <div class="meta">
-          <div class="ttl">🚨 Popup فوري للإشعارات العاجلة</div>
-          <div class="sub">عرض بطاقة صغيرة فورية عند وصول إشعار عاجل جديد.</div>
-        </div>
-        <div class="set-actions">
-          <span id="st-popup-state" class="set-state state-on">مفعّل</span>
-          <button class="btn bo bsm" onclick="toggleSetting('popupEnabled')">تبديل</button>
-        </div>
-      </div>
-      <div class="set-row">
-        <div class="meta">
-          <div class="ttl">🎵 اختبار النغمات</div>
-          <div class="sub">كل نوع إشعار له نغمة مختلفة: عاجل، متوسط، عادي، وتم التنفيذ.</div>
-        </div>
-        <div class="set-actions">
-          <button class="btn brd bsm" onclick="playNotificationSound('danger')">عاجل</button>
-          <button class="btn bo bsm" style="border-color:rgba(245,158,11,.4);color:#fcd34d" onclick="playNotificationSound('warn')">متوسط</button>
-          <button class="btn bo bsm" style="border-color:rgba(59,130,246,.4);color:#93c5fd" onclick="playNotificationSound('info')">عادي</button>
-          <button class="btn bg bsm" onclick="playNotificationSound('success')">تم التنفيذ</button>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
 <!-- ════ AGENTS MANAGER MODAL ════ -->
 <div id="agents-ov" style="position:fixed;inset:0;background:rgba(0,0,0,0.92);z-index:9000;display:none;align-items:center;justify-content:center;padding:16px">
   <div style="background:rgba(15,23,42,0.97);border:1px solid rgba(139,92,246,0.5);border-radius:24px;padding:32px 28px;max-width:420px;width:100%;max-height:85vh;overflow-y:auto;box-shadow:0 20px 80px rgba(0,0,0,0.9),0 0 40px rgba(139,92,246,0.2);animation: modIn 0.18s ease">
@@ -1963,78 +1404,6 @@ html.anim-paused .cosmic-orb, html.anim-paused #chatbtn, html.anim-paused .aipul
 </div>
 
 
-<!-- SUPERVISOR FOLLOW-UP MODAL -->
-<div id="sup-ov">
-  <div id="sup-mod">
-    <div class="sup-head">
-      <h3>🔍 نتيجة متابعة المشرف</h3>
-      <button onclick="closeSupervisorMod()" class="btn bo bsm" style="padding:4px 10px;font-size:14px">✕ إغلاق</button>
-    </div>
-    <div class="sup-body">
-      <input type="hidden" id="sup-order-id" value="">
-      <div style="margin-bottom:16px;padding:12px 16px;background:rgba(139,92,246,0.1);border-radius:12px;border:1px solid rgba(139,92,246,0.3)">
-        <div style="font-size:11px;color:#d8b4fe;font-weight:800;margin-bottom:6px">📋 الأمر</div>
-        <div id="sup-order-info" style="font-size:13px;color:var(--t1);font-weight:700"></div>
-      </div>
-      <div class="wo-fg" style="margin-bottom:14px">
-        <label style="font-size:12px;color:#d8b4fe;font-weight:800;display:flex;align-items:center;gap:6px;margin-bottom:8px">🔍 نتيجة المتابعة</label>
-        <select id="sup-result" style="border-color:rgba(139,92,246,0.4);font-size:14px;font-weight:700">
-          <option value="تم التواصل">✅ تم التواصل مع العميل</option>
-          <option value="مهتم بالشراء">💰 مهتم جداً بالشراء</option>
-          <option value="يحتاج متابعة إضافية">🔄 يحتاج متابعة إضافية</option>
-          <option value="تم الإغلاق بنجاح">🎉 تم الإغلاق والبيع بنجاح</option>
-          <option value="رفض العرض">❌ رفض العرض</option>
-          <option value="لم يرد">📵 لم يرد على الاتصال</option>
-          <option value="موعد لاحق">📅 حدد موعد لاحق</option>
-        </select>
-      </div>
-      <div class="wo-fg" style="margin-bottom:14px">
-        <label style="font-size:12px;color:#d8b4fe;font-weight:800;display:flex;align-items:center;gap:6px;margin-bottom:8px">📝 ملاحظات المشرف</label>
-        <textarea id="sup-notes" rows="4" placeholder="اكتب تفاصيل المتابعة، ملاحظات مهمة، أو الخطوات القادمة..." style="border-color:rgba(139,92,246,0.4);font-size:13px;line-height:1.6"></textarea>
-      </div>
-      <div class="wo-fg" style="margin-bottom:20px">
-        <label style="font-size:12px;color:#d8b4fe;font-weight:800;display:flex;align-items:center;gap:6px;margin-bottom:8px">👤 اسم المشرف</label>
-        <input type="text" id="sup-name" placeholder="اسم المشرف..." style="border-color:rgba(139,92,246,0.4);font-size:14px;font-weight:700">
-      </div>
-      <button onclick="saveSupervisorFollowup()" style="width:100%;padding:14px;background:linear-gradient(135deg,#8b5cf6,#6d28d9);border:none;border-radius:14px;color:#fff;font-size:15px;font-weight:900;font-family:'Cairo',sans-serif;cursor:pointer;transition: transform 0.2s, opacity 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s, color 0.2s, width 0.2s, filter 0.2s;box-shadow:0 8px 25px rgba(139,92,246,0.5);margin-bottom:16px" onmouseover="this.style.transform='translateY(-2px)'" onmouseout="this.style.transform=''">💾 حفظ نتيجة المتابعة</button>
-      <!-- سجل متابعات المشرف -->
-      <div id="sup-history-section" style="display:none">
-        <div style="font-size:14px;font-weight:900;color:#e9d5ff;margin-bottom:12px;display:flex;align-items:center;gap:8px;padding-top:16px;border-top:1px solid rgba(139,92,246,0.2)">📋 سجل متابعات المشرف</div>
-        <div id="sup-hist-list"></div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- TRANSFER REGION MODAL -->
-<div id="transfer-ov">
-  <div id="transfer-mod">
-    <div class="transfer-head">
-      <h3>🔄 تحويل الأمر لمنطقة أخرى</h3>
-      <button onclick="closeTransferMod()" class="btn bo bsm" style="padding:4px 10px;font-size:14px">✕ إغلاق</button>
-    </div>
-    <div class="transfer-body">
-      <input type="hidden" id="transfer-order-id" value="">
-      <div style="margin-bottom:16px;padding:12px 16px;background:rgba(245,158,11,0.1);border-radius:12px;border:1px solid rgba(245,158,11,0.3)">
-        <div style="font-size:11px;color:#fcd34d;font-weight:800;margin-bottom:6px">📋 الأمر المُحوَّل</div>
-        <div id="transfer-order-info" style="font-size:13px;color:var(--t1);font-weight:700"></div>
-      </div>
-      <div style="font-size:13px;color:var(--t2);font-weight:700;margin-bottom:16px;text-align:center">اختر المنطقة التي تريد تحويل الأمر إليها:</div>
-      <button class="region-btn r-central" onclick="doTransferOrder('central')">🔵 المنطقة الوسطى</button>
-      <button class="region-btn r-south" onclick="doTransferOrder('south')">🟢 المنطقة الجنوبية</button>
-      <button class="region-btn r-north" onclick="doTransferOrder('north')">🔷 المنطقة الشمالية</button>
-      <button class="region-btn r-west" onclick="doTransferOrder('west')">🟡 المنطقة الغربية</button>
-      <button class="region-btn r-east" onclick="doTransferOrder('east')">🟣 المنطقة الشرقية</button>
-      <div style="margin-top:8px">
-        <div class="wo-fg">
-          <label style="font-size:12px;color:#fcd34d;font-weight:800;display:flex;align-items:center;gap:6px;margin-bottom:8px">📝 سبب التحويل (اختياري)</label>
-          <textarea id="transfer-reason" rows="2" placeholder="اكتب سبب التحويل..." style="border-color:rgba(245,158,11,0.4);font-size:13px"></textarea>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
 <!-- Firebase SDK -->
 <script type="module">
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/11.0.0/firebase-app.js';
@@ -2053,7 +1422,6 @@ let db = null;
 let firebaseReady = false;
 let _unsubscribe = null;
 let _agentsUnsubscribe = null;
-let _ordersUnsubscribe = null;
 let _isDeleting  = false;
 
 function setFbStatus(icon, text, bg, col){
@@ -2169,7 +1537,6 @@ if(fbConfigured){
       if(window.toast) setTimeout(function(){ window.toast('☁️ تم الاتصال بـ Firebase بنجاح'); }, 500);
       var ind=document.getElementById('fb-indicator'); if(ind) ind.style.display='inline-flex';
       startListener();
-      if(window._listenOrders) window._listenOrders();
       if(window._listenCustomers) window._listenCustomers();
     }).catch(e=>{
       setFbStatus('🔴',fbErrText(e,'الخدمة السحابية غير متصلة'),'rgba(239,68,68,.18)','#ef4444');
@@ -2327,7 +1694,6 @@ window._retryFirebaseConnection = async function(){
     window._fbReady = true;
     window._db = db;
     startListener();
-    if(window._listenOrders) window._listenOrders();
     if(window._listenCustomers) window._listenCustomers();
     setFbStatus('🟢','عاد الاتصال بالسحابة','rgba(16,185,129,.18)','#10b981');
     return true;
@@ -2339,100 +1705,6 @@ window._retryFirebaseConnection = async function(){
 window._fbInitDone = fbConfigured;
 
 // ── أوامر الواتساب: حفظ/تحديث/حذف في Firebase ──
-window._saveOrderToFirebase = async function(order){
-  if(!db||!firebaseReady){
-    if(window.toast) window.toast('⚠️ غير متصل — سيتم الحفظ محلياً', true);
-    return null;
-  }
-  try{
-    const { setDoc, doc, addDoc, collection: col, deleteDoc } = await import('https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js');
-    if(order.id){
-      await setDoc(doc(db,'whatsapp_orders',order.id), {...order, updatedAt: new Date().toISOString()});
-      if(window.toast) window.toast('☁️ تم تحديث أمر الواتساب في سحابة Firebase تلقائياً 💬');
-    } else {
-      const ref = await addDoc(col(db,'whatsapp_orders'), {...order, createdAt: new Date().toISOString(), updatedAt: new Date().toISOString()});
-      if(window.toast) window.toast('☁️ تم حفظ أمر الواتساب الجديد في سحابة Firebase تلقائياً 💬');
-      return ref.id;
-    }
-  }catch(e){
-    console.warn('save order error:',e);
-    if(window.toast) window.toast('❌ خطأ في حفظ الأمر سحابياً', true);
-    return null;
-  }
-};
-
-window._deleteOrderFromFirebase = async function(orderId){
-  if(!db||!firebaseReady) return false;
-  try{
-    const { doc, deleteDoc } = await import('https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js');
-    await deleteDoc(doc(db,'whatsapp_orders',orderId));
-    if(window.toast) window.toast('🗑️ تم حذف الأمر من السحابة');
-    return true;
-  }catch(e){
-    console.warn('delete order error:',e);
-    return false;
-  }
-};
-window._softDeleteOrderInFirebase = async function(orderId){
-  if(!db||!firebaseReady) return false;
-  try{
-    const { doc, setDoc } = await import('https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js');
-    var current = (window._ordersData||[]).find(function(o){ return o.id===orderId; });
-    if(!current) return false;
-    await setDoc(doc(db,'whatsapp_orders',orderId), {
-      deleted: true,
-      deletedAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString(),
-      status: current.status || 'done',
-      phone: current.phone || '',
-      region: current.region || 'central'
-    }, {merge:true});
-    if(window.toast) window.toast('🗑️ تم إخفاء الأمر من النظام');
-    return true;
-  }catch(e){
-    console.warn('soft delete order error:',e);
-    return false;
-  }
-};
-
-window._listenOrders = function(){
-  if(!db||!firebaseReady) return;
-  if(_ordersUnsubscribe) return;
-  try{
-    import('https://www.gstatic.com/firebasejs/11.0.0/firebase-firestore.js').then(({onSnapshot:os, collection: col})=>{
-      _ordersUnsubscribe = os(col(db,'whatsapp_orders'), (snap)=>{
-        var cloudOrders = [];
-        var cloudIds = new Set();
-        snap.forEach(function(d){
-          var o = d.data();
-          o.id = d.id;
-          cloudOrders.push(o);
-          cloudIds.add(o.id);
-        });
-
-        // مزامنة الأوامر المحلية التي لم تُرفع بعد تلقائياً
-        if(window._ordersData){
-          window._ordersData.forEach(function(localOrder){
-            if(localOrder.id && localOrder.id.startsWith('ord_') && !cloudIds.has(localOrder.id)){
-              window._saveOrderToFirebase(localOrder);
-            }
-          });
-        }
-
-        window._ordersData = cloudOrders;
-        if(window.woRender) window.woRender();
-        if(window.woUpdateBadges) window.woUpdateBadges();
-        LAST_ORDERS_SYNC = new Date().toISOString();
-        if(window.renderRegionDash) window.renderRegionDash();
-        if(window.renderHealthScreen) window.renderHealthScreen();
-      }, (err)=>{
-        console.warn('orders listener error:', err);
-        _ordersUnsubscribe = null;
-      });
-    });
-  }catch(e){ _ordersUnsubscribe = null; }
-};
-
 </script>
 <!-- DATA -->
 <script>
@@ -2458,38 +1730,24 @@ function readLSJSON(key, fallback){ try{ var v=localStorage.getItem(key); return
 var LOCAL_KEYS = {
   logs:'smLogsLocal_v3',
   cstat:'smCstatLocal_v3',
-  orders:'smOrdersLocal_v3',
-  notifications:'smNotificationsLocal_v3',
-  notifRead:'smNotificationsRead_v3',
-  dailyReminder:'smDailyReminder_v3',
-  settings:'smSettings_v3'
 };
 var SOLD, UNSOLD, fSoldD, fUnsoldD, fCallsD = [];
 var pSold=1, pUnsold=1, pCalls=1, PS=50;
 var curRow=null, repType=null, repRows=[], repHd=[];
 var logs = readLSJSON(LOCAL_KEYS.logs, {});
 var cstat = readLSJSON(LOCAL_KEYS.cstat, {});
-var _cachedOrdersLocal = readLSJSON(LOCAL_KEYS.orders, []);
-var manualNotifications = readLSJSON(LOCAL_KEYS.notifications, []);
-var notifReadMap = readLSJSON(LOCAL_KEYS.notifRead, {});
 var lastAgent = localStorage.getItem('smAgent')||'';
-var chatOn = false;
 var IS_ADMIN = false;
 var LP_MODE = 'user'; // 'user'|'admin'
 var calCursor = new Date();
 var calSelected = '';
-var APP_SETTINGS = Object.assign({soundEnabled:true,popupEnabled:true}, readLSJSON(LOCAL_KEYS.settings, {}));
-var notifFilter = 'all';
 var calAgentFilter = '';
 var calStatusFilter = '';
-var _notifAnnouncedMap = {};
-var _urgentPopupShownMap = {};
 var EMBEDDED_ALL = ALL.slice();
 var CUSTOMERS_SOURCE = 'embedded';
 var CUSTOMERS_FB_COUNT = 0;
 var LAST_CUSTOMERS_SYNC = '';
 var LAST_LOGS_SYNC = '';
-var LAST_ORDERS_SYNC = '';
 var _customersUnsubscribe = null;
 var _customersListenStarting = false;
 
@@ -2497,199 +1755,8 @@ function persistCoreState(){
   try{
     localStorage.setItem(LOCAL_KEYS.logs, JSON.stringify(window.logs||logs||{}));
     localStorage.setItem(LOCAL_KEYS.cstat, JSON.stringify(window.cstat||cstat||{}));
-    localStorage.setItem(LOCAL_KEYS.orders, JSON.stringify(window._ordersData||_cachedOrdersLocal||[]));
   }catch(e){}
 }
-function saveManualNotifications(){ try{ localStorage.setItem(LOCAL_KEYS.notifications, JSON.stringify(manualNotifications)); }catch(e){} }
-function saveNotifRead(){ try{ localStorage.setItem(LOCAL_KEYS.notifRead, JSON.stringify(notifReadMap)); }catch(e){} }
-function saveSettings(){ try{ localStorage.setItem(LOCAL_KEYS.settings, JSON.stringify(APP_SETTINGS)); }catch(e){} }
-function updateSettingsUI(){
-  var ss=document.getElementById('st-sound-state'), ps=document.getElementById('st-popup-state');
-  if(ss){ ss.textContent = APP_SETTINGS.soundEnabled ? 'مفعّل' : 'مكتوم'; ss.className='set-state '+(APP_SETTINGS.soundEnabled?'state-on':'state-off'); }
-  if(ps){ ps.textContent = APP_SETTINGS.popupEnabled ? 'مفعّل' : 'موقوف'; ps.className='set-state '+(APP_SETTINGS.popupEnabled?'state-on':'state-off'); }
-}
-function openSettings(){ updateSettingsUI(); document.getElementById('set-ov').classList.add('on'); document.body.style.overflow='hidden'; }
-function closeSettings(){ document.getElementById('set-ov').classList.remove('on'); document.body.style.overflow=''; }
-function toggleSetting(key){ APP_SETTINGS[key] = !APP_SETTINGS[key]; saveSettings(); updateSettingsUI(); toast(APP_SETTINGS[key] ? '✅ تم التفعيل' : '🔇 تم الإيقاف'); }
-function _playTonePack(tones){
-  if(!APP_SETTINGS.soundEnabled) return;
-  try{
-    var Ctx = window.AudioContext || window.webkitAudioContext; if(!Ctx) return;
-    var ctx = new Ctx(); var now = ctx.currentTime;
-    tones.forEach(function(t){
-      var osc=ctx.createOscillator(), gain=ctx.createGain();
-      osc.type=t.type||'sine';
-      osc.frequency.setValueAtTime(t.freq, now+t.at);
-      gain.gain.setValueAtTime(0.0001, now+t.at);
-      gain.gain.exponentialRampToValueAtTime(t.vol||0.05, now+t.at+0.02);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now+t.at+t.dur);
-      osc.connect(gain); gain.connect(ctx.destination);
-      osc.start(now+t.at); osc.stop(now+t.at+t.dur+0.02);
-    });
-  }catch(e){}
-}
-function playNotificationSound(level){
-  var packs={
-    danger:[{freq:980,at:0,dur:0.16,vol:0.09,type:'sawtooth'},{freq:820,at:0.18,dur:0.16,vol:0.08,type:'sawtooth'}],
-    warn:[{freq:720,at:0,dur:0.18,vol:0.06,type:'triangle'},{freq:620,at:0.18,dur:0.16,vol:0.05,type:'triangle'}],
-    info:[{freq:560,at:0,dur:0.16,vol:0.045,type:'sine'}],
-    success:[{freq:520,at:0,dur:0.14,vol:0.05,type:'sine'},{freq:660,at:0.16,dur:0.18,vol:0.055,type:'sine'}]
-  };
-  _playTonePack(packs[level] || packs.info);
-}
-function showUrgentPopup(item){
-  if(!APP_SETTINGS.popupEnabled) return;
-  if(_urgentPopupShownMap[item.id]) return;
-  _urgentPopupShownMap[item.id]=true;
-  var stack=document.getElementById('urgent-popup-stack'); if(!stack) return;
-  var card=document.createElement('div');
-  card.className='urgent-pop'; card.id='up_'+item.id;
-  card.innerHTML='<div class="u-top"><div class="u-ttl">⛔ '+esc(item.title||'إشعار عاجل')+'</div><button class="u-close" onclick="this.closest(\'.urgent-pop\').remove()">✕</button></div>'
-    +'<div class="u-txt">'+esc(item.text||'')+'</div>'
-    +'<div class="u-btns"><button class="btn brd bxs" onclick="notifGo(\''+esc(item.page||'')+'\',\''+esc(item.phone||'')+'\',\''+item.id+'\');this.closest(\'.urgent-pop\').remove()">فتح</button><button class="btn bo bxs" onclick="this.closest(\'.urgent-pop\').remove()">إخفاء</button></div>';
-  stack.prepend(card);
-  setTimeout(function(){ var el=document.getElementById('up_'+item.id); if(el) el.remove(); }, 9000);
-}
-function maybeAnnounceNotifications(items){
-  if(!_dashStarted) return;
-  var fresh = items.filter(function(item){ return !isNotifRead(item) && !_notifAnnouncedMap[item.id]; });
-  if(!fresh.length) return;
-  fresh.forEach(function(item){ _notifAnnouncedMap[item.id]=true; });
-  playNotificationSound(fresh[0].level||'info');
-  fresh.filter(function(item){ return item.level==='danger'; }).slice(0,3).forEach(showUrgentPopup);
-}
-function setNotifFilter(filter, btn){
-  notifFilter = filter || 'all';
-  document.querySelectorAll('.notif-filter-btn').forEach(function(b){ b.classList.toggle('on', b===btn || b.getAttribute('data-filter')===notifFilter); });
-  renderNotifications();
-}
-function dailyReminderCheck(){
-  var today = opsDateKey(new Date());
-  if(localStorage.getItem(LOCAL_KEYS.dailyReminder) === today) return;
-  localStorage.setItem(LOCAL_KEYS.dailyReminder, today);
-  var followups = getCalendarFollowups ? getCalendarFollowups() : [];
-  var overdue = followups.filter(function(x){ return x.overdue; }).length;
-  var todayCount = followups.filter(function(x){ return x.cb===today; }).length;
-  if(overdue>0){
-    addSystemNotification('danger','Reminder يومي','عندك '+overdue.toLocaleString('ar-SA')+' متابعة متأخرة تحتاج تدخل فوري.',{page:'calendar'});
-    toast('⏰ Reminder: عندك '+overdue.toLocaleString('ar-SA')+' متابعة متأخرة', true);
-  } else if(todayCount>0){
-    addSystemNotification('warn','Reminder يومي','لديك '+todayCount.toLocaleString('ar-SA')+' موعد متابعة اليوم.',{page:'calendar'});
-    toast('📌 Reminder: لديك '+todayCount.toLocaleString('ar-SA')+' موعد متابعة اليوم');
-  } else {
-    addSystemNotification('success','Reminder يومي','لا توجد مواعيد متابعة مستحقة اليوم.',{page:'calendar'});
-  }
-}
-function addSystemNotification(level, title, text, opts){
-  opts = opts || {};
-  var item = {
-    id: opts.id || ('ntf_'+Date.now()+'_'+Math.random().toString(36).slice(2,7)),
-    level: level || 'info',
-    title: title || 'إشعار',
-    text: text || '',
-    date: opts.date || new Date().toISOString(),
-    page: opts.page || '',
-    phone: opts.phone || '',
-    auto: false
-  };
-  manualNotifications.unshift(item);
-  manualNotifications = manualNotifications.slice(0,120);
-  saveManualNotifications();
-  renderNotifications();
-}
-function getAutoNotifications(){
-  var data = getOpsDashboardData ? getOpsDashboardData() : {delayed:[],followups:[]};
-  var nowKey = opsDateKey ? opsDateKey(new Date()) : new Date().toLocaleDateString('en-CA');
-  var list = [];
-  data.delayed.filter(function(x){ return x.overdueDays >= 2; }).slice(0,10).forEach(function(item){
-    list.push({id:'auto_overdue_'+item.phone+'_'+item.cb, level:'danger', title:'العميل اتأخر يومين+', text:item.name+' لديه متابعة متأخرة منذ '+item.overdueDays+' يوم.', date:item.cb||item.lastDate, page:'calendar', phone:item.phone, auto:true});
-  });
-  data.followups.slice(0,10).forEach(function(item){
-    if(['interested','callback'].indexOf(item.res)>-1 || item.ageDays >= 1){
-      list.push({id:'auto_follow_'+item.phone+'_'+(item.cb||opsDateKey(item.lastDate)), level:'warn', title:'لازم متابعة', text:item.name+' يحتاج متابعة. الحالة الحالية: '+resLblText(item.res), date:item.lastDate, page:'home', phone:item.phone, auto:true});
-    }
-  });
-  getActiveOrdersData().filter(function(o){ return opsDateKey(o.createdAt)===nowKey && (o.status||'new')==='new'; }).slice(0,8).forEach(function(o){
-    list.push({id:'auto_new_order_'+o.id, level:'info', title:'عميل جديد', text:(o.customerName||o.phone||'عميل جديد')+' تمت إضافته اليوم في أوامر الواتساب.', date:o.createdAt, page:'orders', phone:o.phone||'', auto:true});
-  });
-  ALL.filter(function(r){ return (r[8]||'')===nowKey; }).slice(0,6).forEach(function(r){
-    list.push({id:'auto_new_customer_'+(r[1]||r[0])+'_'+r[8], level:'info', title:'عميل جديد', text:r[0]+' تمت إضافته اليوم في قاعدة العملاء.', date:r[8], page:'unsold', phone:r[1]||'', auto:true});
-  });
-  list.sort(function(a,b){ return (b.date||'').localeCompare(a.date||''); });
-  return list;
-}
-function notifPriorityValue(level){ return {danger:4,warn:3,info:2,success:1}[level] || 0; }
-function notifPriorityLabel(level){ return {danger:'عاجل',warn:'متوسط',info:'عادي',success:'تم التنفيذ'}[level] || 'عادي'; }
-function notifPriorityIcon(level){ return {danger:'⛔',warn:'⚠️',info:'🆕',success:'✅'}[level] || '🔔'; }
-function getAllNotifications(){
-  return manualNotifications.concat(getAutoNotifications()).sort(function(a,b){
-    var pa = notifPriorityValue(a.level), pb = notifPriorityValue(b.level);
-    if(pb !== pa) return pb - pa;
-    return (b.date||'').localeCompare(a.date||'');
-  });
-}
-function isNotifRead(item){ return !!notifReadMap[item.id]; }
-function markAllNotificationsRead(){
-  getAllNotifications().forEach(function(item){ notifReadMap[item.id] = true; });
-  saveNotifRead();
-  renderNotifications();
-}
-function removeNotification(id, ev){
-  if(ev && ev.stopPropagation) ev.stopPropagation();
-  manualNotifications = manualNotifications.filter(function(n){ return n.id !== id; });
-  delete notifReadMap[id];
-  saveManualNotifications();
-  saveNotifRead();
-  renderNotifications();
-  toast('🗑️ تم مسح الإشعار');
-}
-function toggleNotifPanel(ev){
-  if(ev && ev.stopPropagation) ev.stopPropagation();
-  var p = document.getElementById('notif-panel');
-  if(!p) return;
-  p.classList.toggle('on');
-  if(p.classList.contains('on')) renderNotifications();
-}
-function notifGo(page, phone, id){
-  notifReadMap[id] = true; saveNotifRead(); renderNotifications();
-  var p = document.getElementById('notif-panel'); if(p) p.classList.remove('on');
-  if(page==='orders') goPage(page);
-  else if(phone) openMod2(phone);
-  else if(page) goPage(page);
-}
-function renderNotifications(){
-  var list = document.getElementById('notif-list');
-  var badge = document.getElementById('notif-badge');
-  var overdueInd = document.getElementById('overdue-indicator');
-  if(!list || !badge) return;
-  var allItems = getAllNotifications();
-  maybeAnnounceNotifications(allItems);
-  var unread = allItems.filter(function(item){ return !isNotifRead(item); }).length;
-  var overdueCount = getAutoNotifications().filter(function(item){ return item.level==='danger'; }).length;
-  badge.textContent = unread;
-  badge.style.display = unread ? 'flex' : 'none';
-  if(overdueInd){
-    overdueInd.textContent = '⏰ متأخرون: ' + overdueCount.toLocaleString('ar-SA');
-    overdueInd.style.display = overdueCount ? 'inline-flex' : 'none';
-  }
-  var items = allItems.filter(function(item){ return notifFilter==='all' || item.level===notifFilter; }).slice(0,30);
-  if(!items.length){
-    list.innerHTML = '<div class="notif-empty">لا توجد إشعارات في هذا التصنيف حالياً</div>';
-    return;
-  }
-  list.innerHTML = items.map(function(item){
-    var readCls = isNotifRead(item) ? '' : ' unread';
-    var delBtn = item.auto ? '' : '<button class="notif-del-btn" onclick="removeNotification(\''+item.id+'\', event)" title="مسح الإشعار">✕</button>';
-    return '<div class="notif-item notif-'+(item.level||'info')+readCls+'" onclick="notifGo(\''+esc(item.page||'')+'\',\''+esc(item.phone||'')+'\',\''+item.id+'\')">'
-      + delBtn
-      + '<div class="notif-title">'+notifPriorityIcon(item.level)+' '+esc(item.title||'إشعار')+' <span class="notif-pill">'+notifPriorityLabel(item.level)+'</span></div>'
-      + '<div class="notif-text">'+esc(item.text||'')+'</div>'
-      + '<div class="notif-meta"><span>🕒 '+fd(item.date)+'</span><span>'+(item.page?('↩︎ '+({home:'الرئيسية',unsold:'العملاء',calls:'الاتصالات',calendar:'التقويم',rep:'التقارير',orders:'الأوامر'}[item.page]||item.page)):'')+'</span></div>'
-      + '</div>';
-  }).join('');
-}
-
-
 function rebuildCustomersData(){
   SOLD = ALL.filter(function(r){return parseFloat(r[6]||0)>0;});
   UNSOLD = ALL.filter(function(r){return !(parseFloat(r[6]||0)>0);});
@@ -2702,9 +1769,7 @@ function rebuildCustomersData(){
     renderKPIs();
     renderOpsDashboard();
     drawCharts();
-    renderRegionDash();
     renderCalendar();
-    renderNotifications();
     updateBadges();
     renderHealthScreen();
     if(curPage==='home') renderHome();
@@ -2833,14 +1898,12 @@ function renderHealthTable(id, rows, emptyText){
 function renderHealthScreen(){
   var wrap=document.getElementById('health-kpis'); if(!wrap) return;
   var callsCount=getLogs().length;
-  var ordersCount=getActiveOrdersData().length;
   var sourceBadge = CUSTOMERS_SOURCE==='firebase' ? '<span class="b bg2">Firebase</span>' : '<span class="b by2">Embedded</span>';
   var cards=[
     {ico:'☁️',v:(window._fbReady?'متصل':'غير متصل'),l:'حالة Firebase',col:window._fbReady?'#10b981':'#ef4444'},
     {ico:'🗂️',v:(ALL.length||0).toLocaleString('ar-SA'),l:'إجمالي العملاء المحملين',col:'#3b82f6'},
     {ico:'📡',v:sourceBadge,l:'مصدر العملاء',col:'#8b5cf6',html:true},
     {ico:'📞',v:callsCount.toLocaleString('ar-SA'),l:'سجلات الاتصالات',col:'#06b6d4'},
-    {ico:'💬',v:ordersCount.toLocaleString('ar-SA'),l:'أوامر الواتساب',col:'#f59e0b'},
     {ico:'🆔',v:CUSTOMERS_FB_COUNT.toLocaleString('ar-SA'),l:'عملاء Firebase',col:'#22c55e'}
   ];
   wrap.innerHTML = cards.map(function(c){
@@ -2855,7 +1918,6 @@ function renderHealthScreen(){
     ['حالة Firebase', window._fbReady ? 'Realtime active' : 'غير جاهز', isOk(window._fbReady,'يعمل','متوقف')],
     ['مستمع سجلات الاتصالات', typeof window._onLogsUpdate === 'function' ? 'مفعل' : 'غير مفعل', isOk(typeof window._onLogsUpdate === 'function')],
     ['مستمع العملاء', _customersUnsubscribe ? 'مفعل' : 'لم يبدأ / لا يوجد بيانات', isOk(!!_customersUnsubscribe,'يعمل','تحقق من التفعيل')],
-    ['مستمع أوامر الواتساب', typeof window._listenOrders === 'function' ? 'مفعل' : 'غير مفعل', isOk(typeof window._listenOrders === 'function')]
   ], 'لا توجد بيانات فحص');
   renderHealthTable('tb-health-data', [
     ['مصدر قائمة العملاء', CUSTOMERS_SOURCE==='firebase' ? 'Firebase customers_master' : 'البيانات المدمجة داخل الملف', sourceBadge],
@@ -2867,7 +1929,6 @@ function renderHealthScreen(){
   renderHealthTable('tb-health-live', [
     ['call_logs', LAST_LOGS_SYNC ? fd(LAST_LOGS_SYNC)+' '+new Date(LAST_LOGS_SYNC).toLocaleTimeString('ar-SA',{hour:'2-digit',minute:'2-digit',second:'2-digit'}) : '—', '<span class="b bb2">تحديث حي</span>'],
     ['customers_master', LAST_CUSTOMERS_SYNC ? fd(LAST_CUSTOMERS_SYNC)+' '+new Date(LAST_CUSTOMERS_SYNC).toLocaleTimeString('ar-SA',{hour:'2-digit',minute:'2-digit',second:'2-digit'}) : '—', CUSTOMERS_SOURCE==='firebase' ? '<span class="b bg2">فعّال</span>' : '<span class="b by2">Fallback</span>'],
-    ['whatsapp_orders', LAST_ORDERS_SYNC ? fd(LAST_ORDERS_SYNC)+' '+new Date(LAST_ORDERS_SYNC).toLocaleTimeString('ar-SA',{hour:'2-digit',minute:'2-digit',second:'2-digit'}) : '—', '<span class="b bcy">تحديث حي</span>']
   ], 'لا توجد بيانات مراقبة');
   var syncBtn=document.getElementById('sync-customers-btn');
   if(syncBtn) syncBtn.style.display = IS_ADMIN ? 'inline-flex' : 'none';
@@ -2876,7 +1937,6 @@ function renderHealthScreen(){
 // ════ FIREBASE BRIDGE ════
 window.logs = logs;
 window.cstat = cstat;
-window._cachedOrdersLocal = _cachedOrdersLocal;
 // دالة تحديث حالة Firebase من module script
 window.setFbStatusUI = function(icon, text, bg, col){
   var inl = document.getElementById('fb-status-inline');
@@ -2910,7 +1970,7 @@ window._onLogsUpdate = function() {
   _updateTimer = setTimeout(function(){
     _updateTimer = null;
     fCallsD = getLogs();
-    renderKPIs(); renderOpsDashboard(); drawCharts(); renderRegionDash(); renderCalendar(); renderNotifications(); renderHealthScreen(); persistCoreState();
+    renderKPIs(); renderOpsDashboard(); drawCharts(); renderCalendar(); renderHealthScreen(); persistCoreState();
     if(curPage === 'home') renderHome();
     else if(curPage === 'calls') renderCalls();
     else if(curPage === 'unsold') renderUnsold();
@@ -2951,7 +2011,7 @@ window.addEventListener('load', function() {
   // render في الخلفية بعد ما يظهر login
   setTimeout(function(){
     initSels(); renderKPIs(); renderOpsDashboard(); drawCharts(); renderHome();
-    renderUnsold(); renderCalls(); renderCalendar(); buildRCards(); updateBadges(); woRender(); woUpdateBadges(); renderRegionDash(); renderNotifications(); renderHealthScreen(); updateSettingsUI(); persistCoreState();
+    renderUnsold(); renderCalls(); renderCalendar(); buildRCards(); updateBadges(); renderHealthScreen(); persistCoreState();
     if (lastAgent) { var el=document.getElementById('lg-agent'); if(el) el.value=lastAgent; }
     if (window._fbInitDone && window._loadFirebaseLogs) window._loadFirebaseLogs();
     if (window._fbReady && window._listenCustomers) window._listenCustomers();
@@ -2980,14 +2040,6 @@ function startLiveClock() {
   if(_liveClockTimer) return;
   _liveClockTimer = setInterval(update, 5000);
 }
-
-window.sendQuickAI = function(query) {
-  var input = document.getElementById('cq');
-  if (input) {
-    input.value = query;
-    sendChat();
-  }
-};
 
 function goPageByIdx(idx, dir){
   if(idx < 0 || idx >= PAGES.length) return;
@@ -3024,21 +2076,10 @@ function updateDots(pageId){
 }
 
 
-document.addEventListener('click', function(e){
-  var wrap = document.getElementById('notif-wrap');
-  var panel = document.getElementById('notif-panel');
-  if(wrap && panel && !wrap.contains(e.target)) panel.classList.remove('on');
-});
-window.addEventListener('click', function(e){
-  var ov = document.getElementById('set-ov');
-  if(ov && e.target===ov) closeSettings();
-});
 window.addEventListener('offline', function(){
-  addSystemNotification('warn','النظام يعمل Offline','تم حفظ البيانات محلياً، وسيتم عمل Sync تلقائي عند عودة الإنترنت.', {page:'home'});
   if(window.setFbStatusUI) window.setFbStatusUI('📴','وضع عدم الاتصال','rgba(245,158,11,.15)','#f59e0b');
 });
 window.addEventListener('online', function(){
-  addSystemNotification('success','عاد الاتصال بالإنترنت','سيتم تشغيل المزامنة التلقائية الآن.', {page:'home'});
   if(window._retryFirebaseConnection){
     window._retryFirebaseConnection().then(function(ok){
       if(ok && window._manualSync) window._manualSync();
@@ -3060,56 +2101,8 @@ function closeSB(){
 }
 
 // ════ NAV ════
-// WhatsApp Web launcher and safe, local reply-draft demo. This does not access WhatsApp chats.
-function openWhatsAppWeb(){ window.open('https://web.whatsapp.com/','_blank','noopener,noreferrer'); }
-function waNormalizePhone(value){
-  var digits=String(value||'').replace(/\D/g,'');
-  if(digits.indexOf('00')===0) digits=digits.slice(2);
-  if(digits.indexOf('0')===0) digits='966'+digits.slice(1);
-  else if(digits.length===9 && digits.charAt(0)==='5') digits='966'+digits;
-  return digits;
-}
-function waOpenCustomerChat(){
-  var phone=waNormalizePhone(document.getElementById('wa-test-phone').value);
-  if(!phone){ toast('أدخل رقم العميل أولاً (مثال: 05xxxxxxxx)',true); return; }
-  window.open('https://wa.me/'+phone,'_blank','noopener,noreferrer');
-}
-function waSuggestReply(){
-  var msg=(document.getElementById('wa-test-message').value||'').trim();
-  var result=document.getElementById('wa-reply-result');
-  if(!msg){ toast('اكتب رسالة العميل أولاً',true); return; }
-  var settings=readLSJSON('smellWASettings_v1',{}), name=settings.business||'Smell KSA', reply;
-  var text=msg.toLowerCase();
-  if(/السلام|مرحبا|مرحباً|اهلا|أهلا|هلا|hi|hello/.test(text)) reply=(settings.greeting||'أهلاً بك في '+name+' 🌸 كيف نقدر نخدمك؟');
-  else if(/سعر|كم|بكم|price|cost/.test(text)) reply='حياك الله 🌸 يسعدنا خدمتك! أرسل لنا اسم المنتج أو صورته والكمية المطلوبة، ونوافيك بالسعر والتفاصيل فوراً.';
-  else if(/توصيل|شحن|يوصل|delivery|shipping/.test(text)) reply='أكيد 🌸 فضلاً أرسل المدينة والمنتجات المطلوبة لنتأكد لك من خيارات ومدة التوصيل.';
-  else if(/طلب|اطلب|شراء|متوفر|availability|order/.test(text)) reply='يسعدنا طلبك 🌸 أرسل اسم المنتج والكمية ومدينة التوصيل، وفريقنا يساعدك بإتمام الطلب.';
-  else if(/شكرا|شكرًا|مشكور|thanks/.test(text)) reply='العفو، حاضرين دائماً 🌸 إذا احتجت أي مساعدة أخرى اكتب لنا.';
-  else reply='أهلاً بك في '+name+' 🌸 شكراً لتواصلك معنا. وضّح لنا طلبك أو أرسل اسم المنتج، وفريقنا بيرد عليك بأقرب وقت.';
-  result.textContent=reply;
-}
-function waCopyReply(){
-  var text=document.getElementById('wa-reply-result').textContent;
-  if(!text||text==='سيظهر الرد المقترح هنا…'){toast('أنشئ الرد أولاً',true);return;}
-  if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function(){toast('تم نسخ الرد ✨');}).catch(function(){toast('تعذر النسخ تلقائياً؛ حدّد الرد وانسخه يدوياً',true);});
-  else {var el=document.createElement('textarea');el.value=text;document.body.appendChild(el);el.select();try{document.execCommand('copy');toast('تم نسخ الرد ✨');}catch(e){toast('تعذر النسخ؛ حدّد الرد وانسخه يدوياً',true);}el.remove();}
-}
-function loadWASettings(){
-  var settings=readLSJSON('smellWASettings_v1',{}), business=document.getElementById('wa-business-name'), greeting=document.getElementById('wa-greeting');
-  if(business) business.value=settings.business||'Smell KSA';
-  if(greeting) greeting.value=settings.greeting||'أهلاً بك في Smell KSA 🌸 كيف نقدر نخدمك؟';
-}
-function saveWASettings(){
-  var settings={business:(document.getElementById('wa-business-name').value||'Smell KSA').trim(),greeting:(document.getElementById('wa-greeting').value||'').trim()};
-  try{localStorage.setItem('smellWASettings_v1',JSON.stringify(settings));toast('تم حفظ إعدادات مساعد واتساب على هذا الجهاز 💾');}
-  catch(e){toast('تعذر حفظ الإعدادات في هذا المتصفح',true);}
-}
-function waRequireOfficialSetup(){
-  toast('الرد الآلي غير مفعّل: يلزم ربط WhatsApp Business Cloud API وخادم آمن أولاً',true);
-}
-
-var TT={home:'📊 الرئيسية',health:'🩺 فحص النظام',unsold:'🎯 أسماء العملاء',calls:'📞 سجل الاتصالات',calendar:'🗓️ التقويم',rep:'📋 التقارير',orders:'💬 أوامر الواتساب','wa-assistant':'🤖 مساعد واتساب AI'};
-var PAGES = ['home','unsold','calls','calendar','rep','orders','wa-assistant'];
+var TT={home:'📊 الرئيسية',health:'🩺 فحص النظام',unsold:'🎯 أسماء العملاء',calls:'📞 سجل الاتصالات',calendar:'🗓️ التقويم',rep:'📋 التقارير'};
+var PAGES = ['home','unsold','calls','calendar','rep'];
 var curPage = 'home';
 
 function nav(id,el){
@@ -3123,8 +2116,6 @@ function nav(id,el){
   if(id==='calendar'){renderCalendar();}
   if(id==='health'){renderHealthScreen();}
   if(id==='rep'){setTimeout(refreshRCards,100);}
-  if(id==='orders'){woRender(); woUpdateBadges();}
-  if(id==='wa-assistant'){loadWASettings();}
   curPage = id;
   // sync bottom nav
   document.querySelectorAll('.mbn').forEach(function(b){b.classList.remove('on');});
@@ -3628,102 +2619,6 @@ function renderKPIs(){
 }
 
 
-// ════ REGION DASHBOARD ════
-function renderRegionDash(){
-  var woData=getActiveOrdersData();
-  var RLBL={
-    central:{nm:'المنطقة الوسطى',ico:'🔵',col:'#06b6d4',cls:'rg-c-wosta'},
-    south:{nm:'المنطقة الجنوبية',ico:'🟢',col:'#10b981',cls:'rg-c-janob'},
-    north:{nm:'المنطقة الشمالية',ico:'🔷',col:'#3b82f6',cls:'rg-c-shmal'},
-    west:{nm:'المنطقة الغربية',ico:'🟡',col:'#f59e0b',cls:'rg-c-gharb'},
-    east:{nm:'المنطقة الشرقية',ico:'🟣',col:'#8b5cf6',cls:'rg-c-sharq'}
-  };
-  var rgOrder=['central','south','north','west','east'];
-  var stLbl={new:'جديد',interested:'مهتم',not_interested:'غير مهتم',inquiry:'استفسار',callback:'معاودة',done:'تم الإنهاء'};
-
-  var woByRegion={};
-  rgOrder.forEach(function(k){woByRegion[k]={total:0,sNew:0,sInterested:0,sNot:0,sInquiry:0,sCallback:0,sDone:0};});
-  woData.forEach(function(o){
-    var reg=o.region||'central';
-    if(!woByRegion[reg]) return;
-    woByRegion[reg].total++;
-    var st=o.status||'new';
-    if(st==='new') woByRegion[reg].sNew++;
-    if(st==='interested') woByRegion[reg].sInterested++;
-    if(st==='not_interested') woByRegion[reg].sNot++;
-    if(st==='inquiry') woByRegion[reg].sInquiry++;
-    if(st==='callback') woByRegion[reg].sCallback++;
-    if(st==='done') woByRegion[reg].sDone++;
-  });
-
-  var html='<div class="rg-title">أوامر الواتساب حسب المنطقة</div>';
-  if(!woData.length){
-    html+='<div style="text-align:center;padding:40px 20px;color:var(--t3);font-weight:700">'
-      +'<div style="font-size:40px;margin-bottom:12px">💬</div>'
-      +'<div style="font-size:16px;margin-bottom:8px;color:var(--t2)">لا توجد أوامر واتساب بعد</div>'
-      +'<div style="font-size:13px">أضف أوامر من صفحة أوامر الواتساب وستظهر هنا تلقائياً</div></div>';
-    document.getElementById('rg-dash').innerHTML=html;return;
-  }
-  html+='<div class="rg-grid">';
-  rgOrder.forEach(function(k){
-    var d=woByRegion[k], c=RLBL[k];
-    var pct=woData.length>0?(d.total/woData.length*100).toFixed(1):'0.0';
-    var barW=Math.min(parseFloat(pct),100);
-    html+='<a href="javascript:void(0)" onclick="goToRegion(\''+k+'\')" class="rg-card '+c.cls+'" style="text-decoration:none;color:inherit;cursor:pointer">'
-      +'<div class="rg-card-top">'
-      +'<div class="rg-card-name" style="color:'+c.col+'"><span class="rg-card-dot" style="background:'+c.col+'"></span>'+c.ico+' '+c.nm+'</div>'
-      +'<div class="rg-card-pct" style="color:'+c.col+';border-color:'+c.col+'33">'+pct+'%</div>'
-      +'</div>'
-      +'<div class="rg-stats">'
-      +'<div class="rg-st"><div class="rg-st-v" style="color:var(--ac)">'+d.total.toLocaleString('ar-SA')+'</div><div class="rg-st-l">أمر</div></div>'
-      +'<div class="rg-st"><div class="rg-st-v" style="color:#10b981">'+d.sNew.toLocaleString('ar-SA')+'</div><div class="rg-st-l">جديد</div></div>'
-      +'<div class="rg-st"><div class="rg-st-v" style="color:#f59e0b">'+d.sInterested.toLocaleString('ar-SA')+'</div><div class="rg-st-l">مهتم</div></div>'
-      +'<div class="rg-st"><div class="rg-st-v" style="color:#8b5cf6">'+d.sDone.toLocaleString('ar-SA')+'</div><div class="rg-st-l">تم الإنهاء</div></div>'
-      +'<div class="rg-st"><div class="rg-st-v" style="color:#06b6d4">'+d.sCallback.toLocaleString('ar-SA')+'</div><div class="rg-st-l">معاودة</div></div>'
-      +'<div class="rg-st"><div class="rg-st-v" style="color:#ef4444">'+d.sNot.toLocaleString('ar-SA')+'</div><div class="rg-st-l">غير مهتم</div></div>'
-      +'</div>'
-      +'<div class="rg-bar-wrap"><div class="rg-bar" style="width:'+barW+'%;background:'+c.col+'"></div></div>'
-      +'<div style="margin-top:8px;font-size:10px;color:var(--ac);font-weight:800;text-align:center">اضغط للانتقال ←</div>'
-      +'</a>';
-  });
-  html+='</div>';
-  html+='<div style="margin-top:14px;display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px">';
-  var gNew=0,gInt=0,gDone=0,gCb=0;
-  rgOrder.forEach(function(k){gNew+=woByRegion[k].sNew;gInt+=woByRegion[k].sInterested;gDone+=woByRegion[k].sDone;gCb+=woByRegion[k].sCallback;});
-  html+='<div style="background:var(--card);border:1px solid var(--brd);border-radius:12px;padding:12px;text-align:center">'
-    +'<div style="font-size:18px;font-weight:900;color:var(--ac)">'+woData.length.toLocaleString('ar-SA')+'</div>'
-    +'<div style="font-size:10px;font-weight:700;color:var(--t3)">إجمالي الأوامر</div></div>';
-  html+='<div style="background:var(--card);border:1px solid var(--brd);border-radius:12px;padding:12px;text-align:center">'
-    +'<div style="font-size:18px;font-weight:900;color:#10b981">'+gNew.toLocaleString('ar-SA')+'</div>'
-    +'<div style="font-size:10px;font-weight:700;color:var(--t3)">جديد</div></div>';
-  html+='<div style="background:var(--card);border:1px solid var(--brd);border-radius:12px;padding:12px;text-align:center">'
-    +'<div style="font-size:18px;font-weight:900;color:#f59e0b">'+gInt.toLocaleString('ar-SA')+'</div>'
-    +'<div style="font-size:10px;font-weight:700;color:var(--t3)">مهتم</div></div>';
-  html+='<div style="background:var(--card);border:1px solid var(--brd);border-radius:12px;padding:12px;text-align:center">'
-    +'<div style="font-size:18px;font-weight:900;color:#8b5cf6">'+gDone.toLocaleString('ar-SA')+'</div>'
-    +'<div style="font-size:10px;font-weight:700;color:var(--t3)">تم الإنهاء</div></div>';
-  html+='<div style="background:var(--card);border:1px solid var(--brd);border-radius:12px;padding:12px;text-align:center">'
-    +'<div style="font-size:18px;font-weight:900;color:#06b6d4">'+gCb.toLocaleString('ar-SA')+'</div>'
-    +'<div style="font-size:10px;font-weight:700;color:var(--t3)">معاودة</div></div>';
-  html+='</div>';
-  document.getElementById('rg-dash').innerHTML=html;
-}
-function goToRegion(region){
-  var sideBtn=null;
-  document.querySelectorAll('.sbn').forEach(function(b){
-    if(b.getAttribute('onclick')&&b.getAttribute('onclick').indexOf("'orders'")>-1) sideBtn=b;
-  });
-  nav('orders', sideBtn);
-  var mb = document.getElementById('mbn-orders');
-  if(mb){
-    document.querySelectorAll('.mbn').forEach(function(b){b.classList.remove('on');});
-    mb.classList.add('on');
-  }
-  setTimeout(function(){
-    var tab=document.querySelector('.wo-tab[onclick*="'+region+'"]');
-    if(tab) woSetRegion(region,tab);
-  },100);
-}
 // ════ CHARTS ════
 function drawCharts(){
   // chart مبيعات التيلي سيلز (من السجلات فقط)
@@ -4179,7 +3074,7 @@ function saveLog(){
   cstat[curRow.key]=finalStat;
   updateBadges();
   fCallsD=getLogs();
-  renderKPIs(); renderOpsDashboard(); drawCharts(); renderRegionDash(); renderCalendar(); renderNotifications(); persistCoreState();
+  renderKPIs(); renderOpsDashboard(); drawCharts(); renderCalendar(); persistCoreState();
   if(curPage==='home') renderHome();
   else if(curPage==='calls') renderCalls();
   else if(curPage==='unsold') renderUnsold();
@@ -4208,14 +3103,6 @@ var RDEFS=[
   {id:'interested',ico:'😊',nm:'المهتمون',               desc:'أولوية للإغلاق — مهتمون ولم يشتروا بعد',    cnt:function(){return Object.values(cstat).filter(function(v){return v==='interested';}).length;}},
   {id:'full',    ico:'📊',nm:'تقرير شامل',               desc:'جميع السجلات مع كل التفاصيل',                cnt:function(){return ALL.length;}},
   {id:'monthly', ico:'📅',nm:'المبيعات الشهرية',        desc:'تقرير المبيعات الشهرية وتوزيع الصفقات',      cnt:function(){return getLogs().filter(function(l){return l.res==='sold';}).length;}},
-  {id:'rg_all',     ico:'📋',nm:'تقرير المناطق المجمع',     desc:'أوامر الواتساب لكل المناطق',                  cnt:function(){return getActiveOrdersData().length;}},
-  {id:'rg_central',ico:'📋',nm:'تقرير المنطقة الوسطى',    desc:'أوامر واتساب المنطقة الوسطى',                cnt:function(){return getActiveOrdersData().filter(function(o){return(o.region||'central')==='central';}).length;}},
-  {id:'rg_south',  ico:'📋',nm:'تقرير المنطقة الجنوبية',  desc:'أوامر واتساب المنطقة الجنوبية',              cnt:function(){return getActiveOrdersData().filter(function(o){return(o.region||'')==='south';}).length;}},
-  {id:'rg_north',  ico:'📋',nm:'تقرير المنطقة الشمالية',  desc:'أوامر واتساب المنطقة الشمالية',              cnt:function(){return getActiveOrdersData().filter(function(o){return(o.region||'')==='north';}).length;}},
-  {id:'rg_west',   ico:'📋',nm:'تقرير المنطقة الغربية',   desc:'أوامر واتساب المنطقة الغربية',               cnt:function(){return getActiveOrdersData().filter(function(o){return(o.region||'')==='west';}).length;}},
-  {id:'rg_east',   ico:'📋',nm:'تقرير المنطقة الشرقية',   desc:'أوامر واتساب المنطقة الشرقية',               cnt:function(){return getActiveOrdersData().filter(function(o){return(o.region||'')==='east';}).length;}},
-  {id:'supervisor_followups', ico:'🔍',nm:'تقرير متابعات المشرفين', desc:'كل نتائج متابعة المشرفين لأوامر الواتساب', cnt:function(){var total=0;getActiveOrdersData().forEach(function(o){total+=(o.supervisorFollowups||[]).length;});return total;}},
-  {id:'transfers', ico:'🔄',nm:'تقرير التحويلات بين المناطق', desc:'سجل كل عمليات تحويل الأوامر بين المناطق',  cnt:function(){var total=0;getActiveOrdersData().forEach(function(o){total+=(o.transferHistory||[]).length;});return total;}},
 ];
 function buildRCards(){
   document.getElementById('rcs').innerHTML=RDEFS.map(function(d){
@@ -4378,140 +3265,8 @@ function buildRep(type){
       {v:sold_full.length.toLocaleString(),l:'صفقات تمت'},
       {v:fn(tot_full)+' ر.س',l:'مبيعات التيلي سيلز'},
     ])+tbl(hd,rows.slice(0,1000));
-    } else if(type==='rg_all'){
-    // ── تقرير المناطق المجمع — أوامر واتساب فقط ──
-    var woAll=getActiveOrdersData();
-    var rgNames={central:'المنطقة الوسطى',south:'المنطقة الجنوبية',north:'المنطقة الشمالية',west:'المنطقة الغربية',east:'المنطقة الشرقية'};
-    var rgOrder=['central','south','north','west','east'];
-    var rgAgg={};
-    rgOrder.forEach(function(k){rgAgg[k]={total:0,sNew:0,sInterested:0,sNot:0,sInquiry:0,sCallback:0,sDone:0};});
-    woAll.forEach(function(o){
-      var reg=o.region||'central';
-      if(!rgAgg[reg]) rgAgg[reg]={total:0,sNew:0,sInterested:0,sNot:0,sInquiry:0,sCallback:0,sDone:0};
-      rgAgg[reg].total++;
-      var st=o.status||'new';
-      if(st==='new') rgAgg[reg].sNew++;
-      if(st==='interested') rgAgg[reg].sInterested++;
-      if(st==='not_interested') rgAgg[reg].sNot++;
-      if(st==='inquiry') rgAgg[reg].sInquiry++;
-      if(st==='callback') rgAgg[reg].sCallback++;
-      if(st==='done') rgAgg[reg].sDone++;
-    });
-    hd=['المنطقة','إجمالي الأوامر','جديد','مهتم','غير مهتم','استفسار','معاودة','تم الإنهاء','متابعات المشرف','التحويلات'];
-    var gTotal=0,gNew=0,gInt=0,gNot=0,gInq=0,gCb=0,gDone=0;
-    // إحصائيات إضافية
-    var rgFollowups={};var rgTransfers={};
-    rgOrder.forEach(function(k){rgFollowups[k]=0;rgTransfers[k]=0;});
-    woAll.forEach(function(o){
-      var reg=o.region||'central';
-      rgFollowups[reg]=(rgFollowups[reg]||0)+(o.supervisorFollowups||[]).length;
-      rgTransfers[reg]=(rgTransfers[reg]||0)+(o.transferHistory||[]).length;
-    });
-    rows=rgOrder.map(function(k){
-      var d=rgAgg[k];
-      gTotal+=d.total;gNew+=d.sNew;gInt+=d.sInterested;gNot+=d.sNot;gInq+=d.sInquiry;gCb+=d.sCallback;gDone+=d.sDone;
-      return[rgNames[k]||k,d.total.toLocaleString(),d.sNew.toLocaleString(),d.sInterested.toLocaleString(),d.sNot.toLocaleString(),d.sInquiry.toLocaleString(),d.sCallback.toLocaleString(),d.sDone.toLocaleString(),(rgFollowups[k]||0).toLocaleString(),(rgTransfers[k]||0).toLocaleString()];
-    });
-    rows.push(['الإجمالي',gTotal.toLocaleString(),gNew.toLocaleString(),gInt.toLocaleString(),gNot.toLocaleString(),gInq.toLocaleString(),gCb.toLocaleString(),gDone.toLocaleString(),'—','—']);
-    html=cov('تقرير المناطق المجمع — أوامر الواتساب',now,[
-      {v:woAll.length.toLocaleString(),l:'إجمالي الأوامر'},
-      {v:gNew.toLocaleString(),l:'جديد'},
-      {v:gInt.toLocaleString(),l:'مهتم'},
-      {v:gDone.toLocaleString(),l:'تم الإنهاء'},
-    ])+(woAll.length?tbl(hd,rows):'<div class="rsec"><p style="color:#64748b;padding:12px;text-align:center">لا توجد أوامر واتساب بعد — أضف أوامر من صفحة أوامر الواتساب</p></div>');
-  } else if(type==='rg_central'||type==='rg_south'||type==='rg_north'||type==='rg_west'||type==='rg_east'){
-    // ── تقرير منطقة واحدة — أوامر واتساب فقط ──
-    var rgFilter={rg_central:'central',rg_south:'south',rg_north:'north',rg_west:'west',rg_east:'east'};
-    var rgKey=rgFilter[type];
-    var rgNm={central:'المنطقة الوسطى',south:'المنطقة الجنوبية',north:'المنطقة الشمالية',west:'المنطقة الغربية',east:'المنطقة الشرقية'};
-    var regionName=rgNm[rgKey]||rgKey;
-    var woAll2=getActiveOrdersData();
-    var filtered=woAll2.filter(function(o){return(o.region||'central')===rgKey;});
-    var stLbl={new:'جديد',interested:'مهتم',not_interested:'غير مهتم',inquiry:'استفسار',callback:'معاودة',done:'تم الإنهاء'};
-    hd=['العميل','الهاتف','الحالة','المنفذ','التاريخ','ملاحظات','نتيجة متابعة المشرف','تاريخ المتابعة','آخر تحديث'];
-    var fNew=0,fInt=0,fCb=0,fDone=0;
-    rows=filtered.map(function(o){
-      var st=o.status||'new';
-      if(st==='new') fNew++;
-      if(st==='interested') fInt++;
-      if(st==='callback') fCb++;
-      if(st==='done') fDone++;
-      var supFollowups=o.supervisorFollowups||[];
-      var lastSup=supFollowups.length?supFollowups[supFollowups.length-1]:null;
-      var supResult=lastSup?(lastSup.result+' — '+(lastSup.notes||'')):'—';
-      var supDate=lastSup?fd(lastSup.date):'—';
-      return[o.customerName||'—',o.phone||'—',stLbl[st]||st,o.agent||'—',o.createdAt?fd(o.createdAt):'—',o.notes||'—',supResult,supDate,o.updatedAt?fd(o.updatedAt):'—'];
-    });
-    html=cov('تقرير '+regionName+' — أوامر الواتساب',now,[
-      {v:filtered.length.toLocaleString(),l:'أوامر المنطقة'},
-      {v:fNew.toLocaleString(),l:'جديد'},
-      {v:fInt.toLocaleString(),l:'مهتم'},
-      {v:fDone.toLocaleString(),l:'تم الإنهاء'},
-    ])+(filtered.length?'<div class="rsec" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px;padding:12px">'
-      +'<div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:10px;padding:10px;text-align:center"><div style="font-size:18px;font-weight:900;color:#16a34a">'+fNew+'</div><div style="font-size:10px;color:#64748b">جديد</div></div>'
-      +'<div style="background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:10px;text-align:center"><div style="font-size:18px;font-weight:900;color:#d97706">'+fInt+'</div><div style="font-size:10px;color:#64748b">مهتم</div></div>'
-      +'<div style="background:#eff6ff;border:1px solid #bfdbfe;border-radius:10px;padding:10px;text-align:center"><div style="font-size:18px;font-weight:900;color:#2563eb">'+fCb+'</div><div style="font-size:10px;color:#64748b">معاودة</div></div>'
-      +'<div style="background:#f0fdf4;border:1px solid #86efac;border-radius:10px;padding:10px;text-align:center"><div style="font-size:18px;font-weight:900;color:#059669">'+fDone+'</div><div style="font-size:10px;color:#64748b">تم الإنهاء</div></div>'
-      +'</div>'+tbl(hd,rows)
-      :'<div class="rsec"><p style="color:#64748b;padding:12px;text-align:center">لا توجد أوامر واتساب في '+regionName+' بعد — أضف أوامر من صفحة أوامر الواتساب</p></div>');
-  } else if(type==='supervisor_followups'){
-    // ── تقرير متابعات المشرفين ──
-    var woAll_s=getActiveOrdersData();
-    var rgNm_s={central:'الوسطى',south:'الجنوبية',north:'الشمالية',west:'الغربية',east:'الشرقية'};
-    hd=['المنطقة','العميل','الهاتف','اسم المشرف','نتيجة المتابعة','ملاحظات المشرف','تاريخ المتابعة','حالة الأمر'];
-    rows=[];
-    var stLbl_s={new:'جديد',interested:'مهتم',not_interested:'غير مهتم',inquiry:'استفسار',callback:'معاودة',done:'تم الإنهاء'};
-    woAll_s.forEach(function(o){
-      var followups=o.supervisorFollowups||[];
-      followups.forEach(function(f){
-        rows.push([
-          rgNm_s[o.region||'central']||o.region||'—',
-          o.customerName||'—',
-          o.phone||'—',
-          f.supervisorName||'—',
-          f.result||'—',
-          f.notes||'—',
-          fd(f.date),
-          stLbl_s[o.status||'new']||o.status||'—'
-        ]);
-      });
-    });
-    rows.sort(function(a,b){return (b[6]||'').localeCompare(a[6]||'');});
-    html=cov('🔍 تقرير متابعات المشرفين',now,[
-      {v:rows.length.toLocaleString(),l:'إجمالي المتابعات'},
-      {v:woAll_s.filter(function(o){return(o.supervisorFollowups||[]).length>0;}).length.toLocaleString(),l:'أوامر تمت متابعتها'},
-      {v:woAll_s.filter(function(o){return(o.supervisorFollowups||[]).some(function(f){return f.result==='تم الإغلاق بنجاح';});}).length.toLocaleString(),l:'مُغلقة بنجاح'},
-      {v:woAll_s.length.toLocaleString(),l:'إجمالي الأوامر'},
-    ])+(rows.length?tbl(hd,rows):'<div class="rsec"><p style="color:#64748b;padding:12px;text-align:center">لا توجد متابعات مسجلة بعد</p></div>');
-  } else if(type==='transfers'){
-    // ── تقرير التحويلات بين المناطق ──
-    var woAll_t=getActiveOrdersData();
-    var rgNm_t={central:'الوسطى',south:'الجنوبية',north:'الشمالية',west:'الغربية',east:'الشرقية'};
-    hd=['العميل','الهاتف','من منطقة','إلى منطقة','التيلي سيلز','سبب التحويل','تاريخ التحويل'];
-    rows=[];
-    woAll_t.forEach(function(o){
-      var transfers=o.transferHistory||[];
-      transfers.forEach(function(t){
-        rows.push([
-          o.customerName||'—',
-          o.phone||'—',
-          rgNm_t[t.fromRegion||'']||t.fromRegion||'—',
-          rgNm_t[t.toRegion||'']||t.toRegion||'—',
-          t.agent||'—',
-          t.reason||'—',
-          fd(t.date)
-        ]);
-      });
-    });
-    rows.sort(function(a,b){return (b[6]||'').localeCompare(a[6]||'');});
-    html=cov('🔄 تقرير التحويلات بين المناطق',now,[
-      {v:rows.length.toLocaleString(),l:'إجمالي التحويلات'},
-      {v:woAll_t.filter(function(o){return(o.transferHistory||[]).length>0;}).length.toLocaleString(),l:'أوامر محوّلة'},
-      {v:'—',l:''},
-      {v:'—',l:''},
-    ])+(rows.length?tbl(hd,rows):'<div class="rsec"><p style="color:#64748b;padding:12px;text-align:center">لا توجد تحويلات مسجلة بعد</p></div>');
-  }
-  return{html:html,rows:rows,hd:hd};
+      }
+return{html:html,rows:rows,hd:hd};
 }
 function cov(title,date,kpis){
   return '<div class="rcov"><h1>'+title+'</h1>'
@@ -4615,388 +3370,6 @@ function doPDF(){
 }
 function dl(c,m,n){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([c],{type:m}));a.download=n;document.body.appendChild(a);a.click();document.body.removeChild(a);}
 
-// ════ AI CHAT ════
-function toggleChat(){
-  chatOn=!chatOn;
-  document.getElementById('chat').classList.toggle('on',chatOn);
-  document.getElementById('chatbtn').style.display=chatOn?'none':'flex';
-  if(chatOn)document.getElementById('cq').focus();
-}
-function sendChat(){
-  var q=document.getElementById('cq').value.trim(); if(!q)return;
-  addMsg(q,'u'); document.getElementById('cq').value='';
-  var tid=addTyping();
-  setTimeout(function(){removeTyping(tid);addMsg(aiReply(q),'ai');},550+Math.random()*400);
-}
-function addMsg(txt,type){
-  var d=document.createElement('div'); d.className='msg '+(type==='u'?'mu':'mai');
-  var t=new Date().toLocaleTimeString('ar',{hour:'2-digit',minute:'2-digit'});
-  d.innerHTML=txt.replace(/\n/g,'<br>')+'<div class="mt">'+t+'</div>';
-  var m=document.getElementById('msgs'); m.appendChild(d); m.scrollTop=9999;
-}
-function addTyping(){
-  var d=document.createElement('div'); d.className='typing'; d.id='ty'+Date.now();
-  d.innerHTML='<span></span><span></span><span></span>';
-  document.getElementById('msgs').appendChild(d); document.getElementById('msgs').scrollTop=9999;
-  return d.id;
-}
-function removeTyping(id){var el=document.getElementById(id);if(el)el.remove();}
-
-function aiReply(q){
-  if(!q||!q.trim()) return aiReply('مساعدة');
-  var ql=q.trim().toLowerCase();
-  var al=getLogs();
-  var soldL=al.filter(function(l){return l.res==='sold';});
-  var noAnsL=al.filter(function(l){return l.res==='no_answer';});
-  var cbL=al.filter(function(l){return l.res==='callback';});
-  var intL=al.filter(function(l){return l.res==='interested';});
-  var notL=al.filter(function(l){return l.res==='not_interested';});
-  var busyL=al.filter(function(l){return l.res==='busy';});
-  var wrongL=al.filter(function(l){return l.res==='wrong';});
-  var calledL=al.filter(function(l){return l.res==='called';});
-  var ag=getAgentStats();
-  var totalSale=soldL.reduce(function(a,l){return a+parseFloat(l.sale||0);},0);
-  var intCount=Object.values(cstat).filter(function(v){return v==='interested';}).length;
-  var cbCount=Object.values(cstat).filter(function(v){return v==='callback';}).length;
-  var soldCount=Object.values(cstat).filter(function(v){return v==='sold';}).length;
-  var newCount=UNSOLD.filter(function(r){return !cstat[r[1]||r[0]]||cstat[r[1]||r[0]]==='new';}).length;
-  var calledPhones=new Set(al.map(function(l){return l.phone;}));
-  var contactedN=UNSOLD.filter(function(r){return calledPhones.has(r[1]||r[0]);}).length;
-  var coveragePct=UNSOLD.length>0?(contactedN/UNSOLD.length*100).toFixed(1):'0.0';
-  var convPct=UNSOLD.length>0?(soldCount/UNSOLD.length*100).toFixed(1):'0.0';
-  var woData=getActiveOrdersData();
-  var today=new Date().toLocaleDateString('en-CA');
-  var todayL=soldL.filter(function(l){return(l.date||'').slice(0,10)===today;});
-  var todayT=todayL.reduce(function(a,l){return a+parseFloat(l.sale||0);},0);
-  var thisMonth=today.slice(0,7);
-  var monthL=soldL.filter(function(l){return(l.date||'').slice(0,7)===thisMonth;});
-  var monthT=monthL.reduce(function(a,l){return a+parseFloat(l.sale||0);},0);
-
-  // ─── بحث برقم الهاتف ───
-  var digits=ql.replace(/[^0-9]/g,'');
-  if(digits.length>=7){
-    var found=ALL.filter(function(r){
-      return r[1]===digits||r[1]==='0'+digits||digits==='0'+r[1]
-        ||(r[2]||'').replace(/^966/,'0')===digits||r[1].slice(-9)===digits.slice(-9);
-    });
-    if(found.length){
-      var r=found[0],key=r[1]||r[0];
-      var lg=logs[key]||[];
-      var sl2=lg.filter(function(l){return l.res==='sold';});
-      var last=lg[lg.length-1];
-      var cs=cstat[key]||'new';
-      var txt='📋 *'+r[0]+'*\n'
-        +'━━━━━━━━━━━━━━━━━━\n'
-        +'📞 '+r[1]+(r[2]?' | 🌐 +'+r[2]:'')+'\n'
-        +'🏙️ '+(r[5]||'غير محددة')+' | 🗺️ '+(r[7]||'—')+'\n'
-        +'📅 تاريخ الإضافة: '+fd(r[8])+'\n'
-        +'📊 حالة التواصل: '+resLblText(cs)+'\n'
-        +'📞 عدد المكالمات: '+lg.length+'\n';
-      if(sl2.length){
-        var totalSoldAmt=sl2.reduce(function(a,l){return a+parseFloat(l.sale||0);},0);
-        txt+='💰 إجمالي المشتريات: '+fn(totalSoldAmt)+' ر.س\n';
-        txt+='👤 تم البيع بواسطة: '+(sl2[sl2.length-1].agent||'—')+'\n';
-      }
-      if(last) txt+='⏰ آخر تواصل: '+fd(last.date)+' — '+esc(last.agent||'—')+' ('+resLblText(last.res)+')';
-      if(!lg.length) txt+='💡 نصيحة: لم يتم التواصل بعد — اضغط على البطاقة للاتصال';
-      return txt;
-    }
-    if(digits.length>=9) return '❌ الرقم '+digits+' غير موجود في قاعدة البيانات.\n\n💡 جرب تكتب الاسم بدل الرقم';
-  }
-
-  // ─── بحث بالاسم ───
-  var nameQ=ql.replace(/^(ابحث عن?|بحث|جيب|اعرف|هات|اجيبلي|عايز|اريد|ابغى|ابي|عطني|دور على?|فيه|هل في|عندنا|في)\s*/,'').trim();
-  if(ql.includes('ابحث')||ql.includes('بحث عن')||ql.includes('اجيبلي')||ql.includes('جيب')||ql.includes('اعرف')||ql.includes('عايز')||ql.includes('اريد')||ql.includes('ابغى')||ql.includes('دور')){
-    var fnd=ALL.filter(function(r){
-      return r[0].includes(nameQ)||r[0].toLowerCase().includes(nameQ.toLowerCase());
-    }).slice(0,8);
-    if(!fnd.length) return '❌ لم أجد "'+nameQ+'" في قاعدة البيانات.\n\n💡 تأكد من كتابة الاسم بشكل صحيح أو جرب اسم أقصر';
-    return '🔍 وجدت '+fnd.length+' نتيجة لـ "'+nameQ+'":\n\n'
-      +fnd.map(function(r,i){
-        var key=r[1]||r[0],cs=cstat[key]||'new',lg2=logs[key]||[];
-        return (i+1)+'. 👤 '+r[0]+'\n   📞 '+r[1]+' | 🏙️ '+(r[5]||'—')+' | '+resLblText(cs)+(lg2.length?' | '+lg2.length+' مكالمة':'');
-      }).join('\n\n')
-      +(fnd.length===8?'\n\n💡 قد تكون هناك نتائج أكثر — حاول تضيق البحث':'');
-  }
-
-  // ─── ملخص عام / احصائيات ───
-  if(ql.match(/^(ملخص|احصائيات|احصاء|اوضح|overview|خلاصة|الوضع|ايه اللي عندنا|عندنا ايه|وضع النظام|حاله|حالة)$/))
-  {
-    return '📊 *ملخص Smell KSA الشامل*\n'
-      +'━━━━━━━━━━━━━━━━━━━━━━━\n\n'
-      +'👥 إجمالي العملاء: '+ALL.length.toLocaleString('ar-SA')+'\n'
-      +'🎯 المستهدفين (لم يُباع لهم): '+UNSOLD.length.toLocaleString('ar-SA')+'\n\n'
-      +'📞 إجمالي الاتصالات: '+al.length.toLocaleString('ar-SA')+'\n'
-      +'✅ عملاء تم التواصل: '+contactedN.toLocaleString('ar-SA')+' ('+coveragePct+'% تغطية)\n'
-      +'🆕 لم يُتصل بعد: '+newCount.toLocaleString('ar-SA')+'\n\n'
-      +'💰 صفقات مكتملة: '+soldL.length+'\n'
-      +'💵 إجمالي المبيعات: '+fn(totalSale)+' ر.س\n'
-      +'💎 متوسط الصفقة: '+(soldL.length?fn(totalSale/soldL.length):'—')+' ر.س\n'
-      +'📈 معدل التحويل: '+convPct+'%\n\n'
-      +'😊 مهتمون: '+intCount+'\n'
-      +'🔔 معاودة مجدولة: '+cbCount+'\n'
-      +'📵 لم يردوا: '+noAnsL.length+'\n'
-      +'😐 غير مهتمين: '+notL.length+'\n'
-      +'📳 مشغول: '+busyL.length+'\n'
-      +'❌ أرقام خاطئة: '+wrongL.length+'\n\n'
-      +'💬 أوامر الواتساب: '+woData.length+'\n'
-      +'👥 فريق التيلي سيلز: '+Object.keys(ag).length+' منفذ\n'
-      +'━━━━━━━━━━━━━━━━━━━━━━━\n'
-      +(soldL.length?'⏰ آخر صفقة: '+fd(soldL.slice().sort(function(a,b){return b.date.localeCompare(a.date);})[0].date)+' — '+soldL.slice().sort(function(a,b){return b.date.localeCompare(a.date);})[0].name:'💡 ابدأ بتسجيل الاتصالات لرؤية النتائج');
-  }
-
-  // ─── مبيعات ───
-  if(ql.includes('مبيع')||ql.includes('بيع')||ql.includes('كام')||ql.includes('كم')||ql.includes('ايه المبالغ')||ql.includes('المبالغ')||ql.includes('ارباح')||ql.includes('أرباح')||ql.includes('دخل')||ql.includes('إيراد')){
-    if(!soldL.length) return '💰 لا توجد صفقات مسجلة بعد.\n\n💡 ابدأ بتسجيل الاتصالات واختر "تم البيع" عند إغلاق صفقة';
-
-    if(ql.includes('شهر')){
-      var mmap={};
-      soldL.forEach(function(l){var m=(l.date||'').slice(0,7);if(!m)return;if(!mmap[m])mmap[m]={t:0,c:0};mmap[m].t+=parseFloat(l.sale||0);mmap[m].c++;});
-      var best=Object.entries(mmap).sort(function(a,b){return b[1].t-a[1].t;})[0];
-      return '📅 *المبيعات الشهرية*\n━━━━━━━━━━━━━━━━━━\n\n'
-        +Object.entries(mmap).sort(function(a,b){return a[0].localeCompare(b[0]);})
-          .map(function(e){
-            var bar='█'.repeat(Math.max(1,Math.round(e[1].t/(best?best[1].t:1)*15)));
-            return '📌 '+e[0]+':\n   '+fn(e[1].t)+' ر.س ('+e[1].c+' صفقة)\n   '+bar;
-          }).join('\n\n')
-        +'\n\n🏆 أفضل شهر: '+(best?best[0]+' — '+fn(best[1].t)+' ر.س':'—')
-        +'\n💰 الإجمالي: '+fn(totalSale)+' ر.س';
-    }
-    if(ql.includes('يوم')||ql.includes('اليوم')||ql.includes('النهارده')){
-      return '📅 *مبيعات اليوم* ('+today+')\n━━━━━━━━━━━━━━━━━━\n\n'
-        +'💰 الإجمالي: '+fn(todayT)+' ر.س\n'
-        +'📋 عدد الصفقات: '+todayL.length+'\n\n'
-        +(todayL.length?'تفاصيل الصفقات:\n'+todayL.map(function(l){return '• '+l.name+' — '+fn(l.sale||0)+' ر.س — 👤 '+l.agent;}).join('\n'):'💡 لا توجد صفقات اليوم بعد — واصل الاتصال!')
-        +'\n\n📊 مقارنة سريعة:\n   اليوم: '+fn(todayT)+' ر.س\n   الشهر: '+fn(monthT)+' ر.س';
-    }
-    if(ql.includes('أعلى')||ql.includes('اعلى')||ql.includes('أكبر')||ql.includes('vip')||ql.includes('توب')){
-      var top5=soldL.slice().sort(function(a,b){return parseFloat(b.sale||0)-parseFloat(a.sale||0);}).slice(0,5);
-      return '⭐ *أعلى 5 صفقات*\n━━━━━━━━━━━━━━━━━━\n\n'
-        +top5.map(function(l,i){return ['🥇','🥈','🥉','4️⃣','5️⃣'][i]+' '+l.name+'\n   💰 '+fn(l.sale||0)+' ر.س | 👤 '+l.agent+' | 📅 '+fd(l.date);}).join('\n\n');
-    }
-    return '💰 *ملخص المبيعات*\n━━━━━━━━━━━━━━━━━━\n\n'
-      +'💵 الإجمالي: '+fn(totalSale)+' ر.س\n'
-      +'📋 عدد الصفقات: '+soldL.length+'\n'
-      +(soldL.length?'💎 متوسط الصفقة: '+fn(totalSale/soldL.length)+' ر.س\n':'')
-      +'📈 معدل التحويل: '+convPct+'%\n'
-      +'📊 التغطية: '+coveragePct+'%\n\n'
-      +'💡 اسأل أيضاً:\n'
-      +'   • "المبيعات الشهرية"\n'
-      +'   • "مبيعات اليوم"\n'
-      +'   • "أعلى الصفقات"';
-  }
-
-  // ─── التيلي سيلز ───
-  if(ql.includes('تيلي')||ql.includes('فريق')||ql.includes('منفذ')||ql.includes('موظف')
-    ||ql.includes('افضل')||ql.includes('أفضل')||ql.includes('اداء')||ql.includes('أداء')
-    ||ql.includes('ترتيب')||ql.includes('من الاحسن')||ql.includes('مين الاحسن')){
-    if(!al.length) return '📞 لا توجد مكالمات مسجلة بعد.\n\n💡 ابدأ بتسجيل الاتصالات من بطاقة العميل';
-    var agKeys=Object.keys(ag);
-    var foundAg=agKeys.find(function(a){
-      var aL=a.toLowerCase();
-      return ql.includes(aL)||ql.includes(a)||aL.split(' ').some(function(w){return w.length>2&&ql.includes(w);});
-    });
-    if(foundAg){
-      var v=ag[foundAg];
-      var agLogs=al.filter(function(l){return l.agent===foundAg;});
-      var lastA=agLogs.slice().sort(function(a,b){return b.date.localeCompare(a.date);})[0];
-      var agSold=agLogs.filter(function(l){return l.res==='sold';});
-      var agRate=v.count>0?(v.sold/v.count*100).toFixed(1):0;
-      return '👤 *'+foundAg+'*\n━━━━━━━━━━━━━━━━━━\n\n'
-        +'📞 إجمالي المكالمات: '+v.count+'\n'
-        +'💰 صفقات ناجحة: '+v.sold+'\n'
-        +'💵 إجمالي المبيعات: '+fn(v.sale)+' ر.س\n'
-        +(agSold.length?'💎 متوسط الصفقة: '+fn(v.sale/agSold.length)+' ر.س\n':'')
-        +'😊 عملاء مهتمون: '+v.int+'\n'
-        +'📵 لم يردوا: '+v.noAns+'\n'
-        +'📊 نسبة النجاح: '+agRate+'%\n\n'
-        +'⏰ آخر نشاط: '+(lastA?fd(lastA.date)+' — '+resLblText(lastA.res):'—')+'\n\n'
-        +(parseFloat(agRate)>=20?'🌟 أداء ممتاز!':parseFloat(agRate)>=10?'👍 أداء جيد':'💪 يحتاج تحسين — ركز على المتابعة');
-    }
-    var sorted=Object.entries(ag).sort(function(a,b){return b[1].sale-a[1].sale;});
-    return '🏆 *ترتيب فريق التيلي سيلز*\n━━━━━━━━━━━━━━━━━━━━━━\n\n'
-      +sorted.slice(0,8).map(function(e,i){
-        var v=e[1];
-        var rate=v.count>0?(v.sold/v.count*100).toFixed(1):0;
-        return ['🥇','🥈','🥉','4️⃣','5️⃣','6️⃣','7️⃣','8️⃣'][i]+' '+e[0]+'\n'
-          +'   💰 '+v.sold+' صفقة | 📞 '+v.count+' مكالمة | '+fn(v.sale)+' ر.س | '+rate+'%';
-      }).join('\n\n')
-      +(sorted.length>8?'\n\n...و'+(sorted.length-8)+' آخرين':'');
-  }
-
-  // ─── المهتمون ───
-  if(ql.includes('مهتم')){
-    var intKeys=Object.entries(cstat).filter(function(e){return e[1]==='interested';}).map(function(e){return e[0];});
-    if(!intKeys.length) return '😊 لا يوجد عملاء مهتمون مسجلون الآن.\n\n💡 سجّل العملاء المهتمين من بطاقة العميل → اختر "مهتم بالعرض"';
-    var intRows=ALL.filter(function(r){return intKeys.includes(r[1]||r[0]);}).slice(0,10);
-    return '😊 *العملاء المهتمون* ('+intKeys.length+')\n━━━━━━━━━━━━━━━━━━\n\n'
-      +'هؤلاء أولوية للإغلاق — تواصل معهم فوراً!\n\n'
-      +intRows.map(function(r,i){var key=r[1]||r[0],lg2=logs[key]||[],last=lg2[lg2.length-1];
-        return (i+1)+'. 👤 '+r[0]+'\n   📞 '+r[1]+' | 🏙️ '+(r[5]||'—')+(last?' | 👤 '+last.agent:'');
-      }).join('\n\n')
-      +(intKeys.length>10?'\n\n...و'+(intKeys.length-10)+' آخرين':'');
-  }
-
-  // ─── المعاودة ───
-  if(ql.includes('معاود')||ql.includes('callback')||ql.includes('يتصل')||ql.includes('اتصلوا')){
-    var cbKeys=Object.entries(cstat).filter(function(e){return e[1]==='callback';}).map(function(e){return e[0];});
-    if(!cbKeys.length) return '🔔 لا توجد معاودات مجدولة الآن.\n\n💡 سجّل "طلب معاودة" من بطاقة العميل';
-    var cbRows=ALL.filter(function(r){return cbKeys.includes(r[1]||r[0]);}).slice(0,10);
-    var urgent=cbRows.filter(function(r){
-      var key=r[1]||r[0],lg2=logs[key]||[],last=lg2[lg2.length-1];
-      return last&&last.cb&&new Date(last.cb)<=new Date();
-    });
-    return '🔔 *قائمة المعاودة* ('+cbKeys.length+')\n━━━━━━━━━━━━━━━━━━\n\n'
-      +(urgent.length?'⚡ '+urgent.length+' معاودة متأخرة — تواصل فوراً!\n\n':'')
-      +cbRows.map(function(r,i){var key=r[1]||r[0],lg2=logs[key]||[],last=lg2[lg2.length-1];
-        var isLate=last&&last.cb&&new Date(last.cb)<=new Date();
-        return (i+1)+'. '+(isLate?'🔴':'🟡')+' '+r[0]+'\n  📞 '+r[1]+(last&&last.cb?' | 📅 '+fd(last.cb):'')+' | 👤 '+(last?last.agent||'—':'—');
-      }).join('\n\n')
-      +(cbKeys.length>10?'\n\n...و'+(cbKeys.length-10)+' آخرين':'');
-  }
-
-  // ─── لم يردوا ───
-  if(ql.includes('لم يرد')||ql.includes('ما رد')||ql.includes('مرد')||ql.includes('مارد')){
-    if(!noAnsL.length) return '📵 لا يوجد عملاء لم يردوا حالياً.';
-    return '📵 *عملاء لم يردوا*: '+noAnsL.length+' عميل\n\n'
-      +'💡 نصيحة: جرب الاتصال في أوقات مختلفة\n'
-      +'📊 نسبة عدم الرد: '+(al.length>0?(noAnsL.length/al.length*100).toFixed(1):0)+'%\n\n'
-      +'اذهب لـ "أسماء العملاء" → فلتر "لم يرد"';
-  }
-
-  // ─── لم يُتصل بعد ───
-  if(ql.includes('لم يتصل')||ql.includes('جديد')||ql.includes('جدد')||ql.includes('لسه')||ql.includes('لسه ما')){
-    return '🆕 *لم يُتصل بهم بعد*: '+newCount.toLocaleString('ar-SA')+' عميل\n\n'
-      +'📊 نسبة التغطية: '+coveragePct+'%\n'
-      +'💡 ابدأ بالعملاء الأقرب لموقعك\n\n'
-      +'اذهب لـ "أسماء العملاء" → فلتر "لم يُتصل"';
-  }
-
-  // ─── أوامر الواتساب ───
-  if(ql.includes('واتساب')||ql.includes('واتس')||ql.includes('اوامر')||ql.includes('أوامر')||ql.includes('order')){
-    if(!woData.length) return '💬 لا توجد أوامر واتساب بعد.\n\n💡 أضف أوامر من صفحة "أوامر الواتساب"';
-    var woByRg={central:0,south:0,north:0,west:0,east:0};
-    var woNew=0,woInt=0,woDone=0;
-    woData.forEach(function(o){
-      var rg=o.region||'central';
-      if(woByRg[rg]!==undefined) woByRg[rg]++;
-      if((o.status||'new')==='new') woNew++;
-      if(o.status==='interested') woInt++;
-      if(o.status==='done') woDone++;
-    });
-    return '💬 *أوامر الواتساب* ('+woData.length+')\n━━━━━━━━━━━━━━━━━━\n\n'
-      +'🔵 الوسطى: '+woByRg.central+'\n'
-      +'🟢 الجنوبية: '+woByRg.south+'\n'
-      +'🔷 الشمالية: '+woByRg.north+'\n'
-      +'🟡 الغربية: '+woByRg.west+'\n'
-      +'🟣 الشرقية: '+woByRg.east+'\n\n'
-      +'🆕 جديد: '+woNew+' | 😊 مهتم: '+woInt+' | ✅ تم الإنهاء: '+woDone+'\n\n'
-      +'اذهب لـ "أوامر الواتساب" من القائمة';
-  }
-
-  // ─── تغطية / تحليل ───
-  if(ql.includes('تغطي')||ql.includes('تحليل')||ql.includes('نسبة')||ql.includes('كفاء')||ql.includes('معدل')||ql.includes('performance')){
-    return '📊 *تحليل الأداء*\n━━━━━━━━━━━━━━━━━━\n\n'
-      +'📞 إجمالي الاتصالات: '+al.length+'\n'
-      +'👥 عملاء تم التواصل: '+contactedN+' من '+UNSOLD.length+'\n'
-      +'📈 نسبة التغطية: '+coveragePct+'%\n'
-      +'💰 معدل التحويل: '+convPct+'%\n\n'
-      +'📋 توزيع النتائج:\n'
-      +'   ✅ تم الرد: '+calledL.length+'\n'
-      +'   💰 تم البيع: '+soldL.length+'\n'
-      +'   😊 مهتم: '+intL.length+'\n'
-      +'   🔔 معاودة: '+cbL.length+'\n'
-      +'   📵 لم يرد: '+noAnsL.length+'\n'
-      +'   😐 غير مهتم: '+notL.length+'\n'
-      +'   📳 مشغول: '+busyL.length+'\n'
-      +'   ❌ خاطئ: '+wrongL.length+'\n\n'
-      +(parseFloat(coveragePct)>=50?'🌟 تغطية ممتازة!':parseFloat(coveragePct)>=25?'👍 تغطية جيدة — واصل!':'💪 التغطية ضعيفة — ركز على الاتصال بالعملاء');
-  }
-
-  // ─── سجل الاتصالات ───
-  if(ql.includes('سجل')||ql.includes('مكالم')||ql.includes('اتصال')||ql.includes('تواصل')){
-    if(!al.length) return '📞 لا توجد مكالمات مسجلة بعد.\n\n💡 ابدأ بتسجيل الاتصالات من بطاقة العميل';
-    return '📞 *سجل الاتصالات*\n━━━━━━━━━━━━━━━━━━\n\n'
-      +'📋 إجمالي المكالمات: '+al.length+'\n'
-      +'💰 صفقات مكتملة: '+soldL.length+'\n'
-      +'😊 مهتمون: '+intL.length+'\n'
-      +'🔔 معاودة: '+cbL.length+'\n'
-      +'📵 لم يردوا: '+noAnsL.length+'\n'
-      +'💵 مبيعات: '+fn(totalSale)+' ر.س\n\n'
-      +'💡 جرّب: "مين أفضل تيلي سيلز؟" أو "المبيعات الشهرية"';
-  }
-
-  // ─── تقارير ───
-  if(ql.includes('تقرير')||ql.includes('excel')||ql.includes('xls')||ql.includes('pdf')||ql.includes('تصدير')){
-    return '📊 *التقارير المتاحة*\n━━━━━━━━━━━━━━━━━━\n\n'
-      +'🎯 أسماء العملاء\n'
-      +'📞 سجل الاتصالات\n'
-      +'👥 أداء التيلي سيلز\n'
-      +'📵 لم يردوا\n'
-      +'🔔 قائمة المعاودة\n'
-      +'😊 المهتمون\n'
-      +'📊 تقرير شامل\n'
-      +'📋 تقرير المناطق المجمع\n'
-      +'📋 تقرير كل منطقة\n\n'
-      +'اذهب لـ "التقارير" من القائمة السفلية 👇\n'
-      +'كل تقرير يتصدر Excel أو PDF';
-  }
-
-  // ─── مناطق ───
-  if(ql.includes('مناطق')||ql.includes('منطقة')||ql.includes('وسطى')||ql.includes('شرقية')||ql.includes('غربية')||ql.includes('شمالية')||ql.includes('جنوبية')){
-    return aiReply('أوامر واتساب');
-  }
-
-  // ─── نصائح ───
-  if(ql.includes('نصيح')||ql.includes('نصح')||ql.includes('اقتراح')||ql.includes('اقترح')||ql.includes('ايه العمل')||ql.includes('شغل')){
-    var tips=[];
-    if(intCount>0) tips.push('😊 عندك '+intCount+' عميل مهتم — تواصل معهم أولاً');
-    if(cbCount>0) tips.push('🔔 عندك '+cbCount+' معاودة مجدولة — لا تنساهم');
-    if(noAnsL.length>5) tips.push('📵 '+noAnsL.length+' عميل لم يرد — جرب أوقات مختلفة');
-    if(newCount>100) tips.push('🆕 '+newCount.toLocaleString('ar-SA')+' عميل لم يتصل بهم — ابدأ بالأقرب');
-    if(parseFloat(coveragePct)<30) tips.push('📈 التغطية '+coveragePct+'% — حاول تزيد الاتصالات');
-    if(!tips.length) tips.push('🎉 الوضع ممتاز — استمر!');
-    return '💡 *نصائح لك اليوم*\n━━━━━━━━━━━━━━━━━━\n\n'
-      +tips.join('\n\n')
-      +'\n\n💡 جرّب اسألني: "مين المهتمين؟" أو "مين عليه معاودة؟"';
-  }
-
-  // ─── مساعدة ───
-  if(ql.includes('مساعد')||ql.includes('help')||ql==='ايه'||ql==='إيه'||ql.includes('وظيف')||ql.includes('تقدر')||ql.includes('تعمل')){
-    return '🤖 *مساعد Smell KSA الذكي*\n━━━━━━━━━━━━━━━━━━━━━━\n\n'
-      +'أنا بفهمك بالعربي العادي! جرّب:\n\n'
-      +'📞 *بحث برقم* — اكتب الرقم مباشرة\n'
-      +'🔍 *بحث باسم* — "ابحث عن أحمد"\n'
-      +'📊 *ملخص* — "احصائيات" أو "ملخص"\n'
-      +'💰 *مبيعات* — "كام المبيعات؟"\n'
-      +'📅 *شهري* — "المبيعات الشهرية"\n'
-      +'📅 *يومي* — "مبيعات اليوم"\n'
-      +'⭐ *أعلى* — "أعلى الصفقات"\n'
-      +'👤 *فرد* — "أداء [اسم التيلي سيلز]"\n'
-      +'🏆 *فريق* — "أفضل تيلي سيلز"\n'
-      +'😊 *مهتمون* — "العملاء المهتمين"\n'
-      +'🔔 *معاودة* — "قائمة المعاودة"\n'
-      +'📵 *لم يردوا* — "من لم يرد"\n'
-      +'💬 *واتساب* — "أوامر الواتساب"\n'
-      +'📊 *تحليل* — "نسبة التغطية"\n'
-      +'💡 *نصائح* — "نصيحة لي"\n'
-      +'📋 *تقارير* — "التقارير"';
-  }
-
-  // ─── fallback ذكي ───
-  if(q.length>2){
-    var sm=ALL.filter(function(r){
-      return r[0].includes(q)||r[0].toLowerCase().includes(ql)||(r[5]||'').includes(q)||r[1].includes(digits);
-    }).slice(0,5);
-    if(sm.length){
-      return '🔍 وجدت '+sm.length+' نتيجة مقترحة:\n\n'
-        +sm.map(function(r,i){var key=r[1]||r[0],cs=cstat[key]||'new',lg2=logs[key]||[];
-          return (i+1)+'. 👤 '+r[0]+'\n   📞 '+r[1]+' | 🏙️ '+(r[5]||'—')+' | '+resLblText(cs)+(lg2.length?' ('+lg2.length+' مكالمة)':'');
-        }).join('\n\n');
-    }
-  }
-  return '🤔 ما فهمتش سؤالك.\n\n💡 جرّب تكتب:\n• رقم الهاتف مباشرة\n• "ابحث عن [اسم]"\n• "احصائيات"\n• "مبيعات اليوم"\n• "نصيحة لي"\n• "مساعدة"';
-}
 // ════ HELPERS ════
 function csBdg(cs){
   return{new:'<span class="b bgr">🆕 لم يُتصل</span>',called:'<span class="b bb2">📞 تم الاتصال</span>',no_answer:'<span class="b br3">📵 لم يرد</span>',callback:'<span class="b by2">🔔 معاودة</span>',sold:'<span class="b bg2">💰 تم البيع</span>',interested:'<span class="b bcy">😊 مهتم</span>',not_interested:'<span class="b bgr">😐 غير مهتم</span>'}[cs]||'<span class="b bgr">—</span>';
@@ -5086,9 +3459,8 @@ function doLogin(){
     if(sbHealth) sbHealth.style.display = IS_ADMIN ? 'flex' : 'none';
     fillAgentSelect();
     fCallsD = getLogs();
-    renderCalls(); renderHome(); renderHealthScreen(); updateSettingsUI();
+    renderCalls(); renderHome(); renderHealthScreen();
     if (window._fbReady && window._listenCustomers) window._listenCustomers();
-    setTimeout(dailyReminderCheck, 250);
   } else {
     err.textContent = '\u274c كلمة المرور خاطئة';
     err.classList.add('on');
@@ -5152,7 +3524,6 @@ function confirmDel(){
       window._deleteAllFirebaseLogs().then(function(ok){
         if(ok){
           toast('✅ تم مسح كل السجلات — Firebase + الجهاز');
-          addSystemNotification('danger','تم حذف بيانات','تم مسح كل سجلات الاتصالات من النظام.',{page:'calls'});
           persistCoreState();
           // تحديث الواجهة بعد انتهاء الحذف
           fCallsD=[]; renderCalls(); renderOpsDashboard(); drawCharts(); renderCalendar(); renderHome(); updateBadges(); renderUnsold(); refreshRCards();
@@ -5189,7 +3560,6 @@ function confirmDel(){
   renderCalls(); renderHome(); updateBadges();
   renderUnsold();
   toast('\U0001f5d1\ufe0f تم الحذف');
-  addSystemNotification('danger','تم حذف بيانات','تم حذف سجل اتصال من النظام.',{page:'calls'});
   persistCoreState();
   if(curRow) openMod(curRow.idx);
 }
@@ -5283,472 +3653,6 @@ function removeAgent(i){
   renderAgentsList();
   fillAgentSelect();
   toast('🗑️ تم حذف '+name);
-}
-
-
-// ════ WHATSAPP ORDERS SYSTEM ════
-var woCurRegion = 'central';
-var _ordersData = window._ordersData || window._cachedOrdersLocal || [];
-window._ordersData = _ordersData;
-function getActiveOrdersData(){ return (window._ordersData || []).filter(function(o){ return !o.deleted; }); }
-
-var WO_REGIONS = {
-  central: {name:'المنطقة الوسطى',ico:'🔵',col:'#06b6d4',cls:'central'},
-  south:   {name:'المنطقة الجنوبية',ico:'🟢',col:'#10b981',cls:'south'},
-  north:   {name:'المنطقة الشمالية',ico:'🔷',col:'#3b82f6',cls:'north'},
-  west:    {name:'المنطقة الغربية',ico:'🟡',col:'#f59e0b',cls:'west'},
-  east:    {name:'المنطقة الشرقية',ico:'🟣',col:'#8b5cf6',cls:'east'}
-};
-
-var WO_STATUS = {
-  new: {lbl:'جديد',ico:'🆕',cls:'wo-s-new',col:'#3b82f6'},
-  interested: {lbl:'مهتم',ico:'😊',cls:'wo-s-interested',col:'#10b981'},
-  not_interested: {lbl:'غير مهتم',ico:'😐',cls:'wo-s-not_interested',col:'#ef4444'},
-  inquiry: {lbl:'استفسار',ico:'❓',cls:'wo-s-inquiry',col:'#f59e0b'},
-  callback: {lbl:'معاودة',ico:'🔔',cls:'wo-s-callback',col:'#06b6d4'},
-  done: {lbl:'تم الإنهاء',ico:'✅',cls:'wo-s-done',col:'#8b5cf6'}
-};
-
-function woSetRegion(region, el){
-  woCurRegion = region;
-  document.querySelectorAll('.wo-tab').forEach(function(t){
-    t.className = 'wo-tab';
-  });
-  if(el) el.classList.add('on-' + region);
-  var r = WO_REGIONS[region];
-  document.getElementById('wo-title').textContent = r.ico + ' أوامر ' + r.name;
-  woRender();
-}
-
-function woRender(){
-  var data = getActiveOrdersData().filter(function(o){ return o.region === woCurRegion; });
-  data.sort(function(a,b){ return (b.updatedAt||b.createdAt||'').localeCompare(a.updatedAt||a.createdAt||''); });
-  var grid = document.getElementById('wo-grid');
-  var cnt = document.getElementById('wo-cnt');
-  cnt.textContent = data.length + ' أمر';
-  if(!data.length){
-    grid.innerHTML = '<div class="wo-empty">لا توجد أوامر في هذه المنطقة بعد<br><span style="font-size:12px;color:var(--t3)">اضغط "إضافة أمر" لإضافة أول أمر</span></div>';
-    return;
-  }
-  grid.innerHTML = data.map(function(o){
-    var st = WO_STATUS[o.status] || WO_STATUS.new;
-    var reg = WO_REGIONS[o.region] || WO_REGIONS.south;
-    var phone = o.phone || '';
-    var waPhone = phone.replace(/^0/,'966');
-    return '<div class="wo-card '+reg.cls+'">'
-      + '<div class="wo-card-top">'
-      + '<div class="wo-phone">📱 '+esc(phone)+'</div>'
-      + '<div class="wo-time">'+woFmtDate(o.updatedAt||o.createdAt)+'</div>'
-      + '</div>'
-      + (o.customerName ? '<div style="font-size:14px;font-weight:800;color:var(--t1);margin-bottom:8px">👤 '+esc(o.customerName)+'</div>' : '')
-      + '<div style="margin-bottom:10px"><span class="wo-status '+st.cls+'">'+st.ico+' '+st.lbl+'</span></div>'
-      + (o.notes ? '<div class="wo-notes">'+esc(o.notes)+'</div>' : '')
-      + (o.agent ? '<div class="wo-assign">👤 المنفذ: <strong style="color:var(--t1)">'+esc(o.agent)+'</strong></div>' : '')
-      + '<div class="wo-actions">'
-      + '<a href="https://wa.me/'+waPhone+'" target="_blank" class="btn bsm" style="background:linear-gradient(135deg,#25d366,#128c7e);color:#fff;padding:6px 12px;font-size:11px;font-weight:800;border-radius:10px;text-decoration:none;display:inline-flex;align-items:center;gap:4px">💬 واتساب</a>'
-      + '<button class="btn bsm" onclick="woEditOrder(\''+o.id+'\')" style="background:rgba(59,130, 246, 0.2);border:1px solid rgba(59,130,246,0.4);color:#93c5fd;padding:6px 12px;font-size:11px;font-weight:800;border-radius:10px">✏️ تعديل</button>'
-      + '<button class="btn bsm" onclick="openSupervisorMod(\''+o.id+'\')" style="background:rgba(139,92,246,0.2);border:1px solid rgba(139,92,246,0.5);color:#d8b4fe;padding:6px 12px;font-size:11px;font-weight:900;border-radius:10px">🔍 نتيجة المتابعة</button>'
-      + '<button class="btn bsm" onclick="openTransferMod(\''+o.id+'\')" style="background:rgba(245,158,11,0.15);border:1px solid rgba(245,158,11,0.4);color:#fcd34d;padding:6px 12px;font-size:11px;font-weight:800;border-radius:10px">🔄 تحويل</button>'
-      + (IS_ADMIN ? '<button class="btn bsm" onclick="woDeleteOrder(\''+o.id+'\')" style="background:rgba(239,68,68,0.15);border:1px solid rgba(239,68,68,0.3);color:#fca5a5;padding:6px 12px;font-size:11px;font-weight:800;border-radius:10px">🗑️ حذف</button>' : '')
-      + (o.supervisorFollowups && o.supervisorFollowups.length ? '<div style="margin-top:10px;padding:8px 12px;background:rgba(139,92,246,0.1);border-radius:10px;border:1px solid rgba(139,92,246,0.25)"><div style="font-size:10px;font-weight:800;color:#d8b4fe;margin-bottom:4px">🔍 آخر متابعة مشرف</div><div style="font-size:12px;color:var(--t1);font-weight:600">'+esc(o.supervisorFollowups[o.supervisorFollowups.length-1].result||'')+'</div><div style="font-size:10px;color:var(--t3);margin-top:2px">'+fd(o.supervisorFollowups[o.supervisorFollowups.length-1].date)+(o.supervisorFollowups[o.supervisorFollowups.length-1].supervisorName?' — 👤 '+esc(o.supervisorFollowups[o.supervisorFollowups.length-1].supervisorName):'')+'</div></div>' : '')
-      + '</div>'
-      + '</div>';
-  }).join('');
-}
-
-function woFmtDate(d){
-  if(!d) return '—';
-  try{
-    var dt = new Date(d);
-    if(isNaN(dt)) return d;
-    var dd = String(dt.getDate()).padStart(2,'0');
-    var mm = String(dt.getMonth()+1).padStart(2,'0');
-    var yy = dt.getFullYear();
-    var hh = String(dt.getHours()).padStart(2,'0');
-    var mi = String(dt.getMinutes()).padStart(2,'0');
-    return dd+'/'+mm+"/"+yy+" "+hh+":"+mi;
-  }catch(e){ return d; }
-}
-
-function woOpenAdd(){
-  document.getElementById('wo-phone').value = '';
-  document.getElementById('wo-name').value = '';
-  document.getElementById('wo-status').value = 'new';
-  document.getElementById('wo-notes').value = '';
-  document.getElementById('wo-agent').value = '';
-  document.getElementById('wo-region').value = woCurRegion;
-  document.getElementById('wo-edit-id').value = '';
-  document.getElementById('wo-history').style.display = 'none';
-  document.getElementById('wo-hist-list').innerHTML = '';
-  document.getElementById('wo-ov').classList.add('on');
-  document.body.style.overflow = 'hidden';
-  setTimeout(function(){ document.getElementById('wo-phone').focus(); }, 100);
-}
-
-function woCloseAdd(){
-  document.getElementById('wo-ov').classList.remove('on');
-  document.body.style.overflow = '';
-}
-
-function woEditOrder(orderId){
-  var orders = window._ordersData || [];
-  var o = orders.find(function(x){ return x.id === orderId; });
-  if(!o) return;
-  document.getElementById('wo-phone').value = o.phone || '';
-  document.getElementById('wo-name').value = o.customerName || '';
-  document.getElementById('wo-status').value = o.status || 'new';
-  document.getElementById('wo-notes').value = o.notes || '';
-  document.getElementById('wo-agent').value = o.agent || '';
-  document.getElementById('wo-region').value = o.region || woCurRegion;
-  document.getElementById('wo-edit-id').value = o.id;
-  // Show history
-  var hist = o.history || [];
-  var histEl = document.getElementById('wo-history');
-  var histList = document.getElementById('wo-hist-list');
-  if(hist.length){
-    histEl.style.display = 'block';
-    histList.innerHTML = hist.slice().reverse().map(function(h){
-      var st = WO_STATUS[h.status] || WO_STATUS.new;
-      return '<div class="wo-hist-item">'
-        + '<div class="wo-hist-dot" style="background:'+st.col+'"></div>'
-        + '<div class="wo-hist-info">'
-        + '<div class="wo-hist-status" style="color:'+st.col+'">'+st.ico+' '+st.lbl+'</div>'
-        + (h.notes ? '<div class="wo-hist-notes">'+esc(h.notes)+'</div>' : '')
-        + '<div class="wo-hist-meta"><span>'+woFmtDate(h.date)+'</span>'+(h.agent?'<span>👤 '+esc(h.agent)+'</span>':'')+'</div>'
-        + '</div></div>';
-    }).join('');
-  } else {
-    histEl.style.display = 'none';
-  }
-  document.getElementById('wo-ov').classList.add('on');
-  document.body.style.overflow = 'hidden';
-}
-
-function woOpenWA(){
-  var phone = document.getElementById('wo-phone').value.trim();
-  if(!phone){ toast('📱 أدخل رقم العميل أولاً', true); return; }
-  var waPhone = phone.replace(/^0/,'966').replace(/\D/g,'');
-  window.open('https://wa.me/'+waPhone, '_blank');
-}
-
-function woSaveOrder(){
-  var phone = document.getElementById('wo-phone').value.trim();
-  if(!phone){ toast('📱 أدخل رقم العميل!', true); return; }
-  var customerName = document.getElementById('wo-name').value.trim();
-  var status = document.getElementById('wo-status').value;
-  var notes = document.getElementById('wo-notes').value.trim();
-  var agent = document.getElementById('wo-agent').value.trim();
-  var region = document.getElementById('wo-region').value;
-  var editId = document.getElementById('wo-edit-id').value;
-  
-  // Build history entry
-  var histEntry = { status: status, notes: notes, agent: agent, date: new Date().toISOString() };
-  
-  if(editId){
-    // Update existing order
-    var orders = window._ordersData || [];
-    var existing = orders.find(function(x){ return x.id === editId; });
-    var history = (existing && existing.history) ? existing.history.slice() : [];
-    history.push(histEntry);
-    var order = { id: editId, phone: phone, customerName: customerName, status: status, notes: notes, agent: agent, region: region, history: history, updatedAt: new Date().toISOString() };
-    if(window._saveOrderToFirebase) window._saveOrderToFirebase(order);
-    if(existing) Object.assign(existing, order);
-    toast('✅ تم تحديث الأمر');
-    persistCoreState();
-  } else {
-    // New order
-    var newId = 'ord_' + Date.now();
-    var order = { id: newId, phone: phone, customerName: customerName, status: status, notes: notes, agent: agent, region: region, history: [histEntry], createdAt: new Date().toISOString(), updatedAt: new Date().toISOString() };
-    if(window._saveOrderToFirebase){
-      window._saveOrderToFirebase(order).then(function(resId){
-        if(resId) order.id = resId;
-      });
-    }
-    window._ordersData = window._ordersData || [];
-    window._ordersData.push(order);
-    toast('✅ تم حفظ الأمر الجديد');
-    addSystemNotification('info','عميل جديد','تمت إضافة أمر جديد للعميل '+(customerName||phone)+'.',{page:'orders',phone:phone});
-    persistCoreState();
-  }
-  woCloseAdd();
-  woRender();
-  woUpdateBadges();
-  renderRegionDash();
-}
-
-function woDeleteOrder(orderId){
-  if(!IS_ADMIN){ toast('❌ الحذف للإدمن فقط', true); return; }
-  if(!confirm('هل تريد حذف هذا الأمر نهائياً؟')) return;
-  var order = (window._ordersData||[]).find(function(o){ return o.id===orderId; });
-  if(!window._fbReady){ toast('⚠️ لا يمكن حذف أوامر الواتساب بدون اتصال Firebase الآن', true); return; }
-  var finishDelete = function(mode){
-    if(order) order.deleted = true;
-    toast(mode==='hard' ? '🗑️ تم حذف الأمر نهائياً' : '🗑️ تم إخفاء الأمر من النظام');
-    addSystemNotification('danger','تم حذف بيانات','تم حذف/إخفاء أمر الواتساب الخاص بـ '+orderId+'.',{page:'orders'});
-    persistCoreState();
-    woRender();
-    woUpdateBadges();
-    renderRegionDash();
-    refreshRCards();
-  };
-  window._deleteOrderFromFirebase(orderId).then(function(ok){
-    if(ok){
-      if(window._ordersData){ window._ordersData = window._ordersData.filter(function(o){ return o.id !== orderId; }); }
-      finishDelete('hard');
-      return;
-    }
-    if(window._softDeleteOrderInFirebase){
-      window._softDeleteOrderInFirebase(orderId).then(function(softOk){
-        if(softOk){ finishDelete('soft'); }
-        else { toast('❌ فشل حذف الأمر من Firebase — تأكد من الصلاحيات أو تسجيل الدخول', true); }
-      });
-    } else {
-      toast('❌ فشل حذف الأمر من Firebase — تأكد من الصلاحيات أو تسجيل الدخول', true);
-    }
-  });
-}
-
-function woUpdateBadges(){
-  var count = getActiveOrdersData().length;
-  sEl('nb-orders', count.toLocaleString());
-  var mnb = document.getElementById('mnb-orders');
-  if(mnb){ mnb.textContent = count; mnb.style.display = count > 0 ? '' : 'none'; }
-}
-window.woUpdateBadges = woUpdateBadges;
-var _origWoRender = woRender;
-woRender = function(){ _origWoRender(); persistCoreState(); renderNotifications(); updateBadges(); };
-window.woRender = woRender;
-
-
-</script>
-<script>// ════ SUPERVISOR FOLLOW-UP FUNCTIONS ════
-var _supOrderId = null;
-
-function openSupervisorMod(orderId){
-  _supOrderId = orderId;
-  var orders = window._ordersData || [];
-  var o = orders.find(function(x){ return x.id === orderId; });
-  if(!o){ toast('❌ الأمر غير موجود', true); return; }
-  
-  document.getElementById('sup-order-id').value = orderId;
-  document.getElementById('sup-result').value = 'تم التواصل';
-  document.getElementById('sup-notes').value = '';
-  
-  // اسم المشرف من localStorage
-  var savedSup = localStorage.getItem('smSupervisorName') || '';
-  document.getElementById('sup-name').value = savedSup;
-  
-  // معلومات الأمر
-  var infoEl = document.getElementById('sup-order-info');
-  infoEl.innerHTML = '📱 '+esc(o.phone||'—') + (o.customerName?' | 👤 '+esc(o.customerName):'') + '<br>🗺️ '+({central:'الوسطى',south:'الجنوبية',north:'الشمالية',west:'الغربية',east:'الشرقية'}[o.region]||o.region||'—');
-  
-  // عرض سجل المتابعات السابقة
-  var followups = o.supervisorFollowups || [];
-  var histSection = document.getElementById('sup-history-section');
-  var histList = document.getElementById('sup-hist-list');
-  if(followups.length){
-    histSection.style.display = 'block';
-    histList.innerHTML = followups.slice().reverse().map(function(f){
-      return '<div class="sup-hist-item">'        +'<div class="sup-hist-dot"></div>'        +'<div class="sup-hist-info">'        +'<div class="sup-hist-text">'+esc(f.result||'')+(f.notes?' — '+esc(f.notes):'')+'</div>'        +'<div class="sup-hist-meta">'        +'<span>📅 '+fd(f.date)+'</span>'        +(f.supervisorName?'<span>👤 '+esc(f.supervisorName)+'</span>':'')        +'</div></div></div>';
-    }).join('');
-  } else {
-    histSection.style.display = 'none';
-    histList.innerHTML = '';
-  }
-  
-  document.getElementById('sup-ov').classList.add('on');
-  document.body.style.overflow = 'hidden';
-}
-
-function closeSupervisorMod(){
-  document.getElementById('sup-ov').classList.remove('on');
-  document.body.style.overflow = '';
-  _supOrderId = null;
-}
-
-function saveSupervisorFollowup(){
-  var orderId = document.getElementById('sup-order-id').value;
-  var result = document.getElementById('sup-result').value;
-  var notes = document.getElementById('sup-notes').value.trim();
-  var supName = document.getElementById('sup-name').value.trim();
-  
-  if(!orderId){ toast('❌ خطأ: الأمر غير محدد', true); return; }
-  if(!supName){ toast('⚠️ اكتب اسم المشرف أولاً', true); document.getElementById('sup-name').focus(); return; }
-  
-  // حفظ اسم المشرف
-  localStorage.setItem('smSupervisorName', supName);
-  
-  var orders = window._ordersData || [];
-  var o = orders.find(function(x){ return x.id === orderId; });
-  if(!o){ toast('❌ الأمر غير موجود', true); return; }
-  
-  var followupEntry = {
-    result: result,
-    notes: notes,
-    supervisorName: supName,
-    date: new Date().toISOString()
-  };
-  
-  if(!o.supervisorFollowups) o.supervisorFollowups = [];
-  o.supervisorFollowups.push(followupEntry);
-  o.updatedAt = new Date().toISOString();
-  
-  // حفظ في Firebase
-  if(window._saveOrderToFirebase) window._saveOrderToFirebase(o);
-  
-  toast('✅ تم حفظ نتيجة المتابعة — ' + result);
-  closeSupervisorMod();
-  woRender();
-  renderRegionDash();
-}
-
-// ════ TRANSFER ORDER FUNCTIONS ════
-var _transferOrderId = null;
-
-function openTransferMod(orderId){
-  _transferOrderId = orderId;
-  var orders = window._ordersData || [];
-  var o = orders.find(function(x){ return x.id === orderId; });
-  if(!o){ toast('❌ الأمر غير موجود', true); return; }
-  
-  document.getElementById('transfer-order-id').value = orderId;
-  document.getElementById('transfer-reason').value = '';
-  
-  // معلومات الأمر
-  var infoEl = document.getElementById('transfer-order-info');
-  var curRegion = {central:'الوسطى',south:'الجنوبية',north:'الشمالية',west:'الغربية',east:'الشرقية'}[o.region||'central'] || o.region || '—';
-  infoEl.innerHTML = '📱 '+esc(o.phone||'—') + (o.customerName?' | 👤 '+esc(o.customerName):'') + '<br>📍 المنطقة الحالية: <strong style="color:#fcd34d">'+curRegion+'</strong>';
-  
-  document.getElementById('transfer-ov').classList.add('on');
-  document.body.style.overflow = 'hidden';
-}
-
-function closeTransferMod(){
-  document.getElementById('transfer-ov').classList.remove('on');
-  document.body.style.overflow = '';
-  _transferOrderId = null;
-}
-
-function doTransferOrder(toRegion){
-  var orderId = document.getElementById('transfer-order-id').value;
-  var reason = document.getElementById('transfer-reason').value.trim();
-  
-  var orders = window._ordersData || [];
-  var o = orders.find(function(x){ return x.id === orderId; });
-  if(!o){ toast('❌ الأمر غير موجود', true); return; }
-  
-  var fromRegion = o.region || 'central';
-  if(fromRegion === toRegion){
-    toast('⚠️ الأمر موجود بالفعل في هذه المنطقة', true);
-    return;
-  }
-  
-  var rgNames = {central:'الوسطى',south:'الجنوبية',north:'الشمالية',west:'الغربية',east:'الشرقية'};
-  
-  // سجل التحويل
-  var transferEntry = {
-    fromRegion: fromRegion,
-    toRegion: toRegion,
-    reason: reason || 'تحويل بناءً على طلب',
-    agent: lastAgent || localStorage.getItem('smAgent') || 'غير محدد',
-    date: new Date().toISOString()
-  };
-  
-  if(!o.transferHistory) o.transferHistory = [];
-  o.transferHistory.push(transferEntry);
-  
-  // تحديث المنطقة
-  o.region = toRegion;
-  o.updatedAt = new Date().toISOString();
-  
-  // إضافة في history الأمر
-  if(!o.history) o.history = [];
-  o.history.push({
-    status: o.status || 'new',
-    notes: '🔄 تم التحويل من '+rgNames[fromRegion]+' إلى '+rgNames[toRegion]+(reason?' — '+reason:''),
-    agent: transferEntry.agent,
-    date: o.updatedAt
-  });
-  
-  // حفظ في Firebase
-  if(window._saveOrderToFirebase) window._saveOrderToFirebase(o);
-  
-  toast('✅ تم تحويل الأمر إلى '+rgNames[toRegion]+' بنجاح 🔄');
-  closeTransferMod();
-  woRender();
-  renderRegionDash();
-  refreshRCards();
-}
-
-// تحويل من modal العميل (التيلي سيلز) — يخلق أمر جديد في المنطقة المحددة
-function openTransferFromModal(targetRegion){
-  if(!curRow){ toast('⚠️ اختر عميلاً أولاً', true); return; }
-  var r = curRow.r;
-  var key = curRow.key;
-  var ag = (document.getElementById('lg-agent').value||'').trim() || lastAgent || 'غير محدد';
-  var notes = (document.getElementById('lg-notes').value||'').trim();
-  var rgNames = {central:'الوسطى',south:'الجنوبية',north:'الشمالية',west:'الغربية',east:'الشرقية'};
-  
-  // نتحقق لو عنده أمر موجود بالفعل في منطقة تانية
-  var existingOrder = (window._ordersData||[]).find(function(o){ return o.phone === key || o.phone === r[1]; });
-  
-  if(existingOrder){
-    // نحوّل الأمر الموجود للمنطقة الجديدة
-    var transferEntry = {
-      fromRegion: existingOrder.region || 'central',
-      toRegion: targetRegion,
-      reason: notes || 'تحويل من سجل اتصالات التيلي سيلز',
-      agent: ag,
-      date: new Date().toISOString()
-    };
-    if(!existingOrder.transferHistory) existingOrder.transferHistory = [];
-    existingOrder.transferHistory.push(transferEntry);
-    existingOrder.region = targetRegion;
-    existingOrder.updatedAt = new Date().toISOString();
-    if(!existingOrder.history) existingOrder.history = [];
-    existingOrder.history.push({
-      status: existingOrder.status,
-      notes: '🔄 تم التحويل إلى '+rgNames[targetRegion]+' بواسطة التيلي سيلز'+(notes?' — '+notes:''),
-      agent: ag,
-      date: existingOrder.updatedAt
-    });
-    if(window._saveOrderToFirebase) window._saveOrderToFirebase(existingOrder);
-    toast('✅ تم تحويل الأمر الموجود إلى '+rgNames[targetRegion]+' 🔄');
-  } else {
-    // ننشئ أمر جديد في المنطقة المحددة
-    var phone = r[1] || key;
-    var waPhone = phone.replace(/^0/,'966').replace(/\D/g,'');
-    var newId = 'ord_'+Date.now();
-    var histEntry = {
-      status: 'new',
-      notes: notes || 'تم إنشاء الأمر من سجل اتصالات التيلي سيلز',
-      agent: ag,
-      date: new Date().toISOString()
-    };
-    var newOrder = {
-      id: newId,
-      phone: phone,
-      customerName: r[0]||'',
-      status: 'new',
-      notes: notes || 'مُحوَّل من سجل اتصالات التيلي سيلز',
-      agent: ag,
-      region: targetRegion,
-      history: [histEntry],
-      transferHistory: [{fromRegion:'telesales',toRegion:targetRegion,reason:'إنشاء من سجل التيلي سيلز',agent:ag,date:new Date().toISOString()}],
-      supervisorFollowups: [],
-      createdAt: new Date().toISOString(),
-      updatedAt: new Date().toISOString()
-    };
-    window._ordersData = window._ordersData || [];
-    window._ordersData.push(newOrder);
-    if(window._saveOrderToFirebase) window._saveOrderToFirebase(newOrder);
-    toast('✅ تم إنشاء أمر جديد في '+rgNames[targetRegion]+' 📋');
-  }
-  
-  woRender();
-  woUpdateBadges();
-  renderRegionDash();
-  refreshRCards();
 }
 
 
