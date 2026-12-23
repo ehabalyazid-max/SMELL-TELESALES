@@ -1341,6 +1341,7 @@ td a[href^="tel:"] { white-space: nowrap; }
       <div id="live-clock">🕐 جاري التحديث...</div>
       <span id="admin-badge">🛡️ المدير</span>
       <span id="fb-indicator" style="display:none;font-size:11px;font-weight:800;padding:4px 10px;border-radius:10px;background:rgba(16,185,129,0.15);border:1px solid rgba(16,185,129,0.3);color:#10b981;cursor:default" title="حالة الاتصال السحابي">☁️ متصل</span>
+      <button id="update-btn" onclick="hardUpdate()" title="تحديث قوي (مثل Ctrl+Shift+R)" style="display:none;background:#1f3a5f;border:1px solid #1f3a5f;border-radius:6px;color:#fff;font-size:12px;font-weight:800;padding:6px 14px;cursor:pointer;font-family:inherit;align-items:center;gap:5px">🔄 UPDATE</button>
       <button id="logout-btn" onclick="doLogout()">خروج ✕</button>
     </div>
   </div>
@@ -3708,6 +3709,18 @@ window._showSyncResult = function(ok, msg){
 };
 
 // ════ LOGIN ════
+// Hard refresh like Ctrl+Shift+R: cache-busting param forces a full reload
+function hardUpdate(){
+  if(!IS_ADMIN) return;
+  try{
+    var url = new URL(window.location.href);
+    url.searchParams.set('_v', Date.now());
+    window.location.replace(url.toString());
+  }catch(e){
+    window.location.reload();
+  }
+}
+
 function lpTab(mode){
   LP_MODE = mode;
   ['user','admin'].forEach(function(m){
@@ -3745,6 +3758,8 @@ function doLogin(){
     if(mbHome) mbHome.style.display = IS_ADMIN ? '' : 'none';
     var mbRep = document.getElementById('mbn-rep');
     if(mbRep) mbRep.style.display = IS_ADMIN ? '' : 'none';
+    var updBtn = document.getElementById('update-btn');
+    if(updBtn) updBtn.style.display = IS_ADMIN ? 'inline-flex' : 'none';
     fillAgentSelect();
     fCallsD = getLogs();
     renderCalls(); renderHome(); renderHealthScreen();
@@ -3794,6 +3809,8 @@ function doLogout(){
   if(clrBtn) clrBtn.style.display = 'none';
   var agBtn = document.getElementById('admin-agents-btn');
   if(agBtn) agBtn.style.display = 'none';
+  var updBtnL = document.getElementById('update-btn');
+  if(updBtnL) updBtnL.style.display = 'none';
   renderHealthScreen();
 }
 
