@@ -1177,6 +1177,9 @@ html.anim-paused .cosmic-orb, html.anim-paused .warn { animation-play-state: pau
           <option value="not_interested">😐 غير مهتم</option>
         </select>
       </div>
+      <div class="fg"><label>📍 المنطقة</label>
+        <select id="usrg" onchange="fUnsold()"><option value="">جميع المناطق</option></select>
+      </div>
       <div class="fg"><label>👤 الموظف المنفذ</label>
         <select id="usts" onchange="fUnsold()"><option value="">جميع الموظفين</option></select>
       </div>
@@ -1207,6 +1210,9 @@ html.anim-paused .cosmic-orb, html.anim-paused .warn { animation-play-state: pau
     <div class="krow" id="cc-kpi"></div>
     <div class="fb">
       <div class="fg"><label>🔍 بحث متعدد</label><input type="text" id="clq" placeholder="العميل، الهاتف، ملاحظات..." oninput="clearTimeout(this._dt);this._dt=setTimeout(fCalls,300)"></div>
+      <div class="fg"><label>📍 المنطقة</label>
+        <select id="clrg" onchange="fCalls()"><option value="">جميع المناطق</option></select>
+      </div>
       <div class="fg"><label>👤 الموظف المنفذ</label><select id="clts" onchange="fCalls()"><option value="">جميع الموظفين</option></select></div>
       <div class="fg"><label>📋 نتيجة الاتصال</label>
         <select id="clres" onchange="fCalls()">
@@ -2161,6 +2167,13 @@ function initSels(){
   }
   // نملأ قائمة الاختيار في الـ modal
   fillAgentSelect();
+  // قائمة المناطق (منطقة العميل) في فلاتر unsold و calls
+  if(typeof ALL!=='undefined'){
+    var usrgEl = document.getElementById('usrg');
+    if(usrgEl){ var curRg=usrgEl.value; usrgEl.innerHTML='<option value="">جميع المناطق</option>'; if(typeof UNSOLD!=='undefined') fs('usrg', uq(UNSOLD, 7)); if(curRg) usrgEl.value=curRg; }
+    var clrgEl = document.getElementById('clrg');
+    if(clrgEl){ var curRg2=clrgEl.value; clrgEl.innerHTML='<option value="">جميع المناطق</option>'; fs('clrg', uq(ALL, 7)); if(curRg2) clrgEl.value=curRg2; }
+  }
 }
 function uq(d,c){return Array.from(new Set(d.map(function(r){return r[c];}).filter(Boolean))).sort();}
 function fs(id,vals){
@@ -2826,6 +2839,7 @@ function fUnsold(){
   var q   = (document.getElementById('usq').value||'').toLowerCase().trim();
   var st  = document.getElementById('usst').value;
   var uts = (document.getElementById('usts')||{value:''}).value;
+  var rg  = (document.getElementById('usrg')||{value:''}).value;
   var df  = (document.getElementById('usdf')||{value:''}).value;
   var dt  = (document.getElementById('usdt')||{value:''}).value;
   fUnsoldD = UNSOLD.filter(function(r){
@@ -2842,6 +2856,8 @@ function fUnsold(){
       var cs = cstat[key]||'new';
       if(cs!==st) return false;
     }
+    // فلتر المنطقة
+    if(rg && (r[7]||'')!==rg) return false;
     // فلتر التيلي سيلز
     if(uts){
       var lg = logs[key]||[];
@@ -2858,7 +2874,7 @@ function fUnsold(){
 }
 function clUnsold(){
   ['usq'].forEach(function(id){var el=document.getElementById(id);if(el)el.value='';});
-  ['usst','usts'].forEach(function(id){var el=document.getElementById(id);if(el)el.value='';});
+  ['usst','usts','usrg'].forEach(function(id){var el=document.getElementById(id);if(el)el.value='';});
   var df=document.getElementById('usdf'); if(df) df.value='';
   var dt=document.getElementById('usdt'); if(dt) dt.value='';
   fUnsoldD=UNSOLD.slice(); pUnsold=1; renderUnsold();
@@ -2866,6 +2882,7 @@ function clUnsold(){
 function fCalls(){
   var q   = (document.getElementById('clq').value||'').toLowerCase().trim();
   var ts  = document.getElementById('clts').value;
+  var rg  = (document.getElementById('clrg')||{value:''}).value;
   var res = document.getElementById('clres').value;
   var df  = (document.getElementById('cldf')||{value:''}).value;
   var dt  = (document.getElementById('cldt')||{value:''}).value;
@@ -2877,6 +2894,8 @@ function fCalls(){
       var ag = (l.agent||'').toLowerCase().includes(q);
       if(!nm&&!ph&&!ag) return false;
     }
+    // فلتر منطقة العميل
+    if(rg && (!l.row || (l.row[7]||'')!==rg)) return false;
     // فلتر التيلي سيلز
     if(ts && l.agent!==ts) return false;
     // فلتر النتيجة
@@ -2892,7 +2911,7 @@ function fCalls(){
 function clCalls(){
   var el;
   ['clq'].forEach(function(id){el=document.getElementById(id);if(el)el.value='';});
-  ['clts','clres'].forEach(function(id){el=document.getElementById(id);if(el)el.value='';});
+  ['clts','clres','clrg'].forEach(function(id){el=document.getElementById(id);if(el)el.value='';});
   el=document.getElementById('cldf'); if(el) el.value='';
   el=document.getElementById('cldt'); if(el) el.value='';
   fCallsD=getLogs(); pCalls=1; renderCalls();
