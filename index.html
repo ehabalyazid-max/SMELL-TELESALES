@@ -1312,12 +1312,12 @@ td a[href^="tel:"] { white-space: nowrap; }
     <p>نظام التيلي سيلز الذكي</p>
   </div>
   <nav class="sb-nav">
-    <div class="sbn on" onclick="nav('home',this)"><span class="ico">📊</span>الرئيسية</div>
+    <div class="sbn on" id="sb-home-item" onclick="nav('home',this)"><span class="ico">📊</span>الرئيسية</div>
     <div class="sbn" id="sb-health-item" style="display:none" onclick="nav('health',this)"><span class="ico">🩺</span>فحص النظام</div>
     <div class="sbn" onclick="nav('unsold',this)"><span class="ico">🎯</span>أسماء العملاء<span class="bdg" id="nb-unsold">0</span></div>
     <div class="sbn" onclick="nav('calls',this)"><span class="ico">📞</span>سجل الاتصالات<span class="bdg" id="nb-calls">0</span></div>
     <div class="sbn" onclick="nav('calendar',this)"><span class="ico">🗓️</span>التقويم<span class="bdg" id="nb-calendar">0</span></div>
-    <div class="sbn" onclick="nav('rep',this)"><span class="ico">📋</span>التقارير</div>
+    <div class="sbn" id="sb-rep-item" onclick="nav('rep',this)"><span class="ico">📋</span>التقارير</div>
     <div class="sbn" id="sb-agents-item" style="display:none;border-top:1px solid rgba(255,255,255,0.08);margin-top:8px;padding-top:8px" onclick="openAgentsMgr()">
       <span class="ico">👥</span>إدارة فريق العمل
     </div>
@@ -2372,7 +2372,7 @@ var PAGES = ['home','unsold','calls','calendar','rep'];
 var curPage = 'home';
 
 function nav(id,el){
-  if(id==='health' && !IS_ADMIN){ toast('❌ صفحة فحص النظام للأدمن فقط', true); return; }
+  if(!IS_ADMIN && (id==='health' || id==='home' || id==='rep')){ toast('❌ هذه الصفحة متاحة للأدمن فقط', true); return; }
   document.querySelectorAll('.pg').forEach(function(p){p.classList.remove('on');});
   document.querySelectorAll('.sbn').forEach(function(a){a.classList.remove('on');});
   var pgEl=document.getElementById('pg-'+id); if(pgEl) pgEl.classList.add('on');
@@ -3737,10 +3737,25 @@ function doLogin(){
     if(sbAgents) sbAgents.style.display = IS_ADMIN ? 'flex' : 'none';
     var sbHealth = document.getElementById('sb-health-item');
     if(sbHealth) sbHealth.style.display = IS_ADMIN ? 'flex' : 'none';
+    var sbHome = document.getElementById('sb-home-item');
+    if(sbHome) sbHome.style.display = IS_ADMIN ? 'flex' : 'none';
+    var sbRep = document.getElementById('sb-rep-item');
+    if(sbRep) sbRep.style.display = IS_ADMIN ? 'flex' : 'none';
+    var mbHome = document.getElementById('mbn-home');
+    if(mbHome) mbHome.style.display = IS_ADMIN ? '' : 'none';
+    var mbRep = document.getElementById('mbn-rep');
+    if(mbRep) mbRep.style.display = IS_ADMIN ? '' : 'none';
     fillAgentSelect();
     fCallsD = getLogs();
     renderCalls(); renderHome(); renderHealthScreen();
     if (window._fbReady && window._listenCustomers) window._listenCustomers();
+    if(!IS_ADMIN){
+      var unsoldBtn = null;
+      document.querySelectorAll('.sbn').forEach(function(b){
+        if(!unsoldBtn && b.getAttribute('onclick') && b.getAttribute('onclick').indexOf("'unsold'")>-1) unsoldBtn = b;
+      });
+      if(unsoldBtn) nav('unsold', unsoldBtn);
+    }
   } else {
     err.textContent = '\u274c كلمة المرور خاطئة';
     err.classList.add('on');
@@ -3762,13 +3777,19 @@ function doLogout(){
   if(sbAgents) sbAgents.style.display = 'none';
   var sbHealth = document.getElementById('sb-health-item');
   if(sbHealth) sbHealth.style.display = 'none';
-  if(curPage==='health'){
-    var homeBtn = null;
-    document.querySelectorAll('.sbn').forEach(function(b){
-      if(!homeBtn && b.getAttribute('onclick') && b.getAttribute('onclick').indexOf("'home'")>-1) homeBtn = b;
-    });
-    if(homeBtn) nav('home', homeBtn);
+  if(['health','home','rep'].indexOf(curPage)>-1){
+    document.querySelectorAll('.pg').forEach(function(p){p.classList.remove('on');});
+    var upg = document.getElementById('pg-unsold'); if(upg) upg.classList.add('on');
+    curPage = 'unsold';
   }
+  var sbHomeL = document.getElementById('sb-home-item');
+  if(sbHomeL) sbHomeL.style.display = 'flex';
+  var sbRepL = document.getElementById('sb-rep-item');
+  if(sbRepL) sbRepL.style.display = 'flex';
+  var mbHomeL = document.getElementById('mbn-home');
+  if(mbHomeL) mbHomeL.style.display = '';
+  var mbRepL = document.getElementById('mbn-rep');
+  if(mbRepL) mbRepL.style.display = '';
   var clrBtn = document.getElementById('clear-all-logs-btn');
   if(clrBtn) clrBtn.style.display = 'none';
   var agBtn = document.getElementById('admin-agents-btn');
