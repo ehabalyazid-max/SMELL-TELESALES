@@ -38,7 +38,7 @@
 
   --t1: #17222f;
   --t2: #5a6675;
-  --t3: #8a96a5;
+  --t3: #6b7889;
 
   --sb: 250px;
 }
@@ -395,7 +395,7 @@ body {
 .sb-foot .nm { font-size: 13px; font-weight: 800; color: var(--t1); display: flex; align-items: center; gap: 6px; }
 .sb-foot .ph {
   font-size: 12px; color: #67e8f9; margin-top: 6px; font-weight: 700;
-  display: flex; align-items: center; gap: 6px; background: rgba(6,182,212,0.1); padding: 6px 10px; border-radius: 8px; border: 1px solid rgba(6,182,212,0.2);
+  display: flex; align-items: center; gap: 6px; background: rgba(47,111,143,0.10); padding: 6px 10px; border-radius: 8px; border: 1px solid rgba(6,182,212,0.2);
 }
 
 #admin-agents-btn button {
@@ -720,7 +720,7 @@ select option { background: #0f172a; color: #fff; padding: 10px; }
 .hdot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; margin-top: 5px; box-shadow: 0 0 8px currentColor; }
 .hd { font-size: 11px; color: var(--t3); font-weight: 800; min-width: 80px; flex-shrink: 0; }
 .hi2 { font-size: 13px; color: var(--t1); font-weight: 600; flex: 1; line-height: 1.5; }
-.hagent { font-size: 11px; color: var(--cy); font-weight: 800; flex-shrink: 0; background: rgba(6,182,212,0.1); padding: 2px 8px; border-radius: 6px; }
+.hagent { font-size: 11px; color: var(--cy); font-weight: 800; flex-shrink: 0; background: rgba(47,111,143,0.10); padding: 2px 8px; border-radius: 6px; }
 .hs { font-size: 12px; color: var(--gr); font-weight: 900; white-space: nowrap; flex-shrink: 0; background: rgba(16,185,129,0.1); padding: 2px 8px; border-radius: 6px; }
 
 /* ════ REPORT CARDS (`.rcs`) ════ */
@@ -753,7 +753,7 @@ select option { background: #0f172a; color: #fff; padding: 10px; }
 .rcard p { font-size: 12px; color: var(--t2); line-height: 1.5; margin-bottom: 16px; flex: 1; }
 .rcard .cnt {
   font-size: 12px; color: #67e8f9; margin-bottom: 16px; font-weight: 800;
-  background: rgba(6,182,212,0.1); padding: 6px; border-radius: 10px; border: 1px solid rgba(6,182,212,0.2);
+  background: rgba(47,111,143,0.10); padding: 6px; border-radius: 10px; border: 1px solid rgba(6,182,212,0.2);
 }
 .rcard .rbtns { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
 
@@ -793,7 +793,7 @@ select option { background: #0f172a; color: #fff; padding: 10px; }
 .rt th { padding: 12px 14px; text-align: right; color: #93c5fd; font-weight: 800; border-bottom: 2px solid rgba(59, 130, 246, 0.4); white-space: nowrap; font-size: 11px; }
 .rt td { padding: 12px 14px; border-bottom: 1px solid rgba(255, 255, 255, 0.06); color: #cbd5e1; }
 .rt tbody tr:nth-child(even) { background: rgba(255, 255, 255, 0.02); }
-.rt tbody tr:hover td { background: rgba(59,130,246,0.1); color: #fff; }
+.rt tbody tr:hover td { background: rgba(31,58,95,0.08); color: #fff; }
 
 /* ════ TOAST NOTIFICATION (`#toast`) ════ */
 #toast {
@@ -1115,11 +1115,11 @@ tbody tr:hover td { color: #17222f !important; }
 .fb { background: #ffffff !important; border: 1px solid #d8dee7 !important; border-radius: 8px !important; box-shadow: none !important; padding: 16px 20px !important; gap: 14px !important; }
 .fg label, .fg2 label { color: #5a6675 !important; font-size: 12px !important; }
 select, input[type=text], input[type=date], input[type=number], textarea {
-  background: #ffffff !important; border: 1px solid #c9d2dd !important; border-radius: 6px !important;
+  background-color: #ffffff !important; border: 1px solid #c9d2dd !important; border-radius: 6px !important;
   color: #17222f !important; padding: 10px 12px !important; font-size: 14px !important; font-weight: 600 !important; box-shadow: none !important;
 }
-select { background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235a6675' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e") !important; }
-select:focus, input:focus, textarea:focus { border-color: #1f3a5f !important; background: #ffffff !important; box-shadow: 0 0 0 3px rgba(31,58,95,.12) !important; }
+select { background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235a6675' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e") !important; background-repeat: no-repeat !important; background-position: left 12px center !important; background-size: 16px !important; padding-left: 36px !important; appearance: none !important; -webkit-appearance: none !important; -moz-appearance: none !important; }
+select:focus, input:focus, textarea:focus { border-color: #1f3a5f !important; background-color: #ffffff !important; box-shadow: 0 0 0 3px rgba(31,58,95,.12) !important; }
 select option { background: #ffffff !important; color: #17222f !important; }
 .agent-req { border: 1px solid #b7791f !important; background: #fbf3e2 !important; }
 #lg-agent { background: #ffffff !important; }
@@ -1226,6 +1226,18 @@ select option { background: #ffffff !important; color: #17222f !important; }
 
 /* ── Sync button / misc ── */
 #sync-btn { border-radius: 6px !important; }
+
+/* ════ CLARITY FIXES — overlap & legibility (visual only) ════ */
+.kpi { border-bottom-color: #1f3a5f !important; }
+.kpi .ico { box-shadow: none !important; filter: none !important; }
+.kpi .val { filter: none !important; }
+.b { font-size: 12px !important; padding: 5px 12px !important; }
+.th h3 { font-size: 16px !important; }
+td a[href^="tel:"] { white-space: nowrap; }
+.cc canvas { display: block; max-width: 100%; }
+/* Floating duplicate status pill overlapped the tables; the same
+   status already shows in the top bar (fb-status-inline) and sync bar. */
+#fb-status { display: none !important; }
 </style>
 </head>
 <body>
@@ -1798,20 +1810,20 @@ if(fbConfigured){
       firebaseReady=true;
       window._fbReady=true;
       window._db=db;
-      setFbStatus('🟢','متصل بسحابة Firebase','rgba(16,185,129,.18)','#10b981');
+      setFbStatus('🟢','متصل بسحابة Firebase','rgba(47,125,91,.14)','#2f7d5b');
       if(window.toast) setTimeout(function(){ window.toast('☁️ تم الاتصال بـ Firebase بنجاح'); }, 500);
       var ind=document.getElementById('fb-indicator'); if(ind) ind.style.display='inline-flex';
       startListener();
       if(window._listenCustomers) window._listenCustomers();
     }).catch(e=>{
-      setFbStatus('🔴',fbErrText(e,'الخدمة السحابية غير متصلة'),'rgba(239,68,68,.18)','#ef4444');
+      setFbStatus('🔴',fbErrText(e,'الخدمة السحابية غير متصلة'),'rgba(179,56,46,.12)','#b3382e');
       if(window.toast) setTimeout(function(){ window.toast('❌ فشل الاتصال بـ Firebase — الوضع المحلي', true); }, 500);
     });
   }catch(e){
     setFbStatus('🔴','خطأ في الاتصال السحابي','rgba(239,68,68,.18)','#ef4444');
   }
 } else {
-  setFbStatus('💾','وضع التخزين المحلي','rgba(100,116,139,.25)','#94a3b8');
+  setFbStatus('💾','وضع التخزين المحلي','rgba(90,102,117,.15)','#5a6675');
 }
 
 // ── حفظ سجل جديد في Firebase فقط ──
@@ -2155,7 +2167,7 @@ function renderHealthTable(id, rows, emptyText){
     return '<tr>'
       + '<td style="color:var(--t3);font-weight:800">'+(idx+1)+'</td>'
       + '<td><strong style="color:var(--t1)">'+esc(r[0])+'</strong></td>'
-      + '<td style="color:#cbd5e1">'+esc(r[1])+'</td>'
+      + '<td style="color:var(--t1)">'+esc(r[1])+'</td>'
       + '<td>'+r[2]+'</td>'
       + '</tr>';
   }).join('');
@@ -2166,10 +2178,10 @@ function renderHealthScreen(){
   var sourceBadge = CUSTOMERS_SOURCE==='firebase' ? '<span class="b bg2">Firebase</span>' : '<span class="b by2">Embedded</span>';
   var cards=[
     {ico:'☁️',v:(window._fbReady?'متصل':'غير متصل'),l:'حالة Firebase',col:window._fbReady?'#10b981':'#ef4444'},
-    {ico:'🗂️',v:(ALL.length||0).toLocaleString('ar-SA'),l:'إجمالي العملاء المحملين',col:'#3b82f6'},
-    {ico:'📡',v:sourceBadge,l:'مصدر العملاء',col:'#8b5cf6',html:true},
-    {ico:'📞',v:callsCount.toLocaleString('ar-SA'),l:'سجلات الاتصالات',col:'#06b6d4'},
-    {ico:'🆔',v:CUSTOMERS_FB_COUNT.toLocaleString('ar-SA'),l:'عملاء Firebase',col:'#22c55e'}
+    {ico:'🗂️',v:(ALL.length||0).toLocaleString('ar-SA'),l:'إجمالي العملاء المحملين',col:'#1f3a5f'},
+    {ico:'📡',v:sourceBadge,l:'مصدر العملاء',col:'#5b5f8a',html:true},
+    {ico:'📞',v:callsCount.toLocaleString('ar-SA'),l:'سجلات الاتصالات',col:'#2f6f8f'},
+    {ico:'🆔',v:CUSTOMERS_FB_COUNT.toLocaleString('ar-SA'),l:'عملاء Firebase',col:'#2f7d5b'}
   ];
   wrap.innerHTML = cards.map(function(c){
     return '<div class="kpi" style="border-bottom:4px solid '+c.col+'">'
@@ -2511,7 +2523,7 @@ function opsEmptyChart(id,msg){
   c.width=W; c.height=H;
   var ctx=c.getContext('2d');
   ctx.clearRect(0,0,W,H);
-  ctx.fillStyle='rgba(148,163,184,0.95)';
+  ctx.fillStyle='#5a6675';
   ctx.font='bold 13px Cairo, Arial';
   ctx.textAlign='center';
   ctx.fillText(msg,W/2,H/2);
@@ -2764,13 +2776,13 @@ function renderOpsTableRows(id, rows, builder, colspan, emptyText){
   tb.innerHTML = rows.map(builder).join('');
 }
 function drawOpsCharts(data){
-  if(data.last7.values.some(function(v){ return v>0; })) barC('cOps7', data.last7.labels, data.last7.values, '#06b6d4');
+  if(data.last7.values.some(function(v){ return v>0; })) barC('cOps7', data.last7.labels, data.last7.values, '#1f3a5f');
   else opsEmptyChart('cOps7','لا يوجد نشاط خلال آخر 7 أيام');
 
-  if(data.outcomes.values.some(function(v){ return v>0; })) doughC('cOpsMix', data.outcomes.labels, data.outcomes.values, ['#8b5cf6','#f59e0b','#10b981','#ef4444']);
+  if(data.outcomes.values.some(function(v){ return v>0; })) doughC('cOpsMix', data.outcomes.labels, data.outcomes.values, ['#1f3a5f','#b7791f','#2f7d5b','#b3382e']);
   else opsEmptyChart('cOpsMix','لا توجد نتائج أسبوعية حتى الآن');
 
-  if(data.agentsChart.values.length) barC('cOpsAgents', data.agentsChart.labels, data.agentsChart.values, '#8b5cf6');
+  if(data.agentsChart.values.length) barC('cOpsAgents', data.agentsChart.labels, data.agentsChart.values, '#2f7d5b');
   else opsEmptyChart('cOpsAgents','لا يوجد نشاط للموظفين هذا الأسبوع');
 }
 function renderOpsDashboard(){
@@ -2781,13 +2793,13 @@ function renderOpsDashboard(){
   var topAgentCalls = data.topAgent ? data.topAgent[1].count : 0;
   var topAgentSold = data.topAgent ? data.topAgent[1].sold : 0;
   var cards = [
-    {ico:'☀️', value:data.todayCustomers.toLocaleString('ar-SA'), label:'عدد العملاء اليوم', color:'#06b6d4', foot:'عملاء تم التواصل معهم اليوم'},
-    {ico:'📅', value:data.weekCustomers.toLocaleString('ar-SA'), label:'عدد العملاء هذا الأسبوع', color:'#3b82f6', foot:'عملاء تم التواصل معهم منذ بداية الأسبوع'},
-    {ico:'📞', value:data.replyRate.toFixed(1)+'%', label:'معدل الرد', color:'#10b981', foot:'من إجمالي مكالمات هذا الأسبوع'},
-    {ico:'🎯', value:data.closeRate.toFixed(1)+'%', label:'نسبة الإغلاق', color:'#8b5cf6', foot:'العملاء المغلقون ÷ العملاء الذين تم الرد عليهم'},
-    {ico:'👤', value:esc(topAgentName), label:'أكثر موظف نشاطًا', color:'#f59e0b', foot:(topAgentCalls?topAgentCalls.toLocaleString('ar-SA')+' مكالمة • '+topAgentSold.toLocaleString('ar-SA')+' إغلاق':'لا يوجد نشاط بعد'), text:true},
-    {ico:'⏰', value:data.delayed.length.toLocaleString('ar-SA'), label:'العملاء المتأخرون', color:'#ef4444', foot:'معاودات تجاوزت موعدها المحدد'},
-    {ico:'📌', value:data.followups.length.toLocaleString('ar-SA'), label:'العملاء المحتاجون متابعة', color:'#22c55e', foot:'مهتمون أو معاودات أو حالات تحتاج تواصل جديد'}
+    {ico:'☀️', value:data.todayCustomers.toLocaleString('ar-SA'), label:'عدد العملاء اليوم', color:'#2f6f8f', foot:'عملاء تم التواصل معهم اليوم'},
+    {ico:'📅', value:data.weekCustomers.toLocaleString('ar-SA'), label:'عدد العملاء هذا الأسبوع', color:'#1f3a5f', foot:'عملاء تم التواصل معهم منذ بداية الأسبوع'},
+    {ico:'📞', value:data.replyRate.toFixed(1)+'%', label:'معدل الرد', color:'#2f7d5b', foot:'من إجمالي مكالمات هذا الأسبوع'},
+    {ico:'🎯', value:data.closeRate.toFixed(1)+'%', label:'نسبة الإغلاق', color:'#5b5f8a', foot:'العملاء المغلقون ÷ العملاء الذين تم الرد عليهم'},
+    {ico:'👤', value:esc(topAgentName), label:'أكثر موظف نشاطًا', color:'#b7791f', foot:(topAgentCalls?topAgentCalls.toLocaleString('ar-SA')+' مكالمة • '+topAgentSold.toLocaleString('ar-SA')+' إغلاق':'لا يوجد نشاط بعد'), text:true},
+    {ico:'⏰', value:data.delayed.length.toLocaleString('ar-SA'), label:'العملاء المتأخرون', color:'#b3382e', foot:'معاودات تجاوزت موعدها المحدد'},
+    {ico:'📌', value:data.followups.length.toLocaleString('ar-SA'), label:'العملاء المحتاجون متابعة', color:'#2f7d5b', foot:'مهتمون أو معاودات أو حالات تحتاج تواصل جديد'}
   ];
   wrap.innerHTML = cards.map(function(card, i){
     var size = card.text ? 'font-size:20px;line-height:1.4;white-space:normal' : 'font-size:30px';
@@ -2853,12 +2865,12 @@ function renderKPIs(){
   var totSale=sl>0?al.filter(function(l){return l.res==='sold';}).reduce(function(a,l){return a+parseFloat(l.sale||0);},0):0;
   
   var kpis=[
-    {ico:'🎯',v:UNSOLD.length, l:'العملاء المستهدفين', col:'#3b82f6', glow:'rgba(59,130,246,0.6)', page:'unsold', trend:'المستهدف الكلي'},
-    {ico:'📞',v:al.length, l:'مكالمات التيلي سيلز', col:'#06b6d4', glow:'rgba(6,182,212,0.6)', page:'calls', trend:'النشاط المباشر'},
-    {ico:'😊',v:al.filter(function(l){return l.res==='interested';}).length, l:'عملاء مهتمون جداً', col:'#10b981', glow:'rgba(16,185,129,0.6)', page:'unsold', filter:{id:'usst',val:'interested'}, trend:'أولوية الإغلاق'},
-    {ico:'🔔',v:al.filter(function(l){return l.res==='callback';}).length, l:'مواعيد معاودة', col:'#f59e0b', glow:'rgba(245,158,11,0.6)', page:'unsold', filter:{id:'usst',val:'callback'}, trend:'جدولة نشطة'},
-    {ico:'📵',v:al.filter(function(l){return l.res==='no_answer';}).length, l:'عملاء لم يردوا', col:'#ef4444', glow:'rgba(239,68,68,0.6)', page:'unsold', filter:{id:'usst',val:'no_answer'}, trend:'إعادة المحاولة'},
-    {ico:'💎',v:sl, l:'صفقات ناجحة', col:'#8b5cf6', glow:'rgba(139,92,246,0.6)', page:'calls', filter:{id:'clres',val:'sold'}, sale:totSale, trend:'إنجاز الفريق'}
+    {ico:'🎯',v:UNSOLD.length, l:'العملاء المستهدفين', col:'#1f3a5f', glow:'rgba(31,58,95,0.6)', page:'unsold', trend:'المستهدف الكلي'},
+    {ico:'📞',v:al.length, l:'مكالمات التيلي سيلز', col:'#2f6f8f', glow:'rgba(47,111,143,0.6)', page:'calls', trend:'النشاط المباشر'},
+    {ico:'😊',v:al.filter(function(l){return l.res==='interested';}).length, l:'عملاء مهتمون جداً', col:'#2f7d5b', glow:'rgba(47,125,91,0.6)', page:'unsold', filter:{id:'usst',val:'interested'}, trend:'أولوية الإغلاق'},
+    {ico:'🔔',v:al.filter(function(l){return l.res==='callback';}).length, l:'مواعيد معاودة', col:'#b7791f', glow:'rgba(183,121,31,0.6)', page:'unsold', filter:{id:'usst',val:'callback'}, trend:'جدولة نشطة'},
+    {ico:'📵',v:al.filter(function(l){return l.res==='no_answer';}).length, l:'عملاء لم يردوا', col:'#b3382e', glow:'rgba(179,56,46,0.6)', page:'unsold', filter:{id:'usst',val:'no_answer'}, trend:'إعادة المحاولة'},
+    {ico:'💎',v:sl, l:'صفقات ناجحة', col:'#5b5f8a', glow:'rgba(91,95,138,0.6)', page:'calls', filter:{id:'clres',val:'sold'}, sale:totSale, trend:'إنجاز الفريق'}
   ];
 
   document.getElementById('krow').innerHTML = kpis.map(function(k,i){
@@ -2869,7 +2881,7 @@ function renderKPIs(){
       + '<div class="ico" style="color:'+k.col+'; box-shadow: 0 0 15px '+k.glow+'; background: rgba(255,255,255,0.06); font-size: 26px;">'+k.ico+'</div>'
       + '</div>'
       + '<div class="val" id="kv'+i+'" style="color:'+k.col+'; font-size:32px; font-weight:900; filter: drop-shadow(0 2px 8px '+k.glow+')">0</div>'
-      + (k.sale !== undefined ? '<div style="font-size:14px; font-weight:900; color:#10b981; margin-top:4px; background: rgba(16,185,129,0.15); padding: 4px 12px; border-radius: 8px; display:inline-block; border: 1px solid rgba(16,185,129,0.3)" id="ksale">0 ر.س</div>' : '')
+      + (k.sale !== undefined ? '<div style="font-size:14px; font-weight:900; color:#2f7d5b; margin-top:4px; background: rgba(47,125,91,0.12); padding: 4px 12px; border-radius: 8px; display:inline-block; border: 1px solid rgba(47,125,91,0.35)" id="ksale">0 ر.س</div>' : '')
       + '<div class="kpi-foot">'
       + '<span>● '+k.trend+'</span>'
       + '<span style="color:#94a3b8; font-weight:700">عرض القائمة ←</span>'
@@ -2904,12 +2916,12 @@ function drawCharts(){
   var mKeys=Object.keys(mMap).sort();
   var mVals=mKeys.map(function(k){return mMap[k];});
   if(mKeys.length>0){
-    barC('cM',mKeys,mVals,'#22c55e');
+    barC('cM',mKeys,mVals,'#2f7d5b');
   } else {
     // لو مافيش سجلات بعد نعرض رسالة
     var cv=document.getElementById('cM');
     if(cv){var ctx=cv.getContext('2d');cv.width=cv.parentElement.clientWidth||300;cv.height=200;
-      ctx.fillStyle='#2d4060';ctx.font='13px Arial';ctx.textAlign='center';
+      ctx.fillStyle='#5a6675';ctx.font='bold 14px Cairo, Arial';ctx.textAlign='center';
       ctx.fillText('لا توجد صفقات مسجلة بعد',cv.width/2,100);}
   }
   // donut نسبة الاتصال — حساب دقيق من سجلات الاتصالات
@@ -2922,7 +2934,7 @@ function drawCharts(){
   doughC('cD',
     ['تم الاتصال بـ '+calledN+' عميل ('+calledPct+'%)','لم يُتصل بعد ('+uncalled+')'],
     [calledN, uncalled],
-    ['#22c55e','#3b82f6']
+    ['#2f7d5b','#1f3a5f']
   );
 }
 function chartShortLabel(label,max){
@@ -2948,9 +2960,9 @@ function barC(id,labels,values,col){
   function drawBase(){
     for(var i=0;i<=4;i++){
       var y=pad.t+cH*(1-i/4);
-      ctx.strokeStyle='rgba(255,255,255,0.09)';ctx.lineWidth=1;
+      ctx.strokeStyle='rgba(23,34,47,0.12)';ctx.lineWidth=1;
       ctx.beginPath();ctx.moveTo(pad.l,y);ctx.lineTo(pad.l+cW,y);ctx.stroke();
-      ctx.fillStyle='rgba(226,232,240,0.88)';ctx.font='bold 11px Cairo, Arial';ctx.textAlign='right';
+      ctx.fillStyle='#5a6675';ctx.font='bold 12px Cairo, Arial';ctx.textAlign='right';
       ctx.fillText(chartNum(mx*i/4),pad.l-8,y+4);
     }
   }
@@ -2964,7 +2976,7 @@ function barC(id,labels,values,col){
       var grad=ctx.createLinearGradient(0,y,0,y+bH);
       grad.addColorStop(0,col);
       grad.addColorStop(0.55,col+'DD');
-      grad.addColorStop(1,'rgba(255,255,255,0.08)');
+      grad.addColorStop(1,col+'99');
       ctx.save();
       ctx.shadowColor=col+'66'; ctx.shadowBlur=14;
       ctx.fillStyle=grad;
@@ -2972,16 +2984,16 @@ function barC(id,labels,values,col){
       ctx.restore();
 
       if(v>0 && ease>.6){
-        ctx.fillStyle='#f8fafc';
-        ctx.font='900 11px Cairo, Arial';
+        ctx.fillStyle='#17222f';
+        ctx.font='900 12px Cairo, Arial';
         ctx.textAlign='center';
         ctx.fillText(chartNum(v),x+w/2,Math.max(18,y-8));
       }
 
       var lbl=chartShortLabel(labels[i], rotate?10:12);
       ctx.save();
-      ctx.fillStyle='rgba(226,232,240,0.92)';
-      ctx.font='bold 11px Cairo, Arial';
+      ctx.fillStyle='#5a6675';
+      ctx.font='bold 12px Cairo, Arial';
       if(rotate){
         ctx.translate(x+w/2,H-pad.b+34);
         ctx.rotate(-Math.PI/5.8);
@@ -3004,9 +3016,9 @@ function pieC(id,labels,values,colors){
   var ang=-Math.PI/2; ctx.clearRect(0,0,W,H);
   values.forEach(function(v,i){var sl=(v/tot)*2*Math.PI;
     ctx.beginPath();ctx.moveTo(cx,cy);ctx.arc(cx,cy,r,ang,ang+sl);ctx.closePath();
-    ctx.fillStyle=colors[i%colors.length];ctx.fill();ctx.strokeStyle='#07090f';ctx.lineWidth=2;ctx.stroke();
+    ctx.fillStyle=colors[i%colors.length];ctx.fill();ctx.strokeStyle='#ffffff';ctx.lineWidth=2;ctx.stroke();
     var ly=13+i*19;ctx.fillStyle=colors[i%colors.length];ctx.fillRect(W-100,ly-8,10,10);
-    ctx.fillStyle='#8ba3c0';ctx.font='9px Arial';ctx.textAlign='right';
+    ctx.fillStyle='#5a6675';ctx.font='bold 11px Cairo, Arial';ctx.textAlign='right';
     ctx.fillText((labels[i]||'').slice(0,11)+': '+((v/tot)*100).toFixed(1)+'%',W-2,ly);ang+=sl;});
 }
 function doughC(id,labels,values,colors){
@@ -3025,26 +3037,26 @@ function doughC(id,labels,values,colors){
     ctx.beginPath();ctx.arc(cx,cy,r,ang,ang+sl);ctx.arc(cx,cy,ir,ang+sl,ang,true);
     ctx.closePath();ctx.fillStyle=colors[i];ctx.fill();
     ctx.restore();
-    ctx.strokeStyle='rgba(15,23,42,0.95)';ctx.lineWidth=3;ctx.stroke();
+    ctx.strokeStyle='#ffffff';ctx.lineWidth=3;ctx.stroke();
     ang+=sl;
   });
-  ctx.fillStyle='#f8fafc';ctx.font='900 20px Cairo, Arial';ctx.textAlign='center';ctx.fillText(tot.toLocaleString('ar-SA'),cx,cy+4);
-  ctx.font='700 11px Cairo, Arial';ctx.fillStyle='#cbd5e1';ctx.fillText('الإجمالي',cx,cy+22);
+  ctx.fillStyle='#17222f';ctx.font='900 22px Cairo, Arial';ctx.textAlign='center';ctx.fillText(tot.toLocaleString('ar-SA'),cx,cy+4);
+  ctx.font='700 11px Cairo, Arial';ctx.fillStyle='#5a6675';ctx.fillText('الإجمالي',cx,cy+22);
 
   var startX=narrow?18:Math.round(W*0.54), startY=narrow?(r*2+46):26, rowH=42;
   values.forEach(function(v,i){
     var pct=((v/tot)*100).toFixed(1)+'%';
     var yy=startY+i*rowH;
     ctx.save();
-    ctx.fillStyle='rgba(255,255,255,0.04)';
+    ctx.fillStyle='rgba(23,34,47,0.04)';
     if(ctx.roundRect) { ctx.beginPath(); ctx.roundRect(startX-8,yy-16,Math.max(140,W-startX-18),30,10); ctx.fill(); }
     ctx.restore();
     ctx.fillStyle=colors[i];
     if(ctx.roundRect){ ctx.beginPath(); ctx.roundRect(startX,yy-8,14,14,4); ctx.fill(); } else ctx.fillRect(startX,yy-8,14,14);
-    ctx.fillStyle='#f8fafc'; ctx.font='bold 12px Cairo, Arial'; ctx.textAlign='right';
+    ctx.fillStyle='#17222f'; ctx.font='bold 13px Cairo, Arial'; ctx.textAlign='right';
     var maxLabel=narrow?20:24;
     ctx.fillText(chartShortLabel(labels[i],maxLabel),W-16,yy+3);
-    ctx.fillStyle='rgba(148,163,184,0.95)'; ctx.font='900 10px Cairo, Arial';
+    ctx.fillStyle='#5a6675'; ctx.font='900 11px Cairo, Arial';
     ctx.textAlign='left';
     ctx.fillText(v.toLocaleString('ar-SA')+' • '+pct,startX+24,yy+3);
   });
@@ -3055,13 +3067,13 @@ function renderHome(){
   renderOpsDashboard();
   var al=getLogs().slice(0,15);
   var tb=document.getElementById('tb-home');
-  if(!al.length){tb.innerHTML='<tr><td colspan="6" style="text-align:center;color:var(--t3);padding:24px;font-weight:700">لا توجد اتصالات مسجلة بعد</td></tr>';return;}
+  if(!al.length){tb.innerHTML='<tr><td colspan="6" style="text-align:center;color:var(--t2);padding:24px;font-weight:700">لا توجد اتصالات مسجلة بعد</td></tr>';return;}
   tb.innerHTML=al.map(function(l,i){
     return '<tr onclick="openMod2(\''+esc(l.phone)+'\')">'
-      +'<td style="color:var(--t3); font-weight:800">'+(i+1)+'</td>'
+      +'<td style="color:var(--t2); font-weight:800">'+(i+1)+'</td>'
       +'<td><strong style="color:var(--t1); font-size:14px">'+esc(l.name)+'</strong></td>'
-      +'<td><a href="tel:'+l.phone+'" style="color:var(--ac); text-decoration:none; font-weight:700; background: rgba(59,130,246,0.1); padding: 4px 10px; border-radius: 8px; display:inline-block" onclick="event.stopPropagation()">📞 '+l.phone+'</a></td>'
-      +'<td><span style="color:var(--cy); font-weight:800; background: rgba(6,182,212,0.1); padding: 4px 10px; border-radius: 8px">'+esc(l.agent)+'</span></td>'
+      +'<td><a href="tel:'+l.phone+'" style="color:var(--ac); text-decoration:none; font-weight:700; background: rgba(31,58,95,0.08); padding: 4px 10px; border-radius: 8px; display:inline-block" onclick="event.stopPropagation()">📞 '+l.phone+'</a></td>'
+      +'<td><span style="color:var(--cy); font-weight:800; background: rgba(47,111,143,0.10); padding: 4px 10px; border-radius: 8px">'+esc(l.agent)+'</span></td>'
       +'<td>'+resLbl(l.res,true)+'</td>'
       +'<td style="font-size:12px; color:var(--t2); font-weight:600">'+fd(l.date)+'</td>'
       +'</tr>';
@@ -3077,14 +3089,14 @@ function renderUnsold(){
     var idx=ALL.indexOf(r), key=r[1]||r[0], cs=cstat[key]||'new';
     var lg=logs[key]||[], last=lg[lg.length-1];
     return '<tr onclick="openMod('+idx+')">'
-      +'<td style="color:var(--t3); font-weight:800">'+(st+i+1)+'</td>'
+      +'<td style="color:var(--t2); font-weight:800">'+(st+i+1)+'</td>'
       +'<td><strong style="color:var(--t1); font-size:14px">'+esc(r[0])+'</strong></td>'
-      +'<td><a href="tel:'+r[1]+'" style="color:var(--ac); text-decoration:none; font-weight:700; background: rgba(59,130,246,0.1); padding: 4px 10px; border-radius: 8px; display:inline-block" onclick="event.stopPropagation()">📞 '+r[1]+'</a></td>'
-      +'<td><span style="color:#e2e8f0; font-weight:600">'+esc(r[5]||'—')+'</span></td>'
-      +'<td style="font-size:11px; color:var(--t2)">'+esc(r[7]||'—')+'</td>'
-      +'<td style="color:var(--t3); font-weight:600">'+fd(r[8])+'</td>'
+      +'<td><a href="tel:'+r[1]+'" style="color:var(--ac); text-decoration:none; font-weight:700; background: rgba(31,58,95,0.08); padding: 4px 10px; border-radius: 8px; display:inline-block" onclick="event.stopPropagation()">📞 '+r[1]+'</a></td>'
+      +'<td><span style="color:var(--t1); font-weight:700; font-size:14px; white-space:nowrap">'+esc(r[5]||'—')+'</span></td>'
+      +'<td style="font-size:13px; color:var(--t2); font-weight:600; white-space:nowrap">'+esc(r[7]||'—')+'</td>'
+      +'<td style="color:var(--t2); font-weight:600; font-size:13px">'+fd(r[8])+'</td>'
       +'<td>'+csBdg(cs)+'</td>'
-      +'<td style="font-size:12px">'+(last?'<span style="color:var(--cy); font-weight:800; background: rgba(6,182,212,0.1); padding: 2px 8px; border-radius: 6px">'+esc(last.agent||'—')+'</span> <span style="color:var(--t2); font-size:11px">' + fd(last.date) + '</span>':'<span style="color:var(--t3); font-weight:700">لم يُتصل بعد</span>')+'</td>'
+      +'<td style="font-size:12px">'+(last?'<span style="color:var(--cy); font-weight:800; background: rgba(47,111,143,0.10); padding: 2px 8px; border-radius: 6px">'+esc(last.agent||'—')+'</span> <span style="color:var(--t2); font-size:11px">' + fd(last.date) + '</span>':'<span style="color:var(--t2); font-weight:700">لم يُتصل بعد</span>')+'</td>'
       +'<td><button class="btn ba bxs" onclick="event.stopPropagation();openMod('+idx+')" style="font-weight:800; padding: 6px 12px; box-shadow:0 0 10px rgba(59,130,246,0.5)">اتصل 📞</button></td>'
       +'</tr>';
   }).join('');
@@ -3201,7 +3213,7 @@ function renderCalls(){
   if(!sl.length){
     var tr0=document.createElement('tr');
     var td0=document.createElement('td');
-    td0.colSpan=IS_ADMIN?10:9;td0.style.cssText='text-align:center;color:var(--t3);padding:28px;font-size:14px;font-weight:700';
+    td0.colSpan=IS_ADMIN?10:9;td0.style.cssText='text-align:center;color:var(--t2);padding:28px;font-size:14px;font-weight:700';
     td0.textContent='لا توجد اتصالات مسجلة بعد';tr0.appendChild(td0);tb.appendChild(tr0);
   } else {
     sl.forEach(function(l,i){
@@ -3210,15 +3222,15 @@ function renderCalls(){
       var logIdx=-1;
       if(IS_ADMIN&&logs[l.phone]){for(var ei=0;ei<logs[l.phone].length;ei++){if(logs[l.phone][ei].date===l.date&&logs[l.phone][ei].agent===l.agent){logIdx=ei;break;}}}
       tr.innerHTML=
-        '<td style="color:var(--t3); font-weight:800">'+(((pCalls-1)*PS+i+1))+'</td>'
+        '<td style="color:var(--t2); font-weight:800">'+(((pCalls-1)*PS+i+1))+'</td>'
        +'<td><strong style="color:var(--t1); font-size:14px">'+esc(l.name)+'</strong></td>'
-       +'<td><a href="tel:'+l.phone+'" style="color:var(--ac); text-decoration:none; font-weight:700; background: rgba(59,130,246,0.1); padding: 4px 10px; border-radius: 8px; display:inline-block" onclick="event.stopPropagation()">📞 '+l.phone+'</a></td>'
-       +'<td><span style="color:var(--cy); font-weight:800; background: rgba(6,182,212,0.1); padding: 4px 10px; border-radius: 8px">'+esc(l.agent)+'</span></td>'
+       +'<td><a href="tel:'+l.phone+'" style="color:var(--ac); text-decoration:none; font-weight:700; background: rgba(31,58,95,0.08); padding: 4px 10px; border-radius: 8px; display:inline-block" onclick="event.stopPropagation()">📞 '+l.phone+'</a></td>'
+       +'<td><span style="color:var(--cy); font-weight:800; background: rgba(47,111,143,0.10); padding: 4px 10px; border-radius: 8px">'+esc(l.agent)+'</span></td>'
        +'<td>'+resLbl(l.res,true)+'</td>'
-       +'<td>'+(parseFloat(l.sale||0)>0?'<strong style="color:var(--gr); font-size:14px; background: rgba(16,185,129,0.15); padding: 4px 10px; border-radius: 8px; border: 1px solid rgba(16,185,129,0.3)">'+fn(l.sale)+' ر.س</strong>':'<span style="color:var(--t3)">—</span>')+'</td>'
+       +'<td>'+(parseFloat(l.sale||0)>0?'<strong style="color:var(--gr); font-size:14px; background: rgba(47,125,91,0.12); padding: 4px 10px; border-radius: 8px; border: 1px solid rgba(47,125,91,0.35)">'+fn(l.sale)+' ر.س</strong>':'<span style="color:var(--t2)">—</span>')+'</td>'
        +'<td style="font-size:12px; color:var(--t2); font-weight:600">'+fd(l.date)+'</td>'
        +'<td style="font-size:12px; color:var(--t1); max-width:160px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-weight:500">'+esc(l.notes||'—')+'</td>'
-       +'<td>'+(l.cb?'<span style="color:var(--yw); font-size:12px; font-weight:800; background: rgba(245,158,11,0.15); padding: 2px 8px; border-radius: 6px">🔔 '+fd(l.cb)+'</span>':'<span style="color:var(--t3)">—</span>')+'</td>';
+       +'<td>'+(l.cb?'<span style="color:var(--yw); font-size:12px; font-weight:800; background: rgba(183,121,31,0.12); padding: 2px 8px; border-radius: 6px">🔔 '+fd(l.cb)+'</span>':'<span style="color:var(--t2)">—</span>')+'</td>';
       if(IS_ADMIN){
         var tdel=document.createElement('td');
         tdel.addEventListener('click',function(e){e.stopPropagation();});
@@ -3624,8 +3636,8 @@ function doPDF(){
     +'.rc{min-width:0}.rcov{padding:26px 30px;background:linear-gradient(135deg,#1e3a5f,#0f2744);color:#fff;border-bottom:4px solid #3b82f6}'
     +'.rcov h1{font-size:20px;font-weight:800;margin-bottom:5px}.rcov .meta{font-size:10px;opacity:.7;margin-top:9px;line-height:1.8}'
     +'.rkpi{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:13px}'
-    +'.rk{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);border-radius:7px;padding:11px;text-align:center}'
-    +'.rk .v{font-size:16px;font-weight:800;color:#93c5fd}.rk .l{font-size:10px;color:rgba(255,255,255,.7);margin-top:3px}'
+    +'.rk{background:rgba(31,58,95,.06);border:1px solid rgba(31,58,95,.18);border-radius:7px;padding:11px;text-align:center}'
+    +'.rk .v{font-size:16px;font-weight:800;color:#1f3a5f}.rk .l{font-size:11px;color:#5a6675;margin-top:3px}'
     +'.rsec{padding:18px 22px;page-break-inside:avoid}'
     +'.rsec h2{font-size:13px;font-weight:700;margin-bottom:11px;padding-bottom:7px;border-bottom:2px solid #3b82f6;color:#1e3a5f}'
     +'.rt{width:100%;border-collapse:collapse;font-size:11px}'
@@ -3669,7 +3681,7 @@ function pgR(id,total,cur,vn,fn2){
 }
 function toast(m,err){
   var t=document.getElementById('toast');
-  t.textContent=m;t.style.background=err?'#ef4444':'#22c55e';t.style.color=err?'#fff':'#000';
+  t.textContent=m;t.style.background=err?'#b3382e':'#2f7d5b';t.style.color='#fff';
   t.classList.add('on');setTimeout(function(){t.classList.remove('on');},3200);
 }
 
