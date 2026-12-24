@@ -1263,7 +1263,7 @@ html.app-locked body > *:not(#lock-page) { display: none !important; }
 </head>
 <body>
 
-<!-- ════ APP LOCK PAGE — set APP_LOCKED=false below to unlock ════ -->
+<!-- ════ APP LOCK PAGE — set APP_LOCKED=true below to lock (subscription expired) ════ -->
 <div id="lock-page" dir="ltr">
   <div class="lock-wrap">
     <div class="lock-brand">
@@ -1277,7 +1277,7 @@ html.app-locked body > *:not(#lock-page) { display: none !important; }
   </div>
 </div>
 <script>
-var APP_LOCKED = true; /* set to false to unlock the app after renewing Firebase */
+var APP_LOCKED = false; /* set to true to lock the app (e.g. Firebase subscription expired) */
 window.APP_LOCKED = APP_LOCKED;
 if(APP_LOCKED){
   document.documentElement.classList.add('app-locked');
