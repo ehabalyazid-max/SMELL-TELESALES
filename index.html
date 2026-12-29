@@ -1277,7 +1277,7 @@ html.app-locked body > *:not(#lock-page) { display: none !important; }
   </div>
 </div>
 <script>
-var APP_LOCKED = false; /* set to true to lock the app (e.g. Firebase subscription expired) */
+var APP_LOCKED = true; /* set to false to unlock the app (e.g. after renewing Firebase) */
 window.APP_LOCKED = APP_LOCKED;
 if(APP_LOCKED){
   document.documentElement.classList.add('app-locked');
